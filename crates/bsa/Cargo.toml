@@ -1,0 +1,22 @@
+[package]
+name        = "bsa"
+description = "Reads and writes the archives of Skyrim and Fallout 4 (.bsa, .ba2)"
+version     = "0.0.0"
+
+authors.workspace      = true
+categories.workspace   = true
+edition.workspace      = true
+keywords.workspace     = true
+license.workspace      = true
+readme.workspace       = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[dependencies]
+lz4_flex    = { workspace = true } # Skyrim SE
+memmap2     = { workspace = true } # Files that are not compressed are not copied
+miniz_oxide = { workspace = true } # zlib of Skyrim LE and Fallout 4
+stdx        = { workspace = true }
+
+[lints]
+workspace = true

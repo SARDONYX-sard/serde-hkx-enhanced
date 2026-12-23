@@ -1,0 +1,21 @@
+[package]
+name        = "rig_hkx"
+description = "Skeletons and animations of Havok files"
+version     = "0.0.0"
+
+authors.workspace      = true
+categories.workspace   = true
+edition.workspace      = true
+keywords.workspace     = true
+license.workspace      = true
+readme.workspace       = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[dependencies]
+hkx  = { workspace = true }
+rig  = { workspace = true }
+stdx = { workspace = true }
+
+[lints]
+workspace = true

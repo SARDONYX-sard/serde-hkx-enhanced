@@ -1,0 +1,21 @@
+[package]
+name        = "hkx_schema_gen"
+description = "Generates the class tables of `hkx_schema` from the class json files"
+publish     = false
+version     = "0.0.0"
+
+authors.workspace      = true
+categories.workspace   = true
+edition.workspace      = true
+keywords.workspace     = true
+license.workspace      = true
+readme.workspace       = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[dependencies]
+serde      = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

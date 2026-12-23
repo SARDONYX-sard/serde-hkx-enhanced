@@ -1,0 +1,20 @@
+[package]
+name        = "auto_charset"
+version     = "0.0.0"
+description = "Convert various encoding strings to String"
+
+authors.workspace      = true
+categories             = ["development-tools"]
+edition.workspace      = true
+keywords               = ["skyrim"]
+license.workspace      = true
+readme                 = "../../README.md"
+repository.workspace   = true
+rust-version.workspace = true
+
+[dependencies]
+chardetng   = { workspace = true }
+encoding_rs = { workspace = true }
+
+[lints]
+workspace = true

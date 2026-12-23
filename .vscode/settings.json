@@ -1,19 +1,6 @@
 {
+  "japanese-proofreading.textlint.かっこ類と隣接する文字の間のスペースの有無": false,
+  "rumdl.rules.disable": ["MD033", "MD013", "MD007", "no-hard-tabs"],
   "rust-analyzer.check.command": "clippy",
-  "cSpell.words": [
-    "Bbox",
-    "exportrig",
-    "Gamebryo",
-    "Havok",
-    "hexdump",
-    "hkxc",
-    "importrig",
-    "niflib",
-    "PyNifly",
-    "serde",
-    "skyrim",
-    "THREECOMP",
-    "ufbx",
-    "ufbxw"
-  ]
+  "toml.formatter.alignEntries": true
 }

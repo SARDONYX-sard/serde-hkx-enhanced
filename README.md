@@ -1,51 +1,141 @@
-# serde-hkx enhanced library
+# serde-hkx enhanced
 
 <div align="center">
   <a href="https://github.com/SARDONYX-sard/serde-hkx-enhanced/releases/latest">
     <img src="./crates/cli/assets/icon.svg" alt="serde hkx logo" width="150" height="150" />
   </a>
 
-  <!-- Release & Build Badges -->
   <p>
     <a href="https://github.com/SARDONYX-sard/serde-hkx-enhanced/releases">
       <img src="https://img.shields.io/github/downloads/SARDONYX-sard/serde-hkx-enhanced/total?style=flat-square" alt="Total Downloads">
     </a>
     <a href="https://github.com/SARDONYX-sard/serde-hkx-enhanced/actions/workflows/release-cli.yaml">
-      <img src="https://github.com/SARDONYX-sard/serde-hkx-enhanced/actions/workflows/release-cli.yaml/badge.svg?style=flat-square" alt="Release (CLI)">
+      <img src="https://github.com/SARDONYX-sard/serde-hkx-enhanced/actions/workflows/release-cli.yaml/badge.svg" alt="Release (CLI)">
     </a>
     <a href="https://github.com/SARDONYX-sard/serde-hkx-enhanced/actions/workflows/build-cli.yaml">
-      <img src="https://github.com/SARDONYX-sard/serde-hkx-enhanced/actions/workflows/build-cli.yaml/badge.svg?style=flat-square" alt="Build (CLI)">
+      <img src="https://github.com/SARDONYX-sard/serde-hkx-enhanced/actions/workflows/build-cli.yaml/badge.svg" alt="Build (CLI)">
+    </a>
+    <a href="https://github.com/SARDONYX-sard/serde-hkx-enhanced/actions/workflows/test.yaml">
+      <img src="https://github.com/SARDONYX-sard/serde-hkx-enhanced/actions/workflows/test.yaml/badge.svg" alt="Test (Cargo)">
+    </a>
+    <a href="./LICENSE">
+      <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg" alt="GPL-3.0-or-later">
     </a>
   </p>
 </div>
 
-## Features
+Converts Havok files, animations, plugins and archives of Skyrim LE/SE (`hk_2010.2.0-r1`) and Fallout 4
+(`hk_2014.1.0-r1`, 64bit). It needs neither the Havok SDK nor other programs.
 
-- kf
-  - [x] Skeleton + animation.hkx => kf
-  - [x] kf => Skeleton + animation.hkx
-
-- fbx
-  - [x] skeleton + animation.hkx => fbx
-  - [x] fbx => skeleton + animation.hkx
-  - [x] Fill the mesh by specifying .nif
-
-## build CLI
-
-```shell
-git clone --recurse-submodules https://github.com/SARDONYX-sard/serde-hkx-enhanced.git;
-cd ./serde-hkx-enhanced;
-cargo build
-```
-
-## License
-
-Since the B-Spline analysis is based on GPL-3.0 code written in C++, it is licensed under the GPL.
-
-Reference:
-
-- <https://github.com/PredatorCZ/HavokLib/blob/master/source/hka_spline_decompressor.hpp>
-- <https://github.com/PredatorCZ/HavokLib/blob/master/source/hka_spline_decompressor.cpp>
+|            | Can do                                                                                         |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| hkx        | 32bit ⇔ 64bit ⇔ XML, with the object IDs of hkxcmd (`#0106`) that patches use                  |
+| Animations | hkx ⇔ FBX, KF, JSON. FBX files get the meshes and textures of the game                         |
+| Archives   | List, unpack and pack bsa (LE, SE) and ba2 (Fallout 4)                                         |
+| Plugins    | esp, esm, esl ⇔ XML                                                                            |
+| Analysis   | Pointers to objects of the wrong class (they crash the game), tree, diff, hexdump              |
 
 ![cow_kf](https://github.com/user-attachments/assets/5519e2f4-170c-4489-807e-a302752180e8)
 ![cow_fbx](https://github.com/user-attachments/assets/8b5a961a-26ef-40cf-a68b-adec854503b7)
+
+## CLI
+
+Download it from the [releases](https://github.com/SARDONYX-sard/serde-hkx-enhanced/releases), and drop files on
+`hkxc.exe`. Or in a terminal:
+
+```sh
+hkxc defaultmale.hkx                          # hkx -> XML. XML -> hkx is the same
+hkxc convert ./LeMod -o ./SeMod -f amd64      # All files of a mod, 32bit -> 64bit
+
+hkxc actor export cow                         # All animations of the cow in the game -> FBX
+hkxc convert idle.hkx -o idle.fbx -s cow      # One animation -> FBX
+hkxc convert idle.fbx -s cow                  # FBX of Blender -> hkx
+
+hkxc bsa unpack ./MyMod.bsa
+hkxc bsa pack ./MyMod
+hkxc convert MyMod.esp                        # esp -> XML. XML -> esp is the same
+
+hkxc check ./meshes                           # Find out why the game crashes
+```
+
+`hkxc help` and `hkxc convert --help` show the rest.
+
+`hkxcmd.exe` is for tools that call hkxcmd. It has the same options for `convert`, `convertkf`, `exportkf`,
+`retarget` and `dumplist`, and also reads 64bit hkx.
+
+### Build
+
+```sh
+git clone https://github.com/SARDONYX-sard/serde-hkx-enhanced
+cd serde-hkx-enhanced
+cargo build --release
+```
+
+The features `animation`, `bsa`, `esp` and `hk2014` (Fallout 4) can be turned off with `--no-default-features`.
+
+## Library
+
+```toml
+[dependencies]
+hkx = { git = "https://github.com/SARDONYX-sard/serde-hkx-enhanced" } # features = ["hk2014"] for Fallout 4
+```
+
+```rust
+use hkx::{Header, IdMaps, Value, read_bytes, write_bytes, write_xml};
+
+fn rename(hkx: &[u8]) -> Result<(String, Vec<u8>), Box<dyn std::error::Error>> {
+    let mut document = read_bytes(hkx)?;
+
+    // Find an object, and edit a field.
+    let id = document.ids_by_name()["#0002"];
+    if let Some(object) = document.get_mut(id)
+        && let Some(name) = object.get_mut("name")
+    {
+        *name = Value::String(Some("New name".into()));
+    }
+    // Pointers to objects of the wrong class would crash the game.
+    for problem in document.check() {
+        println!("{problem}");
+    }
+
+    document.sort_for_xml();
+    let xml = write_xml(&document)?;
+    document.sort_for_bytes();
+    let hkx = write_bytes(&document, &Header::skyrim_se(), &IdMaps::of(&document))?;
+    Ok((xml, hkx))
+}
+```
+
+| Crate          | Contents                                                               |
+| -------------- | ---------------------------------------------------------------------- |
+| `hkx`          | Reads, edits, checks and writes hkx and XML                            |
+| `hkx_schema`   | Class tables, written by `hkx_schema_gen`                              |
+| `hkxcmd_ids`   | Object IDs of hkxcmd: `assign_ids(&mut document)`                      |
+| `rig`          | Skeletons, animations and meshes without a file format                 |
+| `rig_hkx`      | `rig` ⇔ `hkx`, spline compression                                      |
+| `rig_fbx`      | `rig` ⇔ FBX                                                            |
+| `rig_nif`      | `rig` ⇔ KF, NIF → `rig`                                                |
+| `bsa`, `esp`   | Archives and plugins                                                   |
+| `auto_charset`, `stdx`, `winnow_ext` | Text encodings, numbers, error messages          |
+
+## Documentation
+
+- [hkx format](./docs/specification/hkx_binary_format.md), [types](./docs/specification/hkx_types.md),
+  [example with a hexdump](./docs/handson_hex_dump/defaultmale/readme.md)
+- [Spline animation format](./docs/specification/spline_animation.md)
+- [Class definitions: origin, format, exceptions](./docs/specification/class_json.md)
+- [Performance](./docs/performance.md)
+
+## License
+
+[GPL-3.0-or-later](./LICENSE), because these parts come from GPL programs:
+
+- Spline decompression: [HavokLib](https://github.com/PredatorCZ/HavokLib)
+  ([hpp](https://github.com/PredatorCZ/HavokLib/blob/master/source/hka_spline_decompressor.hpp),
+  [cpp](https://github.com/PredatorCZ/HavokLib/blob/master/source/hka_spline_decompressor.cpp))
+- `hkxcmd_ids`: © 2020 ShikyoKira
+
+Parts under other licenses: 64bit offsets of the classes from
+[HKX2Library](https://github.com/ret2end/HKX2Library) ([MIT](./LICENSES/MIT.txt), © 2021 kreny),
+error messages from [winnow](https://github.com/winnow-rs/winnow) ([MIT](./LICENSES/MIT.txt)),
+diff output from [imara-diff](https://github.com/pascalkuthe/imara-diff) ([Apache-2.0](./LICENSES/Apache-2.0.txt)).

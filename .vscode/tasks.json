@@ -1,0 +1,88 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build CLI(Debug)",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["build"],
+      "group": {
+        "isDefault": true,
+        "kind": "build"
+      },
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Build CLI(Release)",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["build", "--release"],
+      "group": {
+        "isDefault": false,
+        "kind": "build"
+      },
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "dependsOn": ["Fix format", "Fix lint"],
+      "group": {
+        "isDefault": true,
+        "kind": "test"
+      },
+      "label": "Fix fmt & lint",
+      "presentation": {
+        "reveal": "silent"
+      }
+    },
+    {
+      "label": "Fix format",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["fmt", "--all"],
+      "group": {
+        "isDefault": true,
+        "kind": "test"
+      }
+    },
+    {
+      "command": "cargo",
+      "label": "Fix lint",
+      "type": "shell",
+      "args": [
+        "clippy",
+        "--workspace",
+        "--fix",
+        "--allow-staged",
+        "--allow-dirty"
+      ],
+      "group": {
+        "isDefault": false,
+        "kind": "test"
+      }
+    },
+    {
+      "label": "Check licenses",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["deny", "check"],
+      "group": {
+        "isDefault": false,
+        "kind": "test"
+      },
+      "problemMatcher": [],
+      "windows": {
+        "isEnabled": false
+      }
+    },
+    {
+      "label": "Workspace Tests",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["test", "--workspace"],
+      "group": {
+        "isDefault": false,
+        "kind": "test"
+      }
+    }
+  ]
+}

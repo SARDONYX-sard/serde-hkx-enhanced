@@ -1,0 +1,21 @@
+[package]
+name        = "rig_fbx"
+description = "Skeletons, animations and meshes in FBX files"
+version     = "0.0.0"
+
+authors.workspace      = true
+categories.workspace   = true
+edition.workspace      = true
+keywords.workspace     = true
+license.workspace      = true
+readme.workspace       = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[dependencies]
+miniz_oxide = { workspace = true } # Blender compresses arrays
+rig         = { workspace = true }
+stdx        = { workspace = true }
+
+[lints]
+workspace = true

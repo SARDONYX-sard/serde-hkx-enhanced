@@ -1,0 +1,17 @@
+[package]
+name                   = "hkxcmd_ids"
+description            = "Skyrim hkxcmd object numbering and XML ordering"
+license.workspace      = true
+version                = "0.0.0"
+authors.workspace      = true
+edition.workspace      = true
+repository.workspace   = true
+rust-version.workspace = true
+categories.workspace   = true
+keywords.workspace     = true
+
+[dependencies]
+hkx = { workspace = true }
+
+[lints]
+workspace = true

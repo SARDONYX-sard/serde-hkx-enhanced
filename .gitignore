@@ -1,2 +1,12 @@
-/target
-**/niflib/
+# misc
+.DS_Store
+*.pem
+**/logs/
+
+# Rust build cache
+**/target
+
+# Tests
+/tests/
+# Class definitions for `hkx_schema_gen`
+/assets/

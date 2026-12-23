@@ -1,114 +1,157 @@
-mod color;
+#[cfg(feature = "animation")]
+mod actor;
+#[cfg(feature = "bsa")]
+mod bsa;
+mod check;
+pub(crate) mod color;
 mod convert;
 mod diff;
 mod dump;
-mod progress_handler;
-#[cfg(any(feature = "kf", feature = "fbx"))]
-mod rig;
 mod tree;
 mod verify;
 
-#[cfg(feature = "color")]
 use self::color::get_styles;
-use self::convert::{convert, tokio_convert};
-use crate::{AnyError, logger::LogLevel};
-use clap::CommandFactory as _;
-use serde_hkx_features::{
-    convert::Format,
-    diff::write_diff,
-    dump as hexdump,
+use crate::{
     error::{Error, Result},
-    tree::write_tree,
+    files::FileKind,
 };
+use clap::CommandFactory as _;
 use std::{io, path::PathBuf};
 
-pub(crate) async fn run(args: Args) -> Result<(), AnyError> {
-    crate::logger::init(args.log_file, args.log_level, args.stdout)?;
-    crate::ui::set_quiet(args.quiet);
-
+pub(crate) fn run(args: Args) -> Result<()> {
     // For drag & drop
-    if let Some(input) = args.input {
-        let out_fmt = Format::infer_output_from_input(&input)?;
-        let output: Option<PathBuf> = None;
-        return Ok(tokio_convert(input, output, out_fmt).await?);
+    if !args.inputs.is_empty() {
+        return drop_files(args.inputs);
     }
-
-    if let Some(command) = args.subcommand {
-        match command {
-            SubCommands::Convert(args) => {
-                Ok(convert(&args.input, args.output, args.format, args.runtime).await?)
-            }
-            SubCommands::Tree(args) => Ok(write_tree(args.input, args.output).await?),
-            SubCommands::Dump(args) => match args.reverse {
-                true => Ok(hexdump::to_bytes(args.input, args.output).await?),
-                false => Ok(hexdump::to_string(args.input, args.output).await?),
-            },
-            SubCommands::Diff(args) => {
-                Ok(write_diff(args.old, args.new, args.output, args.color).await?)
-            }
-            SubCommands::Verify(args) => Ok(self::verify::verify(&args.path, args.color)?),
-
-            #[cfg(any(feature = "kf", feature = "fbx"))]
-            SubCommands::ImportRig(args) => Ok(rig::import::importrig(&args).await?),
-            #[cfg(any(feature = "kf", feature = "fbx"))]
-            SubCommands::ExportRig(args) => Ok(rig::export::exportrig(&args).await?),
-            #[cfg(any(feature = "kf", feature = "fbx"))]
-            SubCommands::ExportAll(args) => {
-                Ok(
-                    tokio::task::spawn_blocking(move || rig::export_all::export_all(&args))
-                        .await??,
-                )
-            }
-
-            SubCommands::Completions { shell } => {
-                shell.generate(&mut Args::command(), &mut io::stdout());
-                Ok(())
-            }
+    match args.subcommand {
+        Some(SubCommands::Convert(args)) => convert::convert(&args),
+        #[cfg(feature = "animation")]
+        Some(SubCommands::Actor(command)) => actor::run(&command),
+        #[cfg(feature = "bsa")]
+        Some(SubCommands::Bsa(command)) => bsa::run(&command),
+        Some(SubCommands::Tree(args)) => tree::tree(&args),
+        Some(SubCommands::Dump(args)) => dump::dump(&args),
+        Some(SubCommands::Diff(args)) => diff::diff(&args),
+        Some(SubCommands::Verify(args)) => verify::verify(&args),
+        Some(SubCommands::Check(args)) => check::check(&args),
+        Some(SubCommands::Completions { shell }) => {
+            clap_complete::generate(shell, &mut Args::command(), "hkxc", &mut io::stdout());
+            Ok(())
         }
-    } else {
-        Args::command().print_long_help()?;
-        const ERR_MSG: &str =
-            "'hkxc' requires a subcommand or hkx/xml path.\nFor more information, try '--help'.";
-        Err(Error::IoError {
-            source: io::Error::new(io::ErrorKind::InvalidInput, ERR_MSG),
+        None => {
+            Args::command().print_long_help()?;
+            let message = "`hkxc` needs a subcommand, or the path of a file";
+            Err(Error::from(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                message,
+            )))
         }
-        .into())
     }
+}
+
+/// Writes the other format next to each file, and unpacks archives.
+fn drop_files(inputs: Vec<PathBuf>) -> Result<()> {
+    let is_archive = |path: &PathBuf| matches!(FileKind::of(path), Ok(FileKind::Archive));
+    let (archives, files): (Vec<_>, Vec<_>) = inputs.into_iter().partition(is_archive);
+    #[cfg(feature = "bsa")]
+    for archive in &archives {
+        bsa::unpack(archive, &archive.with_extension(""), None)?;
+    }
+    #[cfg(not(feature = "bsa"))]
+    if let Some(archive) = archives.first() {
+        return Err(Error::NoFeature("bsa").with_path(archive));
+    }
+    match files.is_empty() {
+        true => Ok(()),
+        false => convert::to_the_other_format(files),
+    }
+}
+
+fn examples() -> String {
+    use color::{Example, examples};
+    examples(
+        Some(
+            "Drop files on the program, or give their paths: the other format is written next to them.",
+        ),
+        &[
+            Example::new(
+                "hkx <-> XML, esp <-> XML, fbx or kf -> hkx, and unpack a bsa",
+                "hkxc ./defaultmale.hkx",
+            ),
+            Example::new(
+                "All files of a folder",
+                "hkxc convert ./LeMod -o ./SeMod -f amd64",
+            ),
+            #[cfg(feature = "animation")]
+            Example::new(
+                "Animation -> FBX, with the cow of the game",
+                "hkxc convert ./idle.hkx -f fbx -s cow",
+            ),
+            #[cfg(feature = "animation")]
+            Example::new(
+                "All animations of the cow in the game -> FBX",
+                "hkxc actor export cow",
+            ),
+            #[cfg(feature = "bsa")]
+            Example::new("Make an archive", "hkxc bsa pack ./MyMod"),
+            Example::new("Find out why the game crashes", "hkxc check ./meshes"),
+        ],
+    )
 }
 
 /// CLI command arguments
 #[derive(Debug, clap::Parser)]
 #[clap(version, about, author)]
-#[cfg_attr(feature = "color", clap(styles=get_styles()))]
-#[clap(arg_required_else_help = true, args_conflicts_with_subcommands = true, after_long_help = crate::ui::paint(convert::EXAMPLES))]
+#[clap(styles = get_styles())]
+#[clap(arg_required_else_help = true, args_conflicts_with_subcommands = true, after_long_help = examples())]
 pub(crate) struct Args {
-    /// The path of the target for drag and drop hkx(64bit) <-> xml conversion (The converted file will be created in the same location)
-    pub input: Option<PathBuf>,
+    /// Files to convert to their other format, for drag & drop. hkx files are 64bit
+    #[clap(value_name = "FILE")]
+    pub inputs: Vec<PathBuf>,
 
     #[clap(subcommand)]
     subcommand: Option<SubCommands>,
 
-    // --logger (Global options)
-    #[clap(global = true, long, display_order = 100)]
-    /// Enable standard output of the log
-    pub stdout: bool,
-    #[clap(global = true, long, display_order = 101)]
-    #[clap(ignore_case = true, default_value = "error")]
-    /// Log level to be recorded in logger
-    pub log_level: LogLevel,
-    #[clap(global = true, long, display_order = 102)]
-    /// Output path of log file
-    pub log_file: Option<PathBuf>,
+    /// Disable colored output. Only a terminal gets colors anyway
+    // NOTE: This is read before parsing(see `main`) to apply it to help/errors of clap too.
+    #[clap(global = true, long, display_order = 103)]
+    pub no_color: bool,
+}
 
-    /// Do not show progress bars or informational messages (errors are still shown).
-    #[clap(global = true, short, long, display_order = 99)]
-    pub quiet: bool,
+impl Args {
+    /// Parse args with `--no-color`/`NO_COLOR` applied to clap(help, errors) and `anstream`(others).
+    pub fn parse_with_color() -> Self {
+        use clap::FromArgMatches as _;
+
+        let no_color = std::env::args_os().any(|arg| arg == "--no-color");
+        if no_color {
+            anstream::ColorChoice::Never.write_global();
+        }
+        let color = if no_color {
+            clap::ColorChoice::Never
+        } else {
+            clap::ColorChoice::Auto // Auto: terminal only, respects `NO_COLOR` env
+        };
+
+        let mut matches = Self::command().color(color).get_matches();
+        Self::from_arg_matches_mut(&mut matches).unwrap_or_else(|err| err.exit())
+    }
 }
 
 #[derive(Debug, clap::Parser)]
 pub(crate) enum SubCommands {
-    /// Convert hkx <-> xml
+    /// hkx, XML, FBX, KF, JSON, esp: each other
     Convert(convert::Args),
+
+    /// The creatures of the game, and their animations
+    #[cfg(feature = "animation")]
+    #[clap(subcommand)]
+    Actor(actor::Command),
+
+    /// Archives of the game (bsa, ba2)
+    #[cfg(feature = "bsa")]
+    #[clap(subcommand)]
+    Bsa(bsa::Command),
 
     /// Show dependency tree from havok behavior(hkx/xml file)
     Tree(tree::Args),
@@ -116,32 +159,20 @@ pub(crate) enum SubCommands {
     /// Dump binary data in hexadecimal
     Dump(dump::Args),
 
-    /// Show diff between two files.(In the case of `.hkx`, it is automatically converted to hexdump)
+    /// Show diff between two files.(hkx files are compared as hexdump)
     Diff(diff::Args),
 
-    /// Parallel hkx reproduction checks. If an error occurs, return a diff showing the location of each error.
+    /// Parallel hkx reproduction checks. Shows the difference if there is one
     Verify(verify::Args),
 
-    /// Import KF or FBX animations into Havok HKX animations.
-    #[cfg(any(feature = "kf", feature = "fbx"))]
-    #[clap(name = "importrig")]
-    ImportRig(rig::import::Args),
-
-    #[cfg(any(feature = "kf", feature = "fbx"))]
-    /// Export Havok HKX animations to KF or FBX animations.
-    #[clap(name = "exportrig")]
-    ExportRig(rig::export::Args),
-
-    #[cfg(any(feature = "kf", feature = "fbx"))]
-    /// Export every actor animation of a Skyrim Data directory (loose files + BSA).
-    #[clap(name = "exportall")]
-    ExportAll(rig::export_all::Args),
+    /// Find pointers to objects of the wrong class. They crash the game
+    Check(check::Args),
 
     /// Generate shell completions
     #[clap(arg_required_else_help = true)]
     Completions {
         /// The shell to generate the completions for
         #[arg(value_enum)]
-        shell: clap_complete_command::Shell,
+        shell: clap_complete::Shell,
     },
 }

@@ -1,0 +1,24 @@
+[package]
+name        = "winnow_ext"
+version     = "0.0.0"
+description = "winnow extra functions"
+
+authors.workspace      = true
+categories             = ["development-tools"]
+edition.workspace      = true
+keywords               = ["skyrim"]
+license.workspace      = true
+readme                 = "../../README.md"
+repository.workspace   = true
+rust-version.workspace = true
+
+[dependencies]
+annotate-snippets = { workspace = true } # Error reporting display
+winnow            = { workspace = true, optional = true } # Parser combinator
+
+[features]
+default = ["winnow"]
+winnow  = ["dep:winnow"] # Errors and parsers of winnow
+
+[lints]
+workspace = true

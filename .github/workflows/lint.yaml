@@ -7,6 +7,9 @@ on:
     branches: ["*"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 # Only the latest push job is executed when successive pushes are performed.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,40 +19,35 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install rustfmt
+        run: rustup toolchain install nightly --profile minimal --component rustfmt
+      - name: Check format
+        run: cargo +nightly fmt --all --check
+      - name: Check license, dependencies
+        uses: EmbarkStudios/cargo-deny-action@v2.1.5
+
   lint:
     strategy:
+      fail-fast: false
       matrix:
-        include:
-          # - platform: ubuntu-latest # Unknown err
-          #   target: x86_64-unknown-linux-gnu
-          - platform: windows-latest
-            target: x86_64-pc-windows-msvc
-          # - platform: macos-latest # Unknown err
-          #   target: x86_64-apple-darwin
-    runs-on: ${{ matrix.platform }}
-    permissions:
-      contents: read
-
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7.0.1
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
-          submodules: true
+          prefix-key: cargo-lint
 
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.target }}
-
-      - name: Rust cache
-        uses: Swatinem/rust-cache@v2.9.1
-        with:
-          prefix-key: cargo-debug-${{ matrix.platform }}
-
-      - name: Check format
-        run: cargo fmt --all -- --check
-      - name: Lint Check
-        run: cargo clippy --workspace -- -D warnings
-
-      # The action only supports Linux.
-      - name: Check license, dependencies
+      - name: Lint
+        run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - name: Lint(without features)
         if: runner.os == 'Linux'
-        uses: EmbarkStudios/cargo-deny-action@v2.0.20
+        run: cargo clippy --locked --workspace --all-targets --no-default-features -- -D warnings

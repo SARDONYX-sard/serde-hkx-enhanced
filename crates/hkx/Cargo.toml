@@ -1,0 +1,25 @@
+[package]
+name        = "hkx"
+description = "Reads, edits, checks and writes Havok behavior files (hkx, XML)"
+version     = "0.0.0"
+
+authors.workspace      = true
+categories.workspace   = true
+edition.workspace      = true
+keywords.workspace     = true
+license.workspace      = true
+readme.workspace       = true
+repository.workspace   = true
+rust-version.workspace = true
+
+[dependencies]
+hkx_schema = { workspace = true }
+stdx       = { workspace = true }
+winnow_ext = { workspace = true } # XML error display
+
+[features]
+# Fallout 4 (`hk_2014.1.0-r1`)
+hk2014 = ["hkx_schema/hk2014"]
+
+[lints]
+workspace = true

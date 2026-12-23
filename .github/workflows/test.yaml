@@ -1,0 +1,52 @@
+name: Test(Cargo)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only the latest push job is executed when successive pushes are performed.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - uses: Swatinem/rust-cache@v2.9.3
+        with:
+          prefix-key: cargo-test
+
+      - name: Test
+        run: cargo test --locked --workspace --all-features --no-fail-fast
+      - name: Test(Skyrim only)
+        if: runner.os == 'Linux'
+        run: cargo test --locked --workspace --no-default-features --no-fail-fast
+
+  # `auto_charset` has the only `unsafe` code that Miri can run (`bsa` maps files into memory).
+  miri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install Miri
+        run: rustup toolchain install nightly --profile minimal --component miri,rust-src
+      - name: Search undefined behavior
+        run: cargo +nightly miri test --locked -p auto_charset

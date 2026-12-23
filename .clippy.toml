@@ -3,6 +3,10 @@
 # - https://doc.rust-lang.org/clippy/lint_configuration.html
 # - https://github.com/rust-lang/rust-clippy?tab=readme-ov-file#configuration
 
-allow-expect-in-tests = true
-allow-panic-in-tests = true
-allow-unwrap-in-tests = true # https://rust-lang.github.io/rust-clippy/master/index.html#unwrap_used
+allow-expect-in-tests           = true
+allow-indexing-slicing-in-tests = true
+allow-panic-in-tests            = true
+allow-unwrap-in-tests           = true # https://rust-lang.github.io/rust-clippy/master/index.html#unwrap_used
+
+# Numbers with a fraction
+arithmetic-side-effects-allowed = ["matrix::Mat4", "rig::Mat4", "rig::matrix::Mat4"]

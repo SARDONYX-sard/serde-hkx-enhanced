@@ -1,33 +1,23 @@
-pub mod args;
-mod logger;
-mod ui;
+mod args;
+mod diff;
+mod hexdump;
+#[cfg(test)]
+mod test_dir;
+mod tree;
 
 use crate::args::Args;
-use clap::Parser;
-use std::process::exit;
-use tokio::time::Instant;
+#[cfg(feature = "animation")]
+use hkxc_common::animation;
+use hkxc_common::{contents, error, files, progress};
+use std::process::ExitCode;
 
-type AnyError = Box<dyn std::error::Error + Send + Sync + 'static>;
-
-#[cfg(feature = "mimalloc")]
-#[global_allocator]
-static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
-
-#[tokio::main]
-async fn main() {
-    let start = Instant::now();
-
-    match crate::args::run(Args::parse()).await {
-        Ok(()) => {
-            let elapsed = start.elapsed();
-            let time = (elapsed.as_secs(), elapsed.subsec_millis());
-            tracing::info!("Elapsed time: {}.{}secs.", time.0, time.1);
-            exit(0);
-        }
-        Err(err) => {
-            tracing::error!("{err}");
-            eprintln!("{}", ui::error(&err.to_string()));
-            exit(1);
+fn main() -> ExitCode {
+    match args::run(Args::parse_with_color()) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            let red = args::color::ERROR;
+            anstream::eprintln!("{red}[Error]\n{error}{red:#}");
+            ExitCode::FAILURE
         }
     }
 }

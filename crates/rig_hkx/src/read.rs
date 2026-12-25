@@ -5,7 +5,7 @@ use std::{borrow::Cow, collections::HashMap};
 use stdx::num;
 
 /// The first track of an animation for two actors.
-const PAIRED: &str = "PairedRoot";
+pub(crate) const PAIRED: &str = "PairedRoot";
 /// The names of all tracks of the second actor start with this.
 ///
 /// The track with only this name places the actor in the scene.

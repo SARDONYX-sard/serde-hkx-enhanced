@@ -121,3 +121,28 @@ fn float_block_offsets_are_the_ends_of_the_transforms() {
         }
     }
 }
+
+/// The game reads the track of each actor of a paired animation alone, and crashes without the offsets.
+#[test]
+fn paired_animations_have_the_offsets_of_their_tracks() {
+    let mut skeleton = skeleton();
+    let offsets = |skeleton: &Skeleton, frames, field| -> Vec<u32> {
+        let document = write_animation(&animation_of(frames), skeleton, &HK2010).unwrap();
+        let (numbers, _) = bytes_of(&document, field).as_chunks::<4>();
+        numbers.iter().map(|n| u32::from_le_bytes(*n)).collect()
+    };
+    assert!(offsets(&skeleton, 300, "transformOffsets").is_empty());
+
+    skeleton.bones[0].name = "PairedRoot".into();
+    for (frames, blocks) in [(30, 1), (300, 2)] {
+        let tracks = offsets(&skeleton, frames, "transformOffsets");
+        let ends = offsets(&skeleton, frames, "floatBlockOffsets");
+        assert_eq!(tracks.len(), 2 * blocks);
+        for (block, end) in tracks.as_chunks::<2>().0.iter().zip(ends) {
+            // After the 4 bytes for the kinds of each track, from the start of the block.
+            assert_eq!(block[0], 8);
+            assert!(block[0] < block[1] && block[1] < end);
+            assert!(block.iter().all(|offset| offset % 4 == 0));
+        }
+    }
+}

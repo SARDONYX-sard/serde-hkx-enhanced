@@ -1,5 +1,6 @@
 use crate::{
     WriteError,
+    read::PAIRED,
     spline::{Encoded, MAX_FRAMES, encode},
 };
 use hkx::{
@@ -84,11 +85,12 @@ pub fn write_animation(
         Some(changes) => changes.chunks_exact(animation.frame_count()),
         None => animation.tracks(),
     };
-    document.define(spline, spline_object(animation, tracks, schema)?);
     let skeleton_name = match skeleton.bones.first() {
         Some(bone) => bone.name.clone(),
         None => String::new(),
     };
+    let is_paired = skeleton_name == PAIRED;
+    document.define(spline, spline_object(animation, tracks, is_paired, schema)?);
     document.define(
         binding,
         object(
@@ -126,9 +128,12 @@ fn blend_hint(animation: &Animation, schema: &Schema) -> Value<'static> {
     })
 }
 
+/// `is_paired`: the game reads where each of the actors stands from its track alone, and crashes without
+/// `transformOffsets`. Its other animations do not have them.
 fn spline_object<'t>(
     animation: &Animation,
     tracks: impl ExactSizeIterator<Item = &'t [Transform]> + Clone,
+    is_paired: bool,
     schema: &'static Schema,
 ) -> Result<Object<'static>, WriteError> {
     let frames = animation.frame_count();
@@ -139,6 +144,7 @@ fn spline_object<'t>(
         data,
         block_offsets,
         float_block_offsets,
+        transform_offsets,
     } = encode(tracks.clone(), blocks)?;
 
     // Exact, so that the last frame is at the end.
@@ -204,6 +210,14 @@ fn spline_object<'t>(
             ("frameDuration", Value::F32(frame_duration)),
             ("blockOffsets", pod(block_offsets)),
             ("floatBlockOffsets", pod(float_block_offsets)),
+            (
+                "transformOffsets",
+                pod(if is_paired {
+                    transform_offsets
+                } else {
+                    Vec::new()
+                }),
+            ),
             ("data", Value::Pod(data.into())),
         ],
     )

@@ -28,6 +28,10 @@ pub struct Encoded {
     /// The float tracks would follow there. The game reads it for each block even if there are no such
     /// tracks, and crashes without it.
     pub float_block_offsets: Vec<u32>,
+    /// `transformOffsets`: the start of each track in each block, from the start of the block.
+    ///
+    /// Whoever reads one track alone needs it.
+    pub transform_offsets: Vec<u32>,
 }
 
 /// Compresses the tracks.
@@ -42,8 +46,10 @@ pub fn encode<'a>(
         data: Vec::new(),
         block_offsets: Vec::with_capacity(blocks),
         float_block_offsets: Vec::with_capacity(blocks),
+        transform_offsets: Vec::new(),
     };
     let mut kinds = Vec::new();
+    let kinds_size = tracks.clone().count().saturating_mul(4);
     let mut body = Vec::new();
     let mut rotations = Vec::with_capacity(MAX_FRAMES);
     for block in 0..blocks {
@@ -53,6 +59,9 @@ pub fn encode<'a>(
             let start = block.saturating_mul(MAX_FRAMES.saturating_sub(1));
             let end = start.saturating_add(MAX_FRAMES).min(track.len());
             let frames = track.get(start..end).unwrap_or_default();
+            encoded
+                .transform_offsets
+                .push(offset(kinds_size.saturating_add(body.len()))?);
 
             const FORMATS: u8 = FORMAT_16_BIT | (FORMAT_40_BIT << 2) | (FORMAT_16_BIT << 6);
             let position = vector(&mut body, frames, |frame| frame.position, 0.0);

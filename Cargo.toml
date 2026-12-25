@@ -7,7 +7,7 @@ license      = "GPL-3.0-or-later"
 readme       = "README.md"
 repository   = "https://github.com/SARDONYX-sard/serde-hkx-enhanced" # NOTE: Without it, CLI & CI build will error.
 rust-version = "1.100"
-version      = "0.3.0" # Of the CLI. Nothing else is released.
+version      = "0.4.0" # Of the CLI. Nothing else is released.
 
 [workspace]
 members         = ["crates/*"]

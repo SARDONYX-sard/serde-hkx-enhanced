@@ -33,6 +33,7 @@ jobs:
         with:
           path: release
           merge-multiple: true
+          skip-decompress: true # The zip for Windows is released as it is.
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}

@@ -27,6 +27,12 @@ clap          = { workspace = true } # For CLI
 clap_complete = { workspace = true } # Generate auto completion
 imara-diff    = { workspace = true } # Line diff
 
+papyrus_compiler   = { workspace = true, optional = true }
+papyrus_decompiler = { workspace = true, optional = true }
+papyrus_ide        = { workspace = true, optional = true }
+papyrus_intern     = { workspace = true, optional = true }
+papyrus_pex        = { workspace = true, optional = true }
+
 # workspace members
 auto_charset = { workspace = true }
 bsa          = { workspace = true, optional = true }
@@ -44,7 +50,7 @@ winresource = { workspace = true } # Icon and version of the exe
 [features]
 default = ["all"]
 
-all = ["animation", "bsa", "esp", "hk2014"]
+all = ["animation", "bsa", "esp", "hk2014", "papyrus"]
 
 # hkx <-> FBX, KF and JSON. The skeletons and meshes are in the archives of the game.
 animation = ["bsa", "dep:rig", "dep:rig_fbx", "dep:rig_hkx", "dep:rig_nif"]
@@ -54,6 +60,8 @@ bsa = ["dep:bsa"]
 esp = ["dep:esp"]
 # Fallout 4 (`hk_2014.1.0-r1`)
 hk2014 = ["hkx/hk2014"]
+# Scripts of Skyrim: `.psc` -> `.pex` (compiler), and back (decompiler)
+papyrus = ["dep:papyrus_compiler", "dep:papyrus_decompiler", "dep:papyrus_ide", "dep:papyrus_intern", "dep:papyrus_pex"]
 
 [lints]
 workspace = true

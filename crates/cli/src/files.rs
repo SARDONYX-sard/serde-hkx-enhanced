@@ -19,6 +19,10 @@ pub enum FileKind {
     /// `.esp`, `.esm` and `.esl`
     #[value(name = "esp")]
     Plugin,
+    /// Source of a script
+    Psc,
+    /// Compiled script
+    Pex,
     /// `.bsa` and `.ba2`
     #[value(skip)]
     Archive,
@@ -38,6 +42,8 @@ impl FileKind {
             Some("fbx") => Self::Fbx,
             Some("json") => Self::Json,
             Some("esp" | "esm" | "esl") => Self::Plugin,
+            Some("psc") => Self::Psc,
+            Some("pex") => Self::Pex,
             Some("bsa" | "ba2") => Self::Archive,
             _ => return Err(Error::UnsupportedExtension(extension)),
         })
@@ -52,6 +58,8 @@ impl FileKind {
             Self::Fbx => "fbx",
             Self::Json => "json",
             Self::Plugin => "esp",
+            Self::Psc => "psc",
+            Self::Pex => "pex",
             Self::Archive => "bsa",
         }
     }

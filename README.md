@@ -33,6 +33,7 @@ Converts Havok files, animations, plugins and archives of Skyrim LE/SE (`hk_2010
 | Animations | hkx ⇔ FBX, KF, JSON. FBX files get the meshes and textures of the game                         |
 | Archives   | List, unpack and pack bsa (LE, SE) and ba2 (Fallout 4)                                         |
 | Plugins    | esp, esm, esl ⇔ XML                                                                            |
+| Scripts    | psc → pex (compiler), pex → psc (decompiler), of Skyrim                                        |
 | Analysis   | Pointers to objects of the wrong class (they crash the game), tree, diff, hexdump              |
 
 ![cow_kf](https://github.com/user-attachments/assets/5519e2f4-170c-4489-807e-a302752180e8)
@@ -55,6 +56,9 @@ hkxc bsa unpack ./MyMod.bsa
 hkxc bsa pack ./MyMod
 hkxc convert MyMod.esp                        # esp -> XML. XML -> esp is the same
 
+hkxc convert MyScript.pex                     # pex -> psc. psc -> pex is the same
+hkxc convert ./Source/Scripts -o ./Scripts -f pex
+
 hkxc check ./meshes                           # Find out why the game crashes
 ```
 
@@ -71,7 +75,7 @@ cd serde-hkx-enhanced
 cargo build --release
 ```
 
-The features `animation`, `bsa`, `esp` and `hk2014` (Fallout 4) can be turned off with `--no-default-features`.
+The features `animation`, `bsa`, `esp`, `papyrus` and `hk2014` (Fallout 4) can be turned off with `--no-default-features`.
 
 ## Library
 
@@ -134,6 +138,9 @@ fn rename(hkx: &[u8]) -> Result<(String, Vec<u8>), Box<dyn std::error::Error>> {
   ([hpp](https://github.com/PredatorCZ/HavokLib/blob/master/source/hka_spline_decompressor.hpp),
   [cpp](https://github.com/PredatorCZ/HavokLib/blob/master/source/hka_spline_decompressor.cpp))
 - `hkxcmd_ids`: © 2020 ShikyoKira
+
+The compiler and decompiler of scripts are from [papyrus_analyzer](https://github.com/SARDONYX-sard/papyrus_analyzer)
+(MIT OR Apache-2.0).
 
 Parts under other licenses: 64bit offsets of the classes from
 [HKX2Library](https://github.com/ret2end/HKX2Library) ([MIT](./LICENSES/MIT.txt), © 2021 kreny),

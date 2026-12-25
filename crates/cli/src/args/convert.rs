@@ -1,6 +1,8 @@
 //! Converts files of all kinds.
 #[cfg(feature = "animation")]
 pub mod animation;
+#[cfg(feature = "papyrus")]
+mod papyrus;
 
 use crate::{
     contents::{self, Target},
@@ -22,7 +24,8 @@ pub fn examples() -> String {
     use super::color::{Example, examples};
     let intro = "\
 Without `-f`, the name of the output tells the format. Without both, each file becomes what is needed most:
-  hkx -> XML, XML -> hkx (64bit), fbx, kf, json -> hkx (64bit), esp -> XML, XML of an esp -> esp
+  hkx -> XML, XML -> hkx (64bit), fbx, kf, json -> hkx (64bit), esp -> XML, XML of an esp -> esp,
+  psc -> pex, pex -> psc
 
 Folders need `-f`. All files that can be converted are taken, except for JSON and plugins. `--from` takes only one kind.";
     examples(
@@ -51,6 +54,12 @@ Folders need `-f`. All files that can be converted are taken, except for JSON an
                 "hkxc convert ./MyMod/meshes/actors -o ./out -f fbx",
             )
             .with_note("the paths tell the actors, so there is no `-s`"),
+            #[cfg(feature = "papyrus")]
+            Example::new(
+                "Compile the scripts of a mod, and decompile them",
+                "hkxc convert ./MyMod/Source/Scripts -o ./MyMod/Scripts -f pex",
+            )
+            .with_note("back: `-f psc`. Sources of other mods: `--import`"),
             #[cfg(feature = "esp")]
             Example::new("Plugin -> XML, and back", "hkxc convert MyMod.esp"),
             #[cfg(feature = "hk2014")]
@@ -65,7 +74,7 @@ Folders need `-f`. All files that can be converted are taken, except for JSON an
 #[derive(Debug, Default, clap::Args)]
 #[clap(arg_required_else_help = true, after_long_help = examples())]
 pub(crate) struct Args {
-    /// Files or folders: hkx, xml, fbx, kf, json, esp
+    /// Files or folders: hkx, xml, fbx, kf, json, esp, psc, pex
     #[clap(required_unless_present = "input")]
     pub inputs: Vec<PathBuf>,
     /// The same as an input without `-i`
@@ -88,9 +97,18 @@ pub(crate) struct Args {
     #[clap(long, value_parser = parse_edition)]
     pub edition: Option<&'static Schema>,
 
+    /// The `Data` folder of the game. Without it, the installed Skyrim is used
+    #[cfg(any(feature = "animation", feature = "papyrus"))]
+    #[clap(long, value_name = "FOLDER")]
+    pub data: Option<PathBuf>,
+
     #[cfg(feature = "animation")]
     #[clap(flatten)]
     pub animation: animation::AnimationArgs,
+
+    #[cfg(feature = "papyrus")]
+    #[clap(flatten)]
+    pub papyrus: papyrus::PapyrusArgs,
 }
 
 /// `2010`, `2014`
@@ -129,6 +147,10 @@ pub enum Format {
     /// Plugin (from XML)
     #[value(aliases = ["esm", "esl"])]
     Esp,
+    /// Source of a script (from pex). Comments and default values of parameters are not in the pex
+    Psc,
+    /// Compiled script (from psc)
+    Pex,
 }
 
 impl Format {
@@ -140,6 +162,8 @@ impl Format {
             Self::Kf => FileKind::Kf,
             Self::Json => FileKind::Json,
             Self::Esp => FileKind::Plugin,
+            Self::Psc => FileKind::Psc,
+            Self::Pex => FileKind::Pex,
         }
     }
 
@@ -166,6 +190,8 @@ impl Format {
                 matches!(from, FileKind::Hkx)
             }
             Self::Esp => matches!(from, FileKind::Xml),
+            Self::Psc => matches!(from, FileKind::Pex),
+            Self::Pex => matches!(from, FileKind::Psc),
         }
     }
 
@@ -178,6 +204,8 @@ impl Format {
             FileKind::Kf => Self::Kf,
             FileKind::Json => Self::Json,
             FileKind::Plugin => Self::Esp,
+            FileKind::Psc => Self::Psc,
+            FileKind::Pex => Self::Pex,
             FileKind::Archive => return None,
         })
     }
@@ -187,6 +215,8 @@ impl Format {
             FileKind::Xml if files::is_plugin_xml(input)? => Self::Esp,
             FileKind::Hkx | FileKind::Plugin => Self::Xml,
             FileKind::Xml | FileKind::Fbx | FileKind::Kf | FileKind::Json => Self::Amd64,
+            FileKind::Psc => Self::Pex,
+            FileKind::Pex => Self::Psc,
             FileKind::Archive => return Err(Error::other("use `hkxc bsa unpack` for archives")),
         })
     }
@@ -223,7 +253,9 @@ pub fn convert(args: &Args) -> Result<()> {
     let converter = Converter {
         args,
         #[cfg(feature = "animation")]
-        rigs: super::actor::rigs::Rigs::of_args(&args.animation, &jobs),
+        rigs: super::actor::rigs::Rigs::of_args(&args.animation, args.data.as_deref(), &jobs),
+        #[cfg(feature = "papyrus")]
+        compiler: papyrus::Compiler::for_jobs(&args.papyrus, args.data.as_deref(), &jobs),
     };
     let mut results = progress::for_each(&jobs, |job| converter.convert(job));
     if let ([job], Some(Err(_))) = (jobs.as_slice(), results.last())
@@ -354,6 +386,9 @@ struct Converter<'a> {
     args: &'a Args,
     #[cfg(feature = "animation")]
     rigs: super::actor::rigs::Rigs<'a>,
+    /// `None`: there is nothing to compile.
+    #[cfg(feature = "papyrus")]
+    compiler: Option<papyrus::Compiler>,
 }
 
 impl Converter<'_> {
@@ -373,6 +408,27 @@ impl Converter<'_> {
             }
             (FileKind::Plugin, _) => Err(Error::other("a plugin can only become XML")),
             (_, Format::Esp) => Err(Error::other("only XML can become a plugin")),
+            #[cfg(feature = "papyrus")]
+            (FileKind::Psc, Format::Pex) => match &self.compiler {
+                Some(compiler) => compiler.compile(&job.input, &job.output).map(|()| None),
+                None => Ok(None),
+            },
+            #[cfg(feature = "papyrus")]
+            (FileKind::Pex, Format::Psc) => {
+                papyrus::decompile(&job.input, &job.output).map(|()| None)
+            }
+            #[cfg(not(feature = "papyrus"))]
+            (FileKind::Psc | FileKind::Pex, _) | (_, Format::Psc | Format::Pex) => {
+                Err(Error::NoFeature("papyrus"))
+            }
+            #[cfg(feature = "papyrus")]
+            (FileKind::Psc, _) => Err(Error::other("a psc file can only become a pex file")),
+            #[cfg(feature = "papyrus")]
+            (FileKind::Pex, _) => Err(Error::other("a pex file can only become a psc file")),
+            #[cfg(feature = "papyrus")]
+            (_, Format::Psc | Format::Pex) => Err(Error::other(
+                "only a psc file can become a pex file, and back",
+            )),
             (FileKind::Archive, _) => Err(Error::other("use `hkxc bsa unpack` for archives")),
             (FileKind::Hkx | FileKind::Xml, format) => {
                 files::with_document(&job.input, |document| match format.target() {
@@ -515,6 +571,56 @@ mod tests {
         std::fs::remove_file(&path).unwrap();
         to_the_other_format(vec![dir.0.join("a.esl")]).unwrap();
         assert_eq!(files::read_text(&path).unwrap(), xml);
+    }
+
+    #[cfg(feature = "papyrus")]
+    #[test]
+    fn scripts_there_and_back() {
+        const SOURCE: &str = "ScriptName Child extends Base Hidden\n\nInt Function Twice(Int x)\n  Return Add(x, x) ; a comment\nEndFunction\n";
+        const BASE: &str =
+            "ScriptName Base\n\nInt Function Add(Int a, Int b)\n  Return a + b\nEndFunction\n";
+        let dir = TempDir::new("scripts");
+        let path = |path: &str| dir.0.join(path);
+        files::write(&path("src/Child.psc"), SOURCE).unwrap();
+        files::write(&path("src/inner/Base.psc"), BASE).unwrap();
+        files::write(
+            &path("game/Scripts/Source/Form.psc"),
+            "ScriptName Form Hidden\n",
+        )
+        .unwrap();
+        files::write(&path("bad/Bad.psc"), "ScriptName Bad\n\nInt x = Missing\n").unwrap();
+
+        let args = |input: &str, output: &str, format| Args {
+            inputs: vec![path(input)],
+            output: Some(path(output)),
+            format: Some(format),
+            data: Some(path("game")),
+            ..Args::default()
+        };
+        convert(&args("src", "pex", Format::Pex)).unwrap();
+        assert!(path("pex/inner/Base.pex").exists());
+
+        // The other script is found next to it, and in the folder of `--import`.
+        convert(&args("src/Child.psc", "one/Child.pex", Format::Pex)).unwrap();
+        files::write(&path("alone/Child.psc"), SOURCE).unwrap();
+        let mut alone = args("alone/Child.psc", "alone/Child.pex", Format::Pex);
+        let error = convert(&alone).unwrap_err().to_string();
+        assert!(error.contains("unknown script `Base`"), "{error}");
+        alone.papyrus.import = vec![path("src/inner")];
+        convert(&alone).unwrap();
+        alone.data = Some(path("no game"));
+        let error = convert(&alone).unwrap_err().to_string();
+        assert!(error.contains("sources of the game"), "{error}");
+
+        convert(&args("pex", "back", Format::Psc)).unwrap();
+        let back = files::read_text(&path("back/Child.psc")).unwrap();
+        assert!(back.contains("Child extends Base Hidden"), "{back}");
+        assert!(back.contains("Return Add(x, x)"), "{back}");
+
+        let error = convert(&args("bad/Bad.psc", "Bad.pex", Format::Pex)).unwrap_err();
+        assert!(error.to_string().contains("Bad.psc(3,"), "{error}");
+        assert!(!path("Bad.pex").exists());
+        assert!(convert(&args("src/Child.psc", "a.xml", Format::Xml)).is_err());
     }
 
     #[test]

@@ -39,6 +39,13 @@ lz4_flex    = { version = "0.14.2", default-features = false, features = ["frame
 memmap2     = "0.9.9"
 miniz_oxide = { version = "0.9.1", default-features = false, features = ["with-alloc"] }
 
+# Compiler and decompiler of Papyrus
+papyrus_compiler   = { git = "https://github.com/SARDONYX-sard/papyrus_analyzer", default-features = false }
+papyrus_decompiler = { git = "https://github.com/SARDONYX-sard/papyrus_analyzer" }
+papyrus_ide        = { git = "https://github.com/SARDONYX-sard/papyrus_analyzer" }
+papyrus_intern     = { git = "https://github.com/SARDONYX-sard/papyrus_analyzer" }
+papyrus_pex        = { git = "https://github.com/SARDONYX-sard/papyrus_analyzer" }
+
 # workspace members
 auto_charset = { path = "./crates/auto_charset" }
 bsa          = { path = "./crates/bsa" }

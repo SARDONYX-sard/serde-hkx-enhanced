@@ -29,6 +29,8 @@ jobs:
         run: cargo +nightly fmt --all --check
       - name: Check license, dependencies
         uses: EmbarkStudios/cargo-deny-action@v2.1.5
+        with:
+          rust-version: "1.100" # Its own is too old for the manifests of the git dependencies.
 
   lint:
     strategy:

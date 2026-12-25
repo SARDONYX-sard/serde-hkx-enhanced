@@ -1,6 +1,6 @@
 use crate::{
     WriteError,
-    spline::{MAX_FRAMES, encode},
+    spline::{Encoded, MAX_FRAMES, encode},
 };
 use hkx::{
     Document, Header, Name, ObjId, Object, Value,
@@ -135,7 +135,11 @@ fn spline_object<'t>(
     let last_frame = frames.saturating_sub(1);
     let stride = MAX_FRAMES.saturating_sub(1);
     let blocks = last_frame.div_ceil(stride).max(1);
-    let (data, offsets) = encode(tracks.clone(), blocks)?;
+    let Encoded {
+        data,
+        block_offsets,
+        float_block_offsets,
+    } = encode(tracks.clone(), blocks)?;
 
     // Exact, so that the last frame is at the end.
     let frame_duration = match last_frame {
@@ -169,7 +173,10 @@ fn spline_object<'t>(
         Ok(n) => Ok(Value::I32(n)),
         Err(_) => Err(WriteError::TooLarge),
     };
-    let offsets: Vec<u8> = offsets.iter().flat_map(|n| n.to_le_bytes()).collect();
+    let pod = |offsets: Vec<u32>| {
+        let bytes: Vec<u8> = offsets.iter().flat_map(|n| n.to_le_bytes()).collect();
+        Value::Pod(bytes.into())
+    };
     build(
         schema,
         "hkaSplineCompressedAnimation",
@@ -195,7 +202,8 @@ fn spline_object<'t>(
             ("blockDuration", Value::F32(block_duration)),
             ("blockInverseDuration", Value::F32(1.0 / block_duration)),
             ("frameDuration", Value::F32(frame_duration)),
-            ("blockOffsets", Value::Pod(offsets.into())),
+            ("blockOffsets", pod(block_offsets)),
+            ("floatBlockOffsets", pod(float_block_offsets)),
             ("data", Value::Pod(data.into())),
         ],
     )

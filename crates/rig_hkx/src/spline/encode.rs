@@ -17,15 +17,32 @@ pub const MAX_FRAMES: usize = 256;
 /// Smaller movements are none.
 const EPSILON: f32 = 1.0e-5;
 
-/// `hkaSplineCompressedAnimation.data`, and where its blocks start.
+/// `hkaSplineCompressedAnimation.data`, and where the parts of its blocks are.
+#[derive(Debug, Default)]
+pub struct Encoded {
+    pub data: Vec<u8>,
+    /// `blockOffsets`: the start of each block in `data`.
+    pub block_offsets: Vec<u32>,
+    /// `floatBlockOffsets`: the end of the transforms of each block, from the start of the block.
+    ///
+    /// The float tracks would follow there. The game reads it for each block even if there are no such
+    /// tracks, and crashes without it.
+    pub float_block_offsets: Vec<u32>,
+}
+
+/// Compresses the tracks.
 ///
 /// There is one control point for each frame, with straight lines between them.
 pub fn encode<'a>(
     tracks: impl Iterator<Item = &'a [Transform]> + Clone,
     blocks: usize,
-) -> Result<(Vec<u8>, Vec<u32>), WriteError> {
-    let mut data = Vec::new();
-    let mut offsets = Vec::with_capacity(blocks);
+) -> Result<Encoded, WriteError> {
+    let offset = |n: usize| u32::try_from(n).map_err(|_| WriteError::TooLarge);
+    let mut encoded = Encoded {
+        data: Vec::new(),
+        block_offsets: Vec::with_capacity(blocks),
+        float_block_offsets: Vec::with_capacity(blocks),
+    };
     let mut kinds = Vec::new();
     let mut body = Vec::new();
     let mut rotations = Vec::with_capacity(MAX_FRAMES);
@@ -44,12 +61,15 @@ pub fn encode<'a>(
             let scale = vector(&mut body, frames, |frame| frame.scale, 1.0);
             kinds.extend_from_slice(&[FORMATS, position, rotation, scale]);
         }
-        offsets.push(u32::try_from(data.len()).map_err(|_| WriteError::TooLarge)?);
-        data.extend_from_slice(&kinds);
-        data.extend_from_slice(&body);
-        align(&mut data, 16);
+        encoded.block_offsets.push(offset(encoded.data.len())?);
+        encoded
+            .float_block_offsets
+            .push(offset(kinds.len().saturating_add(body.len()))?);
+        encoded.data.extend_from_slice(&kinds);
+        encoded.data.extend_from_slice(&body);
+        align(&mut encoded.data, 16);
     }
-    Ok((data, offsets))
+    Ok(encoded)
 }
 
 /// Returns the kinds of the axes.

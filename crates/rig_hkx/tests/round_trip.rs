@@ -1,5 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::panic, reason = "This is a test")]
-use hkx::{IdMaps, read_bytes, schema::HK2010, write_bytes};
+use hkx::{Document, IdMaps, Value, read_bytes, schema::HK2010, write_bytes};
 use rig::{Animation, Annotation, Bone, Skeleton, Transform, dot, quat_from_euler_xyz};
 use rig_hkx::{WriteError, read_animations, write_animation};
 
@@ -20,8 +20,12 @@ fn skeleton() -> Skeleton {
 
 /// More frames than one block has.
 fn animation() -> Animation {
+    animation_of(300)
+}
+
+fn animation_of(frames: u16) -> Animation {
     let keys = (0..2u8).flat_map(|bone| {
-        (0..300u16).map(move |frame| {
+        (0..frames).map(move |frame| {
             let x = f32::from(frame) / 50.0;
             Transform {
                 position: [x * f32::from(bone), 2.0, x.sin()],
@@ -35,7 +39,8 @@ fn animation() -> Animation {
         text: "HitFrame".to_owned(),
         track: 0,
     };
-    Animation::new(299.0 / 30.0, 300, keys.collect(), vec![annotation]).unwrap()
+    let duration = (f32::from(frames) - 1.0) / 30.0;
+    Animation::new(duration, frames.into(), keys.collect(), vec![annotation]).unwrap()
 }
 
 #[test]
@@ -79,4 +84,40 @@ fn another_skeleton() {
             tracks: 2
         }
     );
+}
+
+/// The bytes of a field of the animation.
+fn bytes_of<'a>(document: &'a Document<'_>, field: &str) -> &'a [u8] {
+    let spline = document
+        .objects()
+        .find(|(_, object)| object.class.name == "hkaSplineCompressedAnimation");
+    match spline.unwrap().1.get(field) {
+        Some(Value::Pod(bytes)) => bytes,
+        other => panic!("{field}: {other:?}"),
+    }
+}
+
+/// The game reads one for each block, and crashes if there is none.
+#[test]
+fn float_block_offsets_are_the_ends_of_the_transforms() {
+    for (frames, blocks) in [(1, 1), (30, 1), (256, 1), (257, 2), (600, 3)] {
+        let document = write_animation(&animation_of(frames), &skeleton(), &HK2010).unwrap();
+        let offsets = |field| -> Vec<usize> {
+            let (numbers, _) = bytes_of(&document, field).as_chunks::<4>();
+            let numbers = numbers.iter().map(|n| u32::from_le_bytes(*n));
+            numbers.map(|n| usize::try_from(n).unwrap()).collect()
+        };
+        let data = bytes_of(&document, "data").len();
+        let starts = offsets("blockOffsets");
+        let floats = offsets("floatBlockOffsets");
+        assert_eq!(starts.len(), blocks, "{frames} frames");
+        assert_eq!(floats.len(), blocks, "{frames} frames");
+
+        // Without float tracks, only the padding is between it and the next block.
+        let ends = starts.iter().skip(1).copied().chain([data]);
+        for ((start, float), end) in starts.iter().zip(floats).zip(ends) {
+            assert_ne!(float, 0);
+            assert_eq!((start + float).next_multiple_of(16), end, "{frames} frames");
+        }
+    }
 }

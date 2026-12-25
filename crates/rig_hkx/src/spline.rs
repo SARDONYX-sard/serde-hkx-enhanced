@@ -32,7 +32,7 @@ mod decode;
 mod encode;
 
 pub use decode::Block;
-pub use encode::{MAX_FRAMES, encode};
+pub use encode::{Encoded, MAX_FRAMES, encode};
 
 /// Of the packed rotations with 40 bits: 3 parts from -√½ to √½ with 12 bits each.
 const STEP_40: f32 = 0.000_345_436;

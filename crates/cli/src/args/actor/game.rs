@@ -1,11 +1,11 @@
 //! Finds the creatures of Skyrim, in the `Data` folder and its archives.
+use crate::args::installed::data_folder;
 use bsa::DataDir;
 use hkxc_common::error::{Error, Result};
 use std::{
     collections::BTreeSet,
-    env, fs,
+    fs,
     path::{Path, PathBuf},
-    process::Command,
 };
 
 /// For the help.
@@ -43,7 +43,7 @@ impl Game {
     pub fn open(data: Option<&Path>) -> Result<Self> {
         let path = match data {
             Some(path) => path.to_path_buf(),
-            None => installed().ok_or_else(|| {
+            None => data_folder().ok_or_else(|| {
                 Error::other("Skyrim is not installed. Use `--data` for its `Data` folder")
             })?,
         };
@@ -273,50 +273,6 @@ fn is_mesh(files: &BTreeSet<String>, name: &str) -> bool {
     file.ends_with(".nif") && !is_other && !is_heavy
 }
 
-/// The `Data` folder of Skyrim SE, or of LE.
-fn installed() -> Option<PathBuf> {
-    const GAMES: [&str; 2] = ["Skyrim Special Edition", "Skyrim"];
-    let mut folders = Vec::new();
-    for game in GAMES {
-        let key = format!(r"HKLM\SOFTWARE\WOW6432Node\Bethesda Softworks\{game}");
-        folders.extend(registry(&key, "installed path").map(PathBuf::from));
-    }
-
-    let steam = match registry(r"HKCU\Software\Valve\Steam", "SteamPath") {
-        Some(steam) => PathBuf::from(steam),
-        None => env::home_dir()?.join(".steam/steam"),
-    };
-    let list = fs::read_to_string(steam.join("steamapps/libraryfolders.vdf"));
-    let libraries = list.unwrap_or_default();
-    // e.g. `"path"		"D:\\STEAM"`
-    let libraries = libraries.lines().filter_map(|line| {
-        let path = line
-            .trim()
-            .strip_prefix("\"path\"")?
-            .trim()
-            .trim_matches('"');
-        Some(PathBuf::from(path.replace(r"\\", r"\")))
-    });
-    for library in std::iter::once(steam).chain(libraries) {
-        folders.extend(GAMES.map(|game| library.join("steamapps/common").join(game)));
-    }
-    let mut data = folders.into_iter().map(|folder| folder.join("Data"));
-    data.find(|folder| folder.is_dir())
-}
-
-/// A text in the registry of Windows.
-fn registry(key: &str, name: &str) -> Option<String> {
-    if !cfg!(windows) {
-        return None;
-    }
-    let output = Command::new("reg")
-        .args(["query", key, "/v", name])
-        .output();
-    let text = String::from_utf8_lossy(&output.ok()?.stdout).into_owned();
-    let (_, value) = text.split_once("REG_SZ")?;
-    Some(value.lines().next()?.trim().to_owned())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -355,7 +311,7 @@ mod tests {
         let meshes: Vec<_> = actors.iter().map(|actor| actor.meshes.len()).collect();
         assert_eq!(meshes, [1, 0, 1, 1, 0, 0]);
 
-        let data = DataDir::open(env::temp_dir()).unwrap();
+        let data = DataDir::open(std::env::temp_dir()).unwrap();
         let game = Game { data, actors };
         assert_eq!(game.actor("Cow").unwrap().id, "cow");
         assert_eq!(game.actor(r"meshes\actors\draugr\").unwrap().id, "draugr");

@@ -7,6 +7,8 @@ pub(crate) mod color;
 mod convert;
 mod diff;
 mod dump;
+#[cfg(any(feature = "animation", feature = "papyrus"))]
+mod installed;
 mod tree;
 mod verify;
 
@@ -75,7 +77,7 @@ fn examples() -> String {
         ),
         &[
             Example::new(
-                "hkx <-> XML, esp <-> XML, fbx or kf -> hkx, and unpack a bsa",
+                "hkx <-> XML, esp <-> XML, psc <-> pex, fbx or kf -> hkx, and unpack a bsa",
                 "hkxc ./defaultmale.hkx",
             ),
             Example::new(
@@ -140,7 +142,7 @@ impl Args {
 
 #[derive(Debug, clap::Parser)]
 pub(crate) enum SubCommands {
-    /// hkx, XML, FBX, KF, JSON, esp: each other
+    /// hkx, XML, FBX, KF, JSON, esp, psc, pex: each other
     Convert(convert::Args),
 
     /// The creatures of the game, and their animations

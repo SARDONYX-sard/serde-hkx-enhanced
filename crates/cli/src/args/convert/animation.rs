@@ -8,7 +8,7 @@ use crate::{
 };
 use hkx::Document;
 use rig::{Animation, json};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 #[derive(Debug, clap::Args)]
 pub(crate) struct AnimationArgs {
@@ -25,10 +25,6 @@ pub(crate) struct AnimationArgs {
     #[clap(long, help_heading = "Animations")]
     pub additive: bool,
 
-    /// The `Data` folder of the game. Without it, the installed Skyrim is used
-    #[clap(long, value_name = "FOLDER", help_heading = "Animations")]
-    pub data: Option<PathBuf>,
-
     #[clap(flatten)]
     pub meshes: MeshArgs,
 }
@@ -39,7 +35,6 @@ impl Default for AnimationArgs {
             skeleton: None,
             fps: 30.0,
             additive: false,
-            data: None,
             meshes: MeshArgs::default(),
         }
     }
@@ -53,12 +48,12 @@ fn parse_fps(text: &str) -> Result<f64, String> {
 }
 
 impl<'a> Rigs<'a> {
-    pub(super) fn of_args(args: &'a AnimationArgs, jobs: &[Job]) -> Self {
+    pub(super) fn of_args(args: &'a AnimationArgs, data: Option<&'a Path>, jobs: &[Job]) -> Self {
         // They take much longer than the skeleton.
         let has_meshes = jobs.iter().any(|job| job.format.kind() == FileKind::Fbx);
         Self::new(
             args.skeleton.as_deref(),
-            args.data.as_deref(),
+            data,
             has_meshes.then_some(&args.meshes),
             Textures::Embed,
         )

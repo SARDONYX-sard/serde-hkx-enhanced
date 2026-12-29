@@ -1,18 +1,13 @@
 //! [`Document`] -> XML
-use super::{
-    NULL_STRING,
-    entity::{encode, encode_ascii},
-    half_to_f32, math_rows,
-};
+use super::{NULL_STRING, math_rows};
 use crate::{
-    WriteError,
-    bytes::write::ErrorKind,
-    document::{Document, ObjId, Object},
+    Header, WriteError,
     names::{write_integer, write_names},
-    value::{Value, pod},
 };
 use core::fmt::Write as _;
+use havok_document::{Document, ObjId, Object, Value, ValueError, half_to_f32, pod};
 use hkx_schema::{Class, Field, Kind, Shape};
+use stdx::xml::entity::{encode, encode_ascii};
 
 /// Writes XML. The objects are in document order. See [`Document::sort_for_xml`].
 ///
@@ -23,22 +18,22 @@ use hkx_schema::{Class, Field, Kind, Shape};
 /// hkx -> XML
 /// ```no_run
 /// let bytes = std::fs::read("defaultmale.hkx")?;
-/// let mut document = hkx::read_bytes(&bytes)?;
+/// let mut document = hkx::from_bytes(&bytes)?;
 /// document.sort_for_xml();
-/// std::fs::write("defaultmale.xml", hkx::write_xml(&document)?)?;
+/// std::fs::write("defaultmale.xml", hkx::to_xml(&document)?)?;
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
-pub fn write_xml(document: &Document<'_>) -> Result<String, WriteError> {
+pub fn to_xml(document: &Document<'_>) -> Result<String, WriteError> {
     write_document(document, false)
 }
 
-/// Same as [`write_xml`], but fields that XML usually does not have are written, not only their names.
+/// Same as [`to_xml`], but fields that XML usually does not have are written, not only their names.
 ///
-/// [`crate::read_xml`] skips them.
+/// [`crate::from_xml`] skips them.
 ///
 /// # Errors
 /// A value does not have the type of its field.
-pub fn write_xml_with_ignored(document: &Document<'_>) -> Result<String, WriteError> {
+pub fn to_xml_with_ignored(document: &Document<'_>) -> Result<String, WriteError> {
     write_document(document, true)
 }
 
@@ -55,8 +50,8 @@ fn write_document(document: &Document<'_>, with_ignored: bool) -> Result<String,
     writer.line(0, r#"<?xml version="1.0" encoding="ascii"?>"#);
     writer.text(format_args!(
         "<hkpackfile classversion=\"{}\" contentsversion=\"{}\" toplevelobject=\"{top}\">\n\n",
-        document.header.file_version,
-        document.header.contents_version(),
+        document.schema.file_version,
+        Header::of_schema(document.schema).contents_version(),
     ));
     writer.line(1, r#"<hksection name="__data__">"#);
     for (id, object) in document.objects() {
@@ -372,7 +367,7 @@ impl Writer<'_, '_> {
 }
 
 fn wrong_type(field: &Field, value: &Value<'_>) -> WriteError {
-    ErrorKind::WrongType {
+    ValueError::WrongType {
         expected: field.kind,
         actual: value.type_name(),
     }
@@ -382,7 +377,7 @@ fn wrong_type(field: &Field, value: &Value<'_>) -> WriteError {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{Header, Value, document::Object, read_xml};
+    use crate::from_xml;
     use hkx_schema::HK2010;
 
     /// The texts are those of hkxcmd.
@@ -400,14 +395,14 @@ mod tests {
                 "340282346638528859811704183484516925440.000000",
             ),
         ] {
-            let mut document = Document::new(&HK2010, Header::skyrim_se());
+            let mut document = Document::new(&HK2010);
             let mut object = Object::new(HK2010.find("hkbClipGenerator").unwrap());
             *object.get_mut("playbackSpeed").unwrap() = Value::F32(f32::from_bits(bits));
             document.push("#0001", object);
-            let xml = write_xml(&document).unwrap();
+            let xml = to_xml(&document).unwrap();
             assert!(xml.contains(&format!("\"playbackSpeed\">{text}<")), "{xml}");
 
-            let document = read_xml(&xml).unwrap();
+            let document = from_xml(&xml).unwrap();
             let (_, object) = document.objects().next().unwrap();
             let Some(Value::F32(real)) = object.get("playbackSpeed") else {
                 panic!("{object:?}");

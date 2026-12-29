@@ -105,6 +105,8 @@ impl Schema {
 pub struct Class {
     pub name: &'static str,
     pub signature: u32,
+    /// It tells apart classes of the same name with other members. Only tag files have it.
+    pub version: u32,
     pub parent: Option<&'static Self>,
     pub size: Layout,
     /// Inherited fields first, in memory order.

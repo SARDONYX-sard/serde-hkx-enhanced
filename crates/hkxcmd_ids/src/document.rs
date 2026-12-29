@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! IDs for [`hkx::Document`].
+//! IDs for [`Document`].
 #![cfg_attr(test, allow(clippy::indexing_slicing))]
 use core::{fmt, num::NonZeroU32, ops::Range};
-use hkx::{
+use havok_document::{
     Document, Name, ObjId,
     schema::{Class, EnumRef},
 };
@@ -251,16 +251,16 @@ fn missing_object(document: &Document<'_>, target: ObjId) -> IdError {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use hkx::{read_bytes, read_xml, write_xml};
+    use hkx::{from_bytes, from_xml, to_xml};
 
     #[test]
     fn default_male_is_the_same_as_the_xml_of_hkxcmd() {
         let bytes =
             include_bytes!("../../../docs/handson_hex_dump/defaultmale/defaultmale_x86.hkx");
         let xml = include_str!("../../../docs/handson_hex_dump/defaultmale/defaultmale_x86.xml");
-        let mut document = read_bytes(bytes).unwrap();
+        let mut document = from_bytes(bytes).unwrap();
         assign_ids(&mut document).unwrap();
-        assert_eq!(write_xml(&document).unwrap(), xml.replace("\r\n", "\n"));
+        assert_eq!(to_xml(&document).unwrap(), xml.replace("\r\n", "\n"));
 
         let id = document.ids_by_name()["#0010"];
         assert_eq!(document.get(id).unwrap().class.name, "hkbProjectData");
@@ -279,7 +279,7 @@ mod tests {
     #[test]
     fn cycles_end() {
         let xml = xml("");
-        let mut document = read_xml(&xml).unwrap();
+        let mut document = from_xml(&xml).unwrap();
         assign_ids(&mut document).unwrap();
         let classes: Vec<_> = document.objects().map(|(_, o)| o.class.name).collect();
         assert_eq!(
@@ -308,10 +308,10 @@ mod tests {
             ),
         ];
         for (xml, message) in cases {
-            let mut document = read_xml(&xml).unwrap();
-            let before = write_xml(&document).unwrap();
+            let mut document = from_xml(&xml).unwrap();
+            let before = to_xml(&document).unwrap();
             assert_eq!(assign_ids(&mut document).unwrap_err().to_string(), message);
-            assert_eq!(write_xml(&document).unwrap(), before);
+            assert_eq!(to_xml(&document).unwrap(), before);
         }
     }
 }

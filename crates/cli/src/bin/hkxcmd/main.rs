@@ -223,29 +223,24 @@ fn convert(options: &Options, paths: &Paths, input: &Path, inner: &Path) -> Resu
 
 /// What to write, and the extension of the file.
 fn target(options: &Options, output: Option<&Path>) -> (Target, &'static str) {
-    let has_xml_name = match output {
-        Some(output) => output
-            .extension()
-            .is_some_and(|extension| extension.eq_ignore_ascii_case("xml")),
-        None => false,
+    let has_name = |extension: &str| {
+        let name = output.and_then(Path::extension);
+        name.is_some_and(|name| name.eq_ignore_ascii_case(extension))
     };
     let format = match options.format {
         Some(format) => format,
-        None if has_xml_name => Format::Xml,
+        None if has_name("xml") => Format::Xml,
+        None if has_name("hkt") => Format::TagFile,
         None => Format::Win32,
     };
-    let target = match format {
-        Format::Win32 => Target::Hkx(PointerSize::Four),
-        Format::Amd64 => Target::Hkx(PointerSize::Eight),
-        Format::Xml => Target::Xml {
-            with_ignored: options.with_ignored,
-        },
-    };
-    let extension = match target {
-        Target::Xml { .. } => "xml",
-        Target::Hkx(_) => "hkx",
-    };
-    (target, extension)
+    let with_ignored = options.with_ignored;
+    match format {
+        Format::Win32 => (Target::Hkx(PointerSize::Four), "hkx"),
+        Format::Amd64 => (Target::Hkx(PointerSize::Eight), "hkx"),
+        Format::Xml => (Target::Xml { with_ignored }, "xml"),
+        Format::TagFile => (Target::TagFile { with_ignored }, "hkt"),
+        Format::TagXml => (Target::TagXml { with_ignored }, "xml"),
+    }
 }
 
 /// Writes the names of the bones, one in each line.
@@ -326,6 +321,23 @@ mod tests {
         assert_eq!(path(None), "in/sub/x-out.xml");
         assert_eq!(path(Some("b.xml")), "b.xml");
         assert_eq!(path(Some("missing_dir")), "missing_dir/sub/x.xml");
+    }
+
+    #[test]
+    fn formats() {
+        for (format, output, extension) in [
+            (None, None, "hkx"),
+            (None, Some("a.XML"), "xml"),
+            (None, Some("a.hkt"), "hkt"),
+            (Some(Format::TagFile), Some("dir"), "hkt"),
+            (Some(Format::TagXml), None, "xml"),
+        ] {
+            let options = Options {
+                format,
+                ..Options::default()
+            };
+            assert_eq!(target(&options, output.map(Path::new)).1, extension);
+        }
     }
 
     fn output_text(path: &Path) -> String {

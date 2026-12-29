@@ -30,6 +30,7 @@ Converts Havok files, animations, plugins and archives of Skyrim LE/SE (`hk_2010
 |            | Can do                                                                                         |
 | ---------- | ---------------------------------------------------------------------------------------------- |
 | hkx        | 32bit ⇔ 64bit ⇔ XML, with the object IDs of hkxcmd (`#0106`) that patches use                  |
+| Tag files  | hkt ⇔ hkx, hkt ⇔ XML, as hkxcmd writes them (`TAGFILE`, `TAGXML`). Only of Skyrim               |
 | Animations | hkx ⇔ FBX, KF, JSON. FBX files get the meshes and textures of the game                         |
 | Archives   | List, unpack and pack bsa (LE, SE) and ba2 (Fallout 4)                                         |
 | Plugins    | esp, esm, esl ⇔ XML                                                                            |
@@ -47,6 +48,7 @@ Download it from the [releases](https://github.com/SARDONYX-sard/serde-hkx-enhan
 ```sh
 hkxc defaultmale.hkx                          # hkx -> XML. XML -> hkx is the same
 hkxc convert ./LeMod -o ./SeMod -f amd64      # All files of a mod, 32bit -> 64bit
+hkxc convert defaultmale.hkx -f hkt           # Tag file. Its XML: `-f tag-xml`
 
 hkxc actor export cow                         # All animations of the cow in the game -> FBX
 hkxc convert idle.hkx -o idle.fbx -s cow      # One animation -> FBX
@@ -85,10 +87,10 @@ hkx = { git = "https://github.com/SARDONYX-sard/serde-hkx-enhanced" } # features
 ```
 
 ```rust
-use hkx::{Header, IdMaps, Value, read_bytes, write_bytes, write_xml};
+use hkx::{IdMaps, Value};
 
-fn rename(hkx: &[u8]) -> Result<(String, Vec<u8>), Box<dyn std::error::Error>> {
-    let mut document = read_bytes(hkx)?;
+fn rename(bytes: &[u8]) -> Result<(String, Vec<u8>), Box<dyn std::error::Error>> {
+    let (mut document, header) = hkx::from_bytes_with_header(bytes)?;
 
     // Find an object, and edit a field.
     let id = document.ids_by_name()["#0002"];
@@ -103,16 +105,18 @@ fn rename(hkx: &[u8]) -> Result<(String, Vec<u8>), Box<dyn std::error::Error>> {
     }
 
     document.sort_for_xml();
-    let xml = write_xml(&document)?;
+    let xml = hkx::to_xml(&document)?;
     document.sort_for_bytes();
-    let hkx = write_bytes(&document, &Header::skyrim_se(), &IdMaps::of(&document))?;
-    Ok((xml, hkx))
+    let bytes = hkx::to_bytes(&document, &header, &IdMaps::of(&document))?;
+    Ok((xml, bytes))
 }
 ```
 
 | Crate          | Contents                                                               |
 | -------------- | ---------------------------------------------------------------------- |
-| `hkx`          | Reads, edits, checks and writes hkx and XML                            |
+| `havok_document` | The objects of Havok files: edit, sort, check                        |
+| `hkx`          | Reads and writes hkx and its XML                                       |
+| `hkt`          | Reads and writes tag files (hkt, XML)                                  |
 | `hkx_schema`   | Class tables, written by `hkx_schema_gen`                              |
 | `hkxcmd_ids`   | Object IDs of hkxcmd: `assign_ids(&mut document)`                      |
 | `rig`          | Skeletons, animations and meshes without a file format                 |
@@ -126,6 +130,7 @@ fn rename(hkx: &[u8]) -> Result<(String, Vec<u8>), Box<dyn std::error::Error>> {
 
 - [hkx format](./docs/specification/hkx_binary_format.md), [types](./docs/specification/hkx_types.md),
   [example with a hexdump](./docs/handson_hex_dump/defaultmale/readme.md)
+- [Tag file format (hkt)](./docs/specification/tag_file_format.md)
 - [Spline animation format](./docs/specification/spline_animation.md)
 - [Class definitions: origin, format, exceptions](./docs/specification/class_json.md)
 - [Performance](./docs/performance.md)

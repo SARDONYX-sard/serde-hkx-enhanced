@@ -1,11 +1,11 @@
 //! Finds pointers that would crash the game.
 use crate::{
     document::{Document, ObjId},
-    place::Place,
     value::Value,
 };
 use core::fmt;
 use hkx_schema::{Class, Field, Schema};
+use stdx::place::Place;
 
 /// A pointer that is wrong, or that cannot be checked.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -175,7 +175,7 @@ fn wrong_class(schema: &Schema, expected: &'static Class, actual: &'static Class
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{Header, Object};
+    use crate::Object;
     use hkx_schema::HK2010;
 
     fn object(class: &str) -> Object<'static> {
@@ -184,7 +184,7 @@ mod tests {
 
     /// `#0001 hkbStateMachine { states: [#0002] }`, `#0002 hkbStateMachineStateInfo { generator }`
     fn document(generator: &str) -> Document<'static> {
-        let mut document = Document::new(&HK2010, Header::skyrim_se());
+        let mut document = Document::new(&HK2010);
         let machine = document.push("#0001", object("hkbStateMachine"));
         let state = document.push("#0002", object("hkbStateMachineStateInfo"));
         let generator = document.push("#0003", object(generator));

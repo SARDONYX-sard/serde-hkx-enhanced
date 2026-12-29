@@ -18,21 +18,22 @@ enum Step {
 }
 
 impl Place {
-    pub(crate) fn enter_field(&mut self, name: &'static str) {
+    pub fn enter_field(&mut self, name: &'static str) {
         self.steps.push(Step::Field(name));
     }
 
-    pub(crate) fn enter_index(&mut self, index: usize) {
+    pub fn enter_index(&mut self, index: usize) {
         self.steps.push(Step::Index(index));
     }
 
     /// From the outermost to the innermost, for a walk from the outside.
-    pub(crate) fn reversed(mut self) -> Self {
+    #[must_use]
+    pub fn reversed(mut self) -> Self {
         self.steps.reverse();
         self
     }
 
-    pub(crate) fn leave(&mut self) {
+    pub fn leave(&mut self) {
         self.steps.pop();
     }
 

@@ -1,7 +1,7 @@
 //! All objects of one file.
-use crate::{bytes::header::Header, value::Value};
+use crate::value::Value;
 use core::fmt;
-use hkx_schema::{Class, PointerSize, Schema};
+use hkx_schema::{Class, Schema};
 use std::{borrow::Cow, collections::HashMap};
 
 /// A Havok object: one `<hkobject name="...">` in XML.
@@ -44,7 +44,6 @@ pub struct ObjId(u32);
 #[derive(Debug, Clone)]
 pub struct Document<'a> {
     pub schema: &'static Schema,
-    pub header: Header,
     /// `ObjId` is the index.
     slots: Vec<Slot<'a>>,
     /// The order of the objects in the file.
@@ -80,29 +79,12 @@ impl fmt::Display for Name<'_> {
 
 impl<'a> Document<'a> {
     #[must_use]
-    pub const fn new(schema: &'static Schema, header: Header) -> Self {
+    pub const fn new(schema: &'static Schema) -> Self {
         Self {
             schema,
-            header,
             slots: Vec::new(),
             order: Vec::new(),
         }
-    }
-
-    /// The header that the game's own files with these objects have. (little endian)
-    #[must_use]
-    pub fn header_for(&self, pointer_size: PointerSize) -> Header {
-        let has_class = |name| self.objects().any(|(_, object)| object.class.name == name);
-        let mut header = match self.schema.file_version {
-            11 => Header::fallout4(),
-            _ => Header::skyrim_se(),
-        };
-        header.pointer_size = pointer_size;
-        // All animations and skeletons of Fallout 4 have these bytes, and no other file.
-        if self.schema.file_version == 11 && has_class("hkaAnimationContainer") {
-            header.predicates = Some(vec![20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-        }
-        header
     }
 
     /// Adds an object at the end.

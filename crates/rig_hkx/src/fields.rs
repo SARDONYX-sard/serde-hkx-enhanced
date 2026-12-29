@@ -1,6 +1,6 @@
 //! Typed access to the fields of an object.
 use crate::ReadError;
-use hkx::{Object, Value};
+use havok_document::{Object, Value};
 use rig::{Transform, normalize};
 use stdx::num;
 

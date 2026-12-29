@@ -1,5 +1,9 @@
 #![allow(clippy::unwrap_used, clippy::panic, reason = "This is a test")]
-use hkx::{Document, IdMaps, Value, read_bytes, schema::HK2010, write_bytes};
+use hkx::{
+    Document, Header, IdMaps, Value, from_bytes,
+    schema::{HK2010, PointerSize},
+    to_bytes,
+};
 use rig::{Animation, Annotation, Bone, Skeleton, Transform, dot, quat_from_euler_xyz};
 use rig_hkx::{WriteError, read_animations, write_animation};
 
@@ -50,8 +54,13 @@ fn normal_and_additive() {
     for is_additive in [false, true] {
         animation.is_additive = is_additive;
         let document = write_animation(&animation, &skeleton, &HK2010).unwrap();
-        let bytes = write_bytes(&document, &document.header, &IdMaps::of(&document)).unwrap();
-        let document = read_bytes(&bytes).unwrap();
+        let bytes = to_bytes(
+            &document,
+            &Header::for_document(&document, PointerSize::Eight),
+            &IdMaps::of(&document),
+        )
+        .unwrap();
+        let document = from_bytes(&bytes).unwrap();
 
         let mut read = read_animations(&document, &skeleton).unwrap();
         let read = read.pop().unwrap();

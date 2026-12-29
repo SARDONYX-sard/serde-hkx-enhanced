@@ -1,6 +1,6 @@
 [package]
 name        = "hkx_stdx" # Users of these crates may have a `stdx` too, and cargo cannot tell two paths apart.
-description = "Conversions of numbers and reading of bytes, missing in `std`"
+description = "Conversions of numbers, and reading of bytes and XML, missing in `std`"
 version     = "0.0.0"
 
 authors.workspace      = true

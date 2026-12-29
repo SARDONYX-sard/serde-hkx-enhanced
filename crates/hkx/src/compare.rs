@@ -1,13 +1,10 @@
 //! Finds the first difference of two documents.
-use crate::{
-    document::{Document, ObjId},
-    place::Place,
-    value::{Value, pod},
-    xml::{half_to_f32, math_rows, write::element_text},
-};
+use crate::xml::{math_rows, write::element_text};
 use core::fmt;
+use havok_document::{Document, ObjId, Value, half_to_f32, pod};
 use hkx_schema::{Class, Field, Kind, Shape};
 use std::{borrow::Cow, collections::HashMap};
+use stdx::place::Place;
 
 /// Which differences count.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -282,7 +279,7 @@ fn show(field: &Field, value: &Value<'_>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{IdMaps, read_bytes, read_xml, write_bytes};
+    use crate::{Header, IdMaps, from_bytes, from_xml, to_bytes};
 
     fn text(name: &str, time: &str, events: &str) -> String {
         format!(
@@ -296,7 +293,7 @@ mod tests {
     }
 
     fn difference(left: &str, right: &str, precision: Precision) -> Option<String> {
-        let (left, right) = (read_xml(left).unwrap(), read_xml(right).unwrap());
+        let (left, right) = (from_xml(left).unwrap(), from_xml(right).unwrap());
         compare(&left, &right, precision).map(|difference| difference.to_string())
     }
 
@@ -345,13 +342,13 @@ mod tests {
 <hkparam name="parentIndices">-1 0 1</hkparam>
 <hkparam name="referencePose">(1.0 2.0 3.0)(0.0 0.0 0.0 1.0)(1.0 1.0 1.0)</hkparam>
 </hkobject>"##;
-        let left = read_xml(xml).unwrap();
-        let bytes = write_bytes(&left, &left.header, &IdMaps::default()).unwrap();
-        let right = read_bytes(&bytes).unwrap();
+        let left = from_xml(xml).unwrap();
+        let bytes = to_bytes(&left, &Header::skyrim_se(), &IdMaps::default()).unwrap();
+        let right = from_bytes(&bytes).unwrap();
         assert_eq!(compare(&left, &right, Precision::Exact), None);
 
         let other = xml.replace("0 1<", "0 2<");
-        let other = read_xml(&other).unwrap();
+        let other = from_xml(&other).unwrap();
         assert_eq!(
             compare(&right, &other, Precision::Exact)
                 .unwrap()

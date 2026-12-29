@@ -69,7 +69,9 @@ impl<'a> Value<'a> {
         }
     }
 
-    fn default_element(field: &Field) -> Self {
+    /// One element of an array, or the value of any other field
+    #[must_use]
+    pub fn default_element(field: &Field) -> Self {
         if let Some(EnumRef::Enum(names)) = field.names
             && let Some((_, first)) = names.items.first()
             && let Some(value) = Self::from_bits(field.kind, first.cast_unsigned())
@@ -154,7 +156,8 @@ impl<'a> Value<'a> {
     }
 
     /// One element of a [`Value::Pod`] array. `element` must have the size of `kind`.
-    pub(crate) fn from_pod(kind: Kind, element: &'a [u8]) -> Self {
+    #[must_use]
+    pub fn from_pod(kind: Kind, element: &'a [u8]) -> Self {
         let mut bits = [0; 8];
         for (to, from) in bits.iter_mut().zip(element) {
             *to = *from;
@@ -173,7 +176,7 @@ impl<'a> Value<'a> {
     }
 
     /// Appends the little endian bytes. `false` if this value has no fixed bytes.
-    pub(crate) fn push_pod(&self, out: &mut Vec<u8>) -> bool {
+    pub fn push_pod(&self, out: &mut Vec<u8>) -> bool {
         match self {
             Self::Bool(b) => out.push(u8::from(*b)),
             Self::Char(n) | Self::U8(n) => out.push(*n),
@@ -222,7 +225,8 @@ impl<'a> Value<'a> {
     }
 
     /// For error messages.
-    pub(crate) const fn type_name(&self) -> &'static str {
+    #[must_use]
+    pub const fn type_name(&self) -> &'static str {
         match self {
             Self::Bool(_) => "hkBool",
             Self::Char(_) => "hkChar",
@@ -260,6 +264,7 @@ pub struct Pod {
 }
 
 /// `None` for types that need more than their bytes, or whose size depends on the pointer size.
+#[must_use]
 pub const fn pod(kind: Kind) -> Option<Pod> {
     let (size, number) = match kind {
         Kind::Bool | Kind::Char | Kind::I8 | Kind::U8 => (1, 1),

@@ -4,7 +4,7 @@ pub const COMMANDS: &str = "\
 Usage: hkxcmd <command> [options]
 
 Commands:
-  convert    Convert between hkx and XML
+  convert    Convert between hkx, XML and tag files
   convertkf  Convert KF animations to hkx
   exportkf   Convert hkx animations to KF
   retarget   Convert hkx animations for another skeleton
@@ -24,10 +24,12 @@ Usage: hkxcmd convert [options] [input] [output]
 Options:
   -i <path>      A file, a directory (its hkx files), or a pattern like `dir/*.xml`
   -o <path>      A file or directory. Without it, `-out` is added to the name of the input
-  -v:<format>    What to write. Without it: XML if the output is an .xml file, else WIN32
+  -v:<format>    What to write. Without it: by the extension of the output, else WIN32
       WIN32      hkx of Skyrim LE
       AMD64      hkx of Skyrim SE
       XML        XML with the object IDs of hkxcmd
+      TAGFILE    Tag file (hkt)
+      TAGXML     XML of a tag file
   -f <flags>     Joined with `|`
       SAVE_SERIALIZE_IGNORED_MEMBERS
                  Also write the values that XML usually leaves out

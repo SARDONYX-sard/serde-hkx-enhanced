@@ -13,9 +13,12 @@ repository.workspace   = true
 rust-version.workspace = true
 
 [dependencies]
-hkx  = { workspace = true }
+havok_document = { workspace = true }
 rig  = { workspace = true }
 stdx = { workspace = true }
+
+[dev-dependencies]
+hkx = { workspace = true }
 
 [lints]
 workspace = true

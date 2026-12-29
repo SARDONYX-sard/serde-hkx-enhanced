@@ -1,18 +1,13 @@
 //! [`Document`] -> hkx bytes
 use super::{
     header::{Endian, Header},
-    ids::IdMaps,
     read::swap,
 };
-use crate::{
-    document::{Document, ObjId},
-    place::Place,
-    value::{Value, pod},
-};
 use core::fmt;
+use havok_document::{Document, IdMaps, ObjId, Value, ValueError, pod};
 use hkx_schema::{Class, Field, Kind, PointerSize, Shape};
 use std::collections::HashMap;
-use stdx::num::to_usize;
+use stdx::{num::to_usize, place::Place};
 
 /// Writes an hkx file with the pointer size and endian of `header`.
 ///
@@ -25,18 +20,18 @@ use stdx::num::to_usize;
 /// # Example
 /// XML -> 64bit hkx
 /// ```no_run
-/// use hkx::{IdMaps, read_xml, schema::PointerSize, write_bytes};
+/// use hkx::{Header, IdMaps, schema::PointerSize};
 ///
 /// let xml = std::fs::read_to_string("defaultmale.xml")?;
-/// let mut document = read_xml(&xml)?;
+/// let mut document = hkx::from_xml(&xml)?;
 /// document.sort_for_bytes();
-/// let header = document.header_for(PointerSize::Eight);
+/// let header = Header::for_document(&document, PointerSize::Eight);
 /// // The names of events and variables, for patches that have `$eventID[name]$`
 /// let ids = IdMaps::of(&document);
-/// std::fs::write("defaultmale.hkx", write_bytes(&document, &header, &ids)?)?;
+/// std::fs::write("defaultmale.hkx", hkx::to_bytes(&document, &header, &ids)?)?;
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
-pub fn write_bytes(
+pub fn to_bytes(
     document: &Document<'_>,
     header: &Header,
     ids: &IdMaps,
@@ -77,27 +72,7 @@ pub struct WriteError {
 #[non_exhaustive]
 pub enum ErrorKind {
     TooLarge,
-    MissingObject {
-        name: String,
-    },
-    UnknownEvent {
-        name: String,
-    },
-    UnknownVariable {
-        name: String,
-    },
-    OutOfRange {
-        index: usize,
-        kind: Kind,
-    },
-    WrongType {
-        expected: Kind,
-        actual: &'static str,
-    },
-    WrongLength {
-        expected: usize,
-        actual: usize,
-    },
+    Value(ValueError),
     NullInString,
     /// The header is not one for the classes of the document.
     OtherVersion {
@@ -113,24 +88,7 @@ impl fmt::Display for ErrorKind {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::TooLarge => f.write_str("the data is too large for the hkx format"),
-            Self::MissingObject { name } => write!(f, "the object `{name}` does not exist"),
-            Self::UnknownEvent { name } => write!(f, "there is no event `{name}`"),
-            Self::UnknownVariable { name } => write!(f, "there is no variable `{name}`"),
-            Self::OutOfRange { index, kind } => {
-                write!(
-                    f,
-                    "the event or variable has index {index}, which does not fit in {kind}"
-                )
-            }
-            Self::WrongType { expected, actual } => {
-                write!(f, "expected {expected}, but got {actual}")
-            }
-            Self::WrongLength { expected, actual } => {
-                write!(
-                    f,
-                    "expected {expected} bytes, elements or fields, but got {actual}"
-                )
-            }
+            Self::Value(error) => error.fmt(f),
             Self::NullInString => f.write_str("the string has a null byte in it"),
             Self::OtherVersion {
                 schema,
@@ -163,6 +121,12 @@ impl std::error::Error for WriteError {}
 impl From<ErrorKind> for WriteError {
     fn from(kind: ErrorKind) -> Self {
         Self { kind, place: None }
+    }
+}
+
+impl From<ValueError> for WriteError {
+    fn from(error: ValueError) -> Self {
+        ErrorKind::Value(error).into()
     }
 }
 
@@ -367,7 +331,7 @@ impl Writer<'_> {
         for (source, target) in &self.global {
             let Some(position) = positions.get(target.index()).copied().flatten() else {
                 let name = document.name(*target).to_string();
-                return Err(ErrorKind::MissingObject { name }.into());
+                return Err(ValueError::MissingObject { name }.into());
             };
             for number in [*source, self.header.data_section, position] {
                 table.extend_from_slice(&self.u32(number));
@@ -385,7 +349,7 @@ impl Writer<'_> {
 
     fn fields(&mut self, class: &'static Class, values: &[Value<'_>], start: usize) -> Result<()> {
         if class.fields.len() != values.len() {
-            return Err(ErrorKind::WrongLength {
+            return Err(ValueError::WrongLength {
                 expected: class.fields.len(),
                 actual: values.len(),
             }
@@ -419,7 +383,7 @@ impl Writer<'_> {
             Shape::Fixed(len) => {
                 let (expected, actual) = (to_usize(len), self.len(field, value)?);
                 if expected != actual {
-                    return Err(ErrorKind::WrongLength { expected, actual }.into());
+                    return Err(ValueError::WrongLength { expected, actual }.into());
                 }
                 self.elements(field, value, offset)
             }
@@ -462,20 +426,20 @@ impl Writer<'_> {
     }
 
     /// Number of elements of an array.
-    fn len(&self, field: &Field, value: &Value<'_>) -> Result<usize, ErrorKind> {
+    fn len(&self, field: &Field, value: &Value<'_>) -> Result<usize, ValueError> {
         match value {
             Value::Array(values) => Ok(values.len()),
             Value::Pod(bytes) => {
                 let size = to_usize(field.size.get(self.header.pointer_size));
                 match (bytes.len().checked_div(size), bytes.len().checked_rem(size)) {
                     (Some(len), Some(0)) => Ok(len),
-                    _ => Err(ErrorKind::WrongLength {
+                    _ => Err(ValueError::WrongLength {
                         expected: size,
                         actual: bytes.len(),
                     }),
                 }
             }
-            value => Err(ErrorKind::WrongType {
+            value => Err(ValueError::WrongType {
                 expected: field.kind,
                 actual: value.type_name(),
             }),
@@ -544,26 +508,16 @@ impl Writer<'_> {
                 }
                 None => Err(wrong_type(field.kind, value)),
             },
-            (kind, Value::EventId(name)) => match self.ids.events.get(name) {
-                Some(index) => self.index(kind, value, index, offset),
-                None => Err(ErrorKind::UnknownEvent {
-                    name: name.to_string(),
-                }
-                .into()),
-            },
-            (kind, Value::VariableId(name)) => match self.ids.variables.get(name) {
-                Some(index) => self.index(kind, value, index, offset),
-                None => Err(ErrorKind::UnknownVariable {
-                    name: name.to_string(),
-                }
-                .into()),
-            },
+            (kind, Value::EventId(_) | Value::VariableId(_)) => {
+                let integer = self.ids.resolve(kind, value)?;
+                self.pod(kind, &integer, offset)
+            }
             (kind, value) => {
                 if let Value::Pod(bytes) = value
                     && let Some(pod) = pod(kind)
                     && pod.size != bytes.len()
                 {
-                    return Err(ErrorKind::WrongLength {
+                    return Err(ValueError::WrongLength {
                         expected: pod.size,
                         actual: bytes.len(),
                     }
@@ -571,26 +525,6 @@ impl Writer<'_> {
                 }
                 self.pod(kind, value, offset)
             }
-        }
-    }
-
-    /// The index of an event or variable, in an integer field.
-    fn index(&mut self, kind: Kind, value: &Value<'_>, index: usize, offset: usize) -> Result<()> {
-        let bits = u64::try_from(index).unwrap_or(u64::MAX);
-        let Some(integer) = Value::from_bits(kind, bits) else {
-            return Err(wrong_type(kind, value));
-        };
-        // A signed type must not turn it into a negative number.
-        let fits = match integer {
-            Value::I8(n) => u64::try_from(n) == Ok(bits),
-            Value::I16(n) => u64::try_from(n) == Ok(bits),
-            Value::I32(n) => u64::try_from(n) == Ok(bits),
-            Value::I64(n) => u64::try_from(n) == Ok(bits),
-            _ => integer.bits() == Some(bits),
-        };
-        match fits {
-            true => self.pod(kind, &integer, offset),
-            false => Err(ErrorKind::OutOfRange { index, kind }.into()),
         }
     }
 
@@ -751,7 +685,7 @@ enum StringEnd {
 }
 
 fn wrong_type(expected: Kind, value: &Value<'_>) -> WriteError {
-    ErrorKind::WrongType {
+    ValueError::WrongType {
         expected,
         actual: value.type_name(),
     }

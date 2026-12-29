@@ -1,22 +1,15 @@
 //! hkx bytes -> [`Document`]
 use super::{
-    dump,
     header::{Endian, Header, Section},
     input::{Input, add, mul},
 };
-use crate::{
-    document::{Document, Name, ObjId, Object},
-    place::Place,
-    value::{Value, pod},
-};
 use core::fmt;
+use havok_document::{Document, Name, ObjId, Object, Value, pod};
 use hkx_schema::{Class, Field, Kind, PointerSize, Schema, Shape};
 use std::{borrow::Cow, collections::HashMap};
-use stdx::num::to_usize;
+use stdx::{dump, num::to_usize, place::Place};
 
 /// Reads an hkx file. The document borrows strings and arrays from `bytes`.
-///
-/// Pointer size and endian are taken from the header.
 ///
 /// # Errors
 /// The file is broken, is not hkx, or has an unknown class. The error shows the field and the bytes.
@@ -24,15 +17,38 @@ use stdx::num::to_usize;
 /// # Example
 /// ```no_run
 /// let bytes = std::fs::read("defaultmale.hkx")?;
-/// let document = hkx::read_bytes(&bytes)?;
+/// let document = hkx::from_bytes(&bytes)?;
 /// for (id, object) in document.objects() {
 ///     println!("{} {}", document.name(id), object.class.name);
 /// }
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
-pub fn read_bytes(bytes: &[u8]) -> Result<Document<'_>, ReadError> {
+pub fn from_bytes(bytes: &[u8]) -> Result<Document<'_>, ReadError> {
+    from_bytes_with_header(bytes).map(|(document, _)| document)
+}
+
+/// Same as [`from_bytes`], but also returns the header, to write the file with the same pointer size and endian.
+///
+/// # Errors
+/// Same as [`from_bytes`].
+///
+/// # Example
+/// ```no_run
+/// use hkx::{IdMaps, Value};
+///
+/// let bytes = std::fs::read("defaultmale.hkx")?;
+/// let (mut document, header) = hkx::from_bytes_with_header(&bytes)?;
+/// let id = document.ids_by_name()["#0002"];
+/// if let Some(name) = document.get_mut(id).and_then(|object| object.get_mut("name")) {
+///     *name = Value::String(Some("New name".into()));
+/// }
+/// let bytes = hkx::to_bytes(&document, &header, &IdMaps::of(&document))?;
+/// std::fs::write("new.hkx", bytes)?;
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+pub fn from_bytes_with_header(bytes: &[u8]) -> Result<(Document<'_>, Header), ReadError> {
     match read(bytes) {
-        Ok(document) => Ok(document),
+        Ok(read) => Ok(read),
         Err(error) => Err(ReadError {
             dump: dump::around(bytes, error.offset),
             kind: error.kind,
@@ -88,7 +104,7 @@ impl fmt::Display for ErrorKind {
             }
             Self::OffsetOverflow => f.write_str("an offset or size is too large"),
             Self::NotHkx { magic } => write!(f, "not an hkx file: it starts with {magic:02x?}"),
-            Self::TagFile => f.write_str("this is a tag file (hkt), which is not supported"),
+            Self::TagFile => f.write_str("this is a tag file (hkt), and not an hkx file"),
             Self::UnsupportedPointerSize { size } => {
                 write!(f, "expected a pointer size of 4 or 8, but got {size}")
             }
@@ -187,7 +203,7 @@ impl Failure {
     }
 }
 
-fn read(bytes: &[u8]) -> Result<Document<'_>> {
+fn read(bytes: &[u8]) -> Result<(Document<'_>, Header)> {
     let header = match Header::read(bytes) {
         Ok(header) => header,
         Err((offset, kind)) => {
@@ -215,7 +231,7 @@ fn read(bytes: &[u8]) -> Result<Document<'_>> {
     let names = section(file, &header, header.class_name_section)?;
     let data = section(file, &header, header.data_section)?;
 
-    let mut document = Document::new(schema, header);
+    let mut document = Document::new(schema);
     let objects = objects(file, names.start, data, &mut document)?;
     let mut reader = Reader {
         // Without the fixups, so that no field can be read from them.
@@ -224,7 +240,7 @@ fn read(bytes: &[u8]) -> Result<Document<'_>> {
             file.endian,
         ),
         start: data.start,
-        pointer: document.header.pointer_size,
+        pointer: header.pointer_size,
         local: LocalFixups::read(file, data)?,
         global: global_fixups(file, data, &objects, &mut document)?,
         depth: 0,
@@ -241,7 +257,7 @@ fn read(bytes: &[u8]) -> Result<Document<'_>> {
             }
         }
     }
-    Ok(document)
+    Ok((document, header))
 }
 
 fn slice(file: Input<'_>, start: usize, end: usize) -> Result<&[u8], ErrorKind> {

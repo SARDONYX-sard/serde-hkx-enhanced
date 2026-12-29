@@ -1,5 +1,5 @@
 use crate::{ReadError, fields::Fields, spline::Block};
-use hkx::{Document, Value};
+use havok_document::{Document, Value};
 use rig::{Animation, Annotation, Skeleton, Transform};
 use std::{borrow::Cow, collections::HashMap};
 use stdx::num;

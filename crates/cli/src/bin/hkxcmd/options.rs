@@ -7,6 +7,8 @@ pub enum Format {
     Win32,
     Amd64,
     Xml,
+    TagFile,
+    TagXml,
 }
 
 #[derive(Debug, Default, PartialEq, Eq)]
@@ -90,6 +92,8 @@ fn parse_format(text: &str) -> Result<Format, String> {
         "WIN32" => Format::Win32,
         "AMD64" => Format::Amd64,
         "XML" => Format::Xml,
+        "TAGFILE" => Format::TagFile,
+        "TAGXML" => Format::TagXml,
         _ => return Err(format!("unknown format '{text}'")),
     })
 }
@@ -155,11 +159,17 @@ mod tests {
     }
 
     #[test]
+    fn formats_of_tag_files() {
+        let format = |line| parse(Command::Convert, line).unwrap().format;
+        assert_eq!(format("a.hkx -v:TAGFILE"), Some(Format::TagFile));
+        assert_eq!(format("a.hkx -v TagXml"), Some(Format::TagXml));
+    }
+
+    #[test]
     fn wrong_arguments() {
         let error = |line| parse(Command::Convert, line).unwrap_err();
         assert_eq!(error("a.hkx -v"), "'-v' needs a value");
         assert_eq!(error("a.hkx -v:XM"), "unknown format 'XM'");
-        assert_eq!(error("a.hkx -v:TAGXML"), "unknown format 'TAGXML'");
         assert_eq!(error("a.hkx -f SAVE"), "unknown flag 'SAVE'");
     }
 }

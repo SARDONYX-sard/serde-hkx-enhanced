@@ -1,6 +1,6 @@
 //! Contents of the output files.
 use crate::error::{Error, Result};
-use hkx::{Document, IdMaps, schema::PointerSize, write_bytes, write_xml, write_xml_with_ignored};
+use hkx::{Document, Header, IdMaps, schema::PointerSize};
 
 /// What to write.
 #[derive(Debug, Clone, Copy)]
@@ -11,6 +11,10 @@ pub enum Target {
         /// With the values of `SERIALIZE_IGNORED` fields
         with_ignored: bool,
     },
+    /// Bytes of a tag file (hkt)
+    TagFile { with_ignored: bool },
+    /// XML of a tag file
+    TagXml { with_ignored: bool },
 }
 
 /// Writes a document. Objects that the root does not reach are left out.
@@ -23,9 +27,20 @@ pub fn write(mut document: Document<'_>, target: Target) -> Result<Vec<u8>> {
     let xml = match target {
         Target::Hkx(pointer_size) => {
             document.sort_for_bytes();
-            let header = document.header_for(pointer_size);
-            return write_bytes(&document, &header, &IdMaps::of(&document))
+            let header = Header::for_document(&document, pointer_size);
+            return hkx::to_bytes(&document, &header, &IdMaps::of(&document))
                 .map_err(Error::WriteHkx);
+        }
+        // They have their own order.
+        Target::TagFile { with_ignored } => {
+            return hkt::to_bytes(&document, &IdMaps::of(&document), with_ignored)
+                .map_err(Error::WriteTagFile);
+        }
+        Target::TagXml { with_ignored } => {
+            return match hkt::to_xml(&document, &IdMaps::of(&document), with_ignored) {
+                Ok(xml) => Ok(xml.into_bytes()),
+                Err(error) => Err(Error::WriteTagFile(error)),
+            };
         }
         Target::Xml { with_ignored } => {
             document.sort_for_xml();
@@ -34,8 +49,8 @@ pub fn write(mut document: Document<'_>, target: Target) -> Result<Vec<u8>> {
                 anstream::eprintln!("warning: the objects do not have the IDs of hkxcmd: {error}");
             }
             match with_ignored {
-                true => write_xml_with_ignored(&document),
-                false => write_xml(&document),
+                true => hkx::to_xml_with_ignored(&document),
+                false => hkx::to_xml(&document),
             }
         }
     };
@@ -50,7 +65,7 @@ mod tests {
     use super::*;
 
     fn xml(objects: &str) -> String {
-        let document = hkx::read_xml(objects).unwrap();
+        let document = hkx::from_xml(objects).unwrap();
         let xml = write(
             document,
             Target::Xml {

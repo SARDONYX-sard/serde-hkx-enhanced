@@ -50,6 +50,8 @@ papyrus_pex        = { git = "https://github.com/SARDONYX-sard/papyrus_analyzer"
 auto_charset = { path = "./crates/auto_charset" }
 bsa          = { path = "./crates/bsa" }
 esp          = { path = "./crates/esp" }
+havok_document = { path = "./crates/havok_document" }
+hkt          = { path = "./crates/hkt" }
 hkx          = { path = "./crates/hkx" }
 hkx_schema   = { path = "./crates/hkx_schema" }
 hkxcmd_ids   = { path = "./crates/hkxcmd_ids" }

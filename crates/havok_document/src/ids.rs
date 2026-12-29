@@ -1,8 +1,10 @@
 //! Event and variable names of a behavior.
 use crate::{
     document::{Document, Object},
+    error::ValueError,
     value::Value,
 };
+use hkx_schema::Kind;
 use std::collections::HashMap;
 
 /// Indexes that replace `$eventID[name]$` and `$variableID[name]$`.
@@ -48,6 +50,53 @@ impl IdMaps {
             None => Self::default(),
         }
     }
+
+    /// The index of a [`Value::EventId`] or [`Value::VariableId`], as the integer `kind`
+    ///
+    /// # Errors
+    /// There is no such name, or its index does not fit.
+    pub fn resolve(&self, kind: Kind, value: &Value<'_>) -> Result<Value<'static>, ValueError> {
+        let index = match value {
+            Value::EventId(name) => {
+                self.events
+                    .get(name)
+                    .ok_or_else(|| ValueError::UnknownEvent {
+                        name: name.to_string(),
+                    })?
+            }
+            Value::VariableId(name) => {
+                let index = self.variables.get(name);
+                index.ok_or_else(|| ValueError::UnknownVariable {
+                    name: name.to_string(),
+                })?
+            }
+            _ => {
+                return Err(ValueError::WrongType {
+                    expected: kind,
+                    actual: value.type_name(),
+                });
+            }
+        };
+        let bits = u64::try_from(index).unwrap_or(u64::MAX);
+        let Some(integer) = Value::from_bits(kind, bits) else {
+            return Err(ValueError::WrongType {
+                expected: kind,
+                actual: value.type_name(),
+            });
+        };
+        // A signed type must not turn it into a negative number.
+        let fits = match integer {
+            Value::I8(n) => u64::try_from(n) == Ok(bits),
+            Value::I16(n) => u64::try_from(n) == Ok(bits),
+            Value::I32(n) => u64::try_from(n) == Ok(bits),
+            Value::I64(n) => u64::try_from(n) == Ok(bits),
+            _ => integer.bits() == Some(bits),
+        };
+        match fits {
+            true => Ok(integer),
+            false => Err(ValueError::OutOfRange { index, kind }),
+        }
+    }
 }
 
 fn string_data<'d, 'a>(document: &'d Document<'a>) -> Option<&'d Object<'a>> {
@@ -75,27 +124,4 @@ fn index(names: Option<&Value<'_>>) -> NameIndex {
             _ => "",
         })
         .collect()
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::read_xml;
-
-    const GRAPH: &str = r##"
-<hkobject name="#1" class="hkbBehaviorGraphData"><hkparam name="stringData">#2</hkparam></hkobject>
-<hkobject name="#2" class="hkbBehaviorGraphStringData">
-<hkparam name="eventNames" numelements="2"><hkcstring>MoveStart</hkcstring><hkcstring>moveStop</hkcstring></hkparam>
-</hkobject>"##;
-
-    #[test]
-    fn names_of_the_only_graph() {
-        let ids = IdMaps::of(&read_xml(GRAPH).unwrap());
-        assert_eq!(ids.events.get("MOVESTOP"), Some(1));
-        assert_eq!(ids.variables.get("moveStop"), None);
-
-        let second = r##"<hkobject name="#3" class="hkbBehaviorGraphData"></hkobject>"##;
-        let text = format!("{GRAPH}{second}");
-        assert_eq!(IdMaps::of(&read_xml(&text).unwrap()), IdMaps::default());
-    }
 }

@@ -1,4 +1,4 @@
-//! Reads, edits, checks and writes Havok behavior files.
+//! Reads and writes Havok behavior files (hkx) and their XML.
 //!
 //! ```text
 //! hkx bytes ─┐                      ┌─ hkx bytes (x86 / x64, little / big endian)
@@ -6,35 +6,57 @@
 //! XML ───────┘    sort, check       └─ XML
 //! ```
 //!
+//! # Example
+//! Read a file, print its objects, and write it as XML:
+//! ```no_run
+//! let bytes = std::fs::read("defaultmale.hkx")?;
+//! let mut document = hkx::from_bytes(&bytes)?;
+//! for (id, object) in document.objects() {
+//!     println!("{} {}", document.name(id), object.class.name);
+//! }
+//!
+//! document.sort_for_xml();
+//! let xml = hkx::to_xml(&document)?;
+//! std::fs::write("defaultmale.xml", xml)?;
+//! # Ok::<(), Box<dyn std::error::Error>>(())
+//! ```
+//!
+//! Read XML, edit a field, and write it for Skyrim SE:
+//! ```no_run
+//! use hkx::{Header, IdMaps, Value};
+//!
+//! let xml = std::fs::read_to_string("0_master.xml")?;
+//! let mut document = hkx::from_xml(&xml)?;
+//! let id = document.ids_by_name()["#0106"];
+//! if let Some(speed) = document.get_mut(id).and_then(|clip| clip.get_mut("playbackSpeed")) {
+//!     *speed = Value::F32(1.5);
+//! }
+//!
+//! document.sort_for_bytes();
+//! let bytes = hkx::to_bytes(&document, &Header::skyrim_se(), &IdMaps::of(&document))?;
+//! std::fs::write("0_master.hkx", bytes)?;
+//! # Ok::<(), Box<dyn std::error::Error>>(())
+//! ```
+//!
 //! One engine walks the tables of [`hkx_schema`]; there is no code per Havok class.
 
 pub mod bytes;
-pub mod check;
 pub mod compare;
-mod convert;
-mod document;
 mod names;
-mod place;
-mod sort;
-mod value;
 pub mod xml;
 
 pub use bytes::{
     header::{Endian, Header},
-    ids::{IdMaps, NameIndex},
-    read::read_bytes,
-    write::{WriteError, write_bytes},
+    read::{from_bytes, from_bytes_with_header},
+    write::{WriteError, to_bytes},
 };
-pub use convert::{ConvertError, Lost};
-pub use document::{Document, Name, ObjId, Object};
-pub use hkx_schema as schema;
+pub use havok_document::{
+    Document, IdMaps, Name, ObjId, Object, Value, XmlError as ReadError, schema,
+};
 pub use names::parse_names;
-pub use place::Place;
-pub use value::Value;
 pub use xml::{
-    f32_to_half, half_to_f32,
-    read::{ReadError, read_xml},
-    write::{write_xml, write_xml_with_ignored},
+    read::from_xml,
+    write::{to_xml, to_xml_with_ignored},
 };
 
 /// For errors.

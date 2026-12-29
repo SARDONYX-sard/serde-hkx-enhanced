@@ -1,16 +1,14 @@
 //! Reads the values of fields from XML.
-use super::{
-    NULL_STRING, f32_to_half, math_rows,
-    scan::{Failure, Result, Scanner, error_at},
-};
-use crate::{
-    document::{ObjId, Object},
-    names::parse_names,
-    value::{Value, pod},
-};
+use super::{NULL_STRING, math_rows};
+use crate::names::parse_names;
+use havok_document::{ObjId, Object, Value, f32_to_half, pod};
 use hkx_schema::{Class, EnumRef, Field, Kind, Shape};
 use std::borrow::Cow;
-use stdx::num::to_usize;
+use stdx::{
+    failure::{Result, error_at},
+    num::to_usize,
+    xml::scan::Scanner,
+};
 
 /// What differs between the texts that have values in them, e.g. a whole file and a patch.
 pub trait Dialect<'a> {
@@ -53,20 +51,6 @@ pub enum Limits {
 pub struct ValueReader<'a, D> {
     pub scanner: Scanner<'a>,
     pub dialect: D,
-}
-
-impl Failure {
-    #[must_use]
-    pub fn in_field(mut self, name: &'static str) -> Self {
-        self.place.get_or_insert_default().enter_field(name);
-        self
-    }
-
-    #[must_use]
-    pub fn in_index(mut self, index: usize) -> Self {
-        self.place.get_or_insert_default().enter_index(index);
-        self
-    }
 }
 
 impl<'a, D: Dialect<'a>> ValueReader<'a, D> {

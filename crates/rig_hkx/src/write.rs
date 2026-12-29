@@ -3,8 +3,8 @@ use crate::{
     read::PAIRED,
     spline::{Encoded, MAX_FRAMES, encode},
 };
-use hkx::{
-    Document, Header, Name, ObjId, Object, Value,
+use havok_document::{
+    Document, Name, ObjId, Object, Value,
     schema::{HK2010, Schema},
 };
 use rig::{Animation, Skeleton, Transform};
@@ -21,7 +21,7 @@ use stdx::num;
 ///   #0005 hkMemoryResourceContainer
 /// ```
 ///
-/// Write it with [`Document::header_for`].
+/// Write it with `hkx::Header::for_document`.
 ///
 /// # Errors
 /// - The animation does not fit to the skeleton
@@ -46,7 +46,7 @@ pub fn write_animation(
         }
     }
 
-    let mut document = Document::new(schema, Header::skyrim_se());
+    let mut document = Document::new(schema);
     let [root, container, spline, binding, resources] =
         [1, 2, 3, 4, 5].map(|number| document.reserve(Name::Text(format!("#{number:04}").into())));
     let object = |class, fields| build(schema, class, fields);
@@ -106,7 +106,6 @@ pub fn write_animation(
         resources,
         object("hkMemoryResourceContainer", vec![("name", text(""))])?,
     );
-    document.header = document.header_for(document.header.pointer_size);
     document.sort_for_bytes();
     Ok(document)
 }

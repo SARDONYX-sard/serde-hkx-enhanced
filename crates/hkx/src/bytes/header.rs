@@ -1,6 +1,7 @@
 //! Root header.
 use super::{input::Input, read::ErrorKind};
-use hkx_schema::PointerSize;
+use havok_document::Document;
+use hkx_schema::{PointerSize, Schema};
 use stdx::num::to_usize;
 
 /// Byte order of the numbers in a file.
@@ -75,7 +76,7 @@ impl Header {
         header
     }
 
-    /// x64, little endian. Without the predicates, see [`Document::header_for`](crate::Document::header_for).
+    /// x64, little endian. Without the predicates, see [`Header::for_document`].
     #[must_use]
     pub fn fallout4() -> Self {
         Self {
@@ -85,6 +86,32 @@ impl Header {
             predicates: Some(Vec::new()),
             ..Self::skyrim_se()
         }
+    }
+
+    /// x64, little endian. Without the predicates, see [`Header::for_document`].
+    #[must_use]
+    pub fn of_schema(schema: &Schema) -> Self {
+        match schema.file_version {
+            11 => Self::fallout4(),
+            _ => Self::skyrim_se(),
+        }
+    }
+
+    /// The header that the game's own files with these objects have. (little endian)
+    #[must_use]
+    pub fn for_document(document: &Document<'_>, pointer_size: PointerSize) -> Self {
+        let has_class = |name| {
+            document
+                .objects()
+                .any(|(_, object)| object.class.name == name)
+        };
+        let mut header = Self::of_schema(document.schema);
+        header.pointer_size = pointer_size;
+        // All animations and skeletons of Fallout 4 have these bytes, and no other file.
+        if document.schema.file_version == 11 && has_class("hkaAnimationContainer") {
+            header.predicates = Some(vec![20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+        }
+        header
     }
 
     /// e.g. `hk_2010.2.0-r1`

@@ -1,6 +1,6 @@
 //! Reads and writes files.
 use crate::error::{Error, Result};
-use hkx::{Document, read_bytes, read_xml};
+use hkx::Document;
 use std::{
     fs,
     io::{self, Read as _},
@@ -11,7 +11,9 @@ use std::{
 #[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
 pub enum FileKind {
     Hkx,
-    /// Havok, or a plugin
+    /// Tag file of Havok
+    Hkt,
+    /// Havok (hkx or tag file), or a plugin
     Xml,
     Kf,
     Fbx,
@@ -37,6 +39,7 @@ impl FileKind {
             .map(|extension| extension.to_string_lossy().to_ascii_lowercase());
         Ok(match extension.as_deref() {
             Some("hkx") => Self::Hkx,
+            Some("hkt") => Self::Hkt,
             Some("xml") => Self::Xml,
             Some("kf") => Self::Kf,
             Some("fbx") => Self::Fbx,
@@ -53,6 +56,7 @@ impl FileKind {
     pub const fn extension(self) -> &'static str {
         match self {
             Self::Hkx => "hkx",
+            Self::Hkt => "hkt",
             Self::Xml => "xml",
             Self::Kf => "kf",
             Self::Fbx => "fbx",
@@ -66,7 +70,7 @@ impl FileKind {
 
     /// Can it be a [`Document`]?
     pub const fn is_havok(self) -> bool {
-        matches!(self, Self::Hkx | Self::Xml)
+        matches!(self, Self::Hkx | Self::Hkt | Self::Xml)
     }
 }
 
@@ -93,13 +97,21 @@ pub fn with_document_of<T>(
     use_document: impl FnOnce(Document<'_>) -> Result<T>,
 ) -> Result<T> {
     match kind {
-        FileKind::Hkx => match read_bytes(bytes) {
+        FileKind::Hkx => match hkx::from_bytes(bytes) {
             Ok(document) => use_document(document),
             Err(error) => Err(Error::ReadHkx(error)),
         },
+        FileKind::Hkt => match hkt::from_bytes(bytes) {
+            Ok(document) => use_document(document),
+            Err(error) => Err(Error::ReadHkt(Box::new(error))),
+        },
         FileKind::Xml => {
             let text = auto_charset::decode_str_to_utf8(bytes)?;
-            match read_xml(&text) {
+            let document = match hkt::is_tag_xml(&text) {
+                true => hkt::from_xml(&text),
+                false => hkx::from_xml(&text),
+            };
+            match document {
                 Ok(document) => use_document(document),
                 Err(error) => Err(Error::ReadXml(error)),
             }

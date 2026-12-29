@@ -24,6 +24,15 @@ Classes that start with `BS` or `BG` are extensions of Bethesda.
 
 ## Format
 
+Keys of a class that are not obvious:
+
+| Key         | Meaning                                                                                                     |
+| ----------- | ----------------------------------------------------------------------------------------------------------- |
+| `version`   | Version of the members of the class. Only [tag files](./tag_file_format.md) have it                         |
+| `signature` | Hash of the class in hkx files. e.g. `"0x333b85b9"`                                                         |
+
+Keys of a member:
+
 | Key         | Meaning                                                                                                     |
 | ----------- | ----------------------------------------------------------------------------------------------------------- |
 | `name`      | Name of the C++ member                                                                                      |

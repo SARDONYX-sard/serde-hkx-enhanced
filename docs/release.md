@@ -10,10 +10,11 @@
 - `hkxc actor export cow` writes all animations of an actor of the game.
 - `hkxc bsa` lists, unpacks and packs archives. `hkxc convert` changes esp to XML and back.
 - `hkxc convert` compiles scripts (psc -> pex), and decompiles them.
+- `hkxc convert -f hkt` and `-f tag-xml` write tag files of Havok, and all commands read them.
 - `hkxc check` finds pointers to objects of the wrong class. They crash the game.
 - `--edition 2014` writes the file for the Havok version of another game, if it has the same classes.
 - XML always has the object IDs of hkxcmd, and is written as hkxcmd writes it.
-- `hkxcmd` has `convert`, `convertkf`, `exportkf`, `retarget` and `dumplist`.
+- `hkxcmd` has `convert` (also with `TAGFILE` and `TAGXML`), `convertkf`, `exportkf`, `retarget` and `dumplist`.
 
 ## Removed
 

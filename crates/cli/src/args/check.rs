@@ -4,7 +4,7 @@ use crate::{
     error::Result,
     files::{self, FileKind},
 };
-use hkx::check::Problem;
+use havok_document::Problem;
 use std::{io, path::PathBuf};
 
 /// Command examples.
@@ -18,7 +18,7 @@ e.g. #0010 hkbStateMachineStateInfo.generator -> #0042: expected hkbGenerator, [
         ),
         &[
             Example::new("Check one file", "hkxc check ./0_master.hkx"),
-            Example::new("Check all hkx and XML files of a directory", "hkxc check ./meshes"),
+            Example::new("Check all hkx, hkt and XML files of a directory", "hkxc check ./meshes"),
         ],
     )
 }
@@ -26,7 +26,7 @@ e.g. #0010 hkbStateMachineStateInfo.generator -> #0042: expected hkbGenerator, [
 #[derive(Debug, clap::Args)]
 #[clap(arg_required_else_help = true, after_long_help = examples())]
 pub(crate) struct Args {
-    /// hkx/xml file, or a directory
+    /// hkx/hkt/xml file, or a directory
     pub path: PathBuf,
     /// Also show pointers that cannot be checked, because the class tables do not know their type
     #[clap(long)]

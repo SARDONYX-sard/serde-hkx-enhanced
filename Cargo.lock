@@ -240,18 +240,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "havok_document"
+version = "0.0.0"
+dependencies = [
+ "hkx",
+ "hkx_schema",
+ "hkx_stdx",
+ "winnow_ext",
+]
+
+[[package]]
 name = "heck"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
+name = "hkt"
+version = "0.0.0"
+dependencies = [
+ "havok_document",
+ "hkx",
+ "hkx_stdx",
+]
+
+[[package]]
 name = "hkx"
 version = "0.0.0"
 dependencies = [
+ "havok_document",
  "hkx_schema",
  "hkx_stdx",
- "winnow_ext",
 ]
 
 [[package]]
@@ -280,6 +299,8 @@ dependencies = [
  "clap",
  "clap_complete",
  "esp",
+ "havok_document",
+ "hkt",
  "hkx",
  "hkxcmd_ids",
  "imara-diff",
@@ -299,6 +320,7 @@ dependencies = [
 name = "hkxcmd_ids"
 version = "0.0.0"
 dependencies = [
+ "havok_document",
  "hkx",
 ]
 
@@ -502,6 +524,7 @@ dependencies = [
 name = "rig_hkx"
 version = "0.0.0"
 dependencies = [
+ "havok_document",
  "hkx",
  "hkx_stdx",
  "rig",

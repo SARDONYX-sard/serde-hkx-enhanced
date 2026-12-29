@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="ascii"?>
+<hktagfile version="1">
+  <class name="hkRootLevelContainer" version="0">
+    <member name="namedVariants" type="struct" array="true" class="hkRootLevelContainerNamedVariant"/>
+  </class>
+  <class name="hkRootLevelContainerNamedVariant" version="0">
+    <member name="name" type="string"/>
+    <member name="className" type="string"/>
+    <member name="variant" type="ref" class="hkReferencedObject"/>
+  </class>
+  <class name="hkBaseObject" version="0">
+  </class>
+  <class name="hkReferencedObject" version="0" parent="hkBaseObject">
+    <member name="memSizeAndFlags" type="void"/>
+    <member name="referenceCount" type="void"/>
+  </class>
+  <class name="hkbProjectData" version="2" parent="hkReferencedObject">
+    <member name="worldUpWS" type="vec4"/>
+    <member name="stringData" type="ref" class="hkbProjectStringData"/>
+    <member name="defaultEventMode" type="int"/>
+  </class>
+  <class name="hkbProjectStringData" version="1" parent="hkReferencedObject">
+    <member name="animationFilenames" type="string" array="true"/>
+    <member name="behaviorFilenames" type="string" array="true"/>
+    <member name="characterFilenames" type="string" array="true"/>
+    <member name="eventNames" type="string" array="true"/>
+    <member name="animationPath" type="string"/>
+    <member name="behaviorPath" type="string"/>
+    <member name="characterPath" type="string"/>
+    <member name="fullPathToSource" type="string"/>
+    <member name="rootPath" type="void"/>
+  </class>
+
+  <object id="#0001" type="hkRootLevelContainer">
+    <array name="namedVariants" size="1">
+      <struct>
+        <string name="name">hkbProjectData</string>
+        <string name="className">hkbProjectData</string>
+        <ref name="variant">#0002</ref>
+      </struct>
+    </array>
+  </object>
+  <object id="#0002" type="hkbProjectData">
+    <vec4 name="worldUpWS">x00000000 <!-- 0.0 --> x00000000 <!-- 0.0 --> x3f800000 <!-- 1.0 --> x00000000 <!-- 0.0 --></vec4>
+    <ref name="stringData">#0003</ref>
+    <int name="defaultEventMode">2</int>
+  </object>
+  <object id="#0003" type="hkbProjectStringData">
+    <array name="characterFilenames" size="1">
+      <string>Characters\DefaultMale.hkx</string>
+    </array>
+    <string name="animationPath"></string>
+    <string name="behaviorPath"></string>
+    <string name="characterPath"></string>
+    <string name="fullPathToSource"></string>
+  </object>
+</hktagfile>

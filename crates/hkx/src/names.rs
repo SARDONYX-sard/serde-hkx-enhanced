@@ -1,6 +1,6 @@
 //! Names of enum items and flags.
-use crate::value::Value;
 use core::fmt::Write as _;
+use havok_document::Value;
 use hkx_schema::{Enum, EnumRef, Kind};
 use std::borrow::Cow;
 

@@ -4,9 +4,9 @@
 use hkx::{
     Document, Header, IdMaps, Object, Value,
     compare::{Precision, compare},
-    read_bytes, read_xml,
+    from_bytes, from_bytes_with_header, from_xml,
     schema::{HK2010, HK2014, PointerSize},
-    write_bytes, write_xml,
+    to_bytes, to_xml,
 };
 
 /// `hknpConvexPolytopeShape` has all fields of the type `hkRelArray`.
@@ -25,13 +25,13 @@ fn shape(vertices: usize) -> Document<'static> {
     ] {
         *shape.get_mut(name).unwrap() = value;
     }
-    let mut document = Document::new(&HK2014, Header::fallout4());
+    let mut document = Document::new(&HK2014);
     document.push("#0001", shape);
     document
 }
 
 fn write(document: &Document<'_>, header: &Header) -> Result<Vec<u8>, String> {
-    write_bytes(document, header, &IdMaps::default()).map_err(|error| error.to_string())
+    to_bytes(document, header, &IdMaps::default()).map_err(|error| error.to_string())
 }
 
 #[test]
@@ -49,7 +49,7 @@ fn rel_arrays_have_a_length_and_a_distance() {
         assert_eq!(number(field + 2), first - u16::try_from(field).unwrap());
     }
 
-    let read = read_bytes(&bytes).unwrap();
+    let read = from_bytes(&bytes).unwrap();
     assert_eq!(compare(&document, &read, Precision::Exact), None);
 }
 
@@ -68,13 +68,13 @@ fn a_rel_array_too_far_away_is_an_error() {
 fn broken_bytes_never_panic() {
     let bytes = write(&shape(2), &Header::fallout4()).unwrap();
     for offset in 0..bytes.len() {
-        let _ = read_bytes(&bytes[..offset]);
+        let _ = from_bytes(&bytes[..offset]);
         for value in [0, 1, 0x7f, 0xff] {
             let mut bytes = bytes.clone();
             bytes[offset] = value;
-            if let Ok(document) = read_bytes(&bytes) {
-                let _ = write(&document, &document.header);
-                let _ = write_xml(&document);
+            if let Ok((document, header)) = from_bytes_with_header(&bytes) {
+                let _ = write(&document, &header);
+                let _ = to_xml(&document);
             }
         }
     }
@@ -83,12 +83,16 @@ fn broken_bytes_never_panic() {
 #[test]
 fn there_are_no_32bit_files() {
     let document = shape(1);
-    let error = write(&document, &document.header_for(PointerSize::Four)).unwrap_err();
+    let error = write(
+        &document,
+        &Header::for_document(&document, PointerSize::Four),
+    )
+    .unwrap_err();
     assert!(error.contains("hk2014 has no 32bit files"), "{error}");
 
     let mut bytes = write(&document, &Header::fallout4()).unwrap();
     bytes[16] = 4;
-    let error = read_bytes(&bytes).unwrap_err().to_string();
+    let error = from_bytes(&bytes).unwrap_err().to_string();
     assert!(error.contains("hk2014 has no 32bit files"), "{error}");
 }
 
@@ -97,7 +101,7 @@ fn a_header_of_another_version_is_an_error() {
     let error = write(&shape(1), &Header::skyrim_se()).unwrap_err();
     assert!(error.contains("of hk2014, but the header has file version 8"));
 
-    let mut skyrim = Document::new(&HK2010, Header::skyrim_se());
+    let mut skyrim = Document::new(&HK2010);
     skyrim.push("#0001", Object::new(HK2010.find("hkbNode").unwrap()));
     let error = write(&skyrim, &Header::fallout4()).unwrap_err();
     assert!(error.contains("of hk2010, but the header has file version 11"));
@@ -105,14 +109,13 @@ fn a_header_of_another_version_is_an_error() {
 
 #[test]
 fn xml_has_the_version() {
-    let xml = write_xml(&shape(1)).unwrap();
+    let xml = to_xml(&shape(1)).unwrap();
     assert!(
         xml.contains(r#"classversion="11" contentsversion="hk_2014.1.0-r1""#),
         "{xml}"
     );
-    let document = read_xml(&xml).unwrap();
+    let document = from_xml(&xml).unwrap();
     assert_eq!(document.schema.name, "hk2014");
-    assert_eq!(document.header, Header::fallout4());
 }
 
 #[test]
@@ -122,10 +125,10 @@ fn only_animations_have_predicates() {
         "#0002",
         Object::new(HK2014.find("hkaAnimationContainer").unwrap()),
     );
-    let header = document.header_for(PointerSize::Eight);
+    let header = Header::for_document(&document, PointerSize::Eight);
     let mut predicates = vec![0; 16];
     predicates[0] = 20;
     assert_eq!(header.predicates, Some(predicates));
     let bytes = write(&document, &header).unwrap();
-    assert_eq!(read_bytes(&bytes).unwrap().header, header);
+    assert_eq!(from_bytes_with_header(&bytes).unwrap().1, header);
 }

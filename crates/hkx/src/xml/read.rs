@@ -1,20 +1,14 @@
 //! XML -> [`Document`]
-use super::{
-    scan::{Failure, Result, Scanner, error_at},
-    values::{Dialect, ValueReader},
-};
-use crate::{
-    bytes::header::Header,
-    document::{Document, Name, ObjId, Object},
-    place::Place,
-    value::Value,
-};
-use core::fmt;
-use hkx_schema::{HK2010, PointerSize, Schema};
+use super::values::{Dialect, ValueReader};
+use havok_document::{Document, Name, ObjId, Object, Value, XmlError};
+use hkx_schema::{HK2010, Schema};
 use std::{borrow::Cow, collections::HashMap};
-use winnow_ext::ReadableError;
+use stdx::{
+    failure::{Result, error_at},
+    xml::scan::Scanner,
+};
 
-/// Reads XML. The document borrows strings from `text`, and has the header of a 64bit file.
+/// Reads XML. The document borrows strings from `text`.
 ///
 /// `classversion` tells the Havok version. Without it, it is the one of Skyrim.
 ///
@@ -27,10 +21,10 @@ use winnow_ext::ReadableError;
 ///
 /// # Example
 /// ```no_run
-/// use hkx::{Value, read_xml};
+/// use hkx::Value;
 ///
 /// let xml = std::fs::read_to_string("0_master.xml")?;
-/// let mut document = read_xml(&xml)?;
+/// let mut document = hkx::from_xml(&xml)?;
 /// let ids = document.ids_by_name();
 /// let clip = ids.get("#0106").and_then(|id| document.get_mut(*id));
 /// if let Some(speed) = clip.and_then(|clip| clip.get_mut("playbackSpeed")) {
@@ -38,60 +32,19 @@ use winnow_ext::ReadableError;
 /// }
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
-pub fn read_xml(text: &str) -> std::result::Result<Document<'_>, ReadError> {
+pub fn from_xml(text: &str) -> std::result::Result<Document<'_>, XmlError> {
     let mut reader = ValueReader {
         scanner: Scanner::new(text),
         dialect: Objects {
-            document: Document::new(&HK2010, Header::skyrim_se()),
+            document: Document::new(&HK2010),
             ids: HashMap::new(),
         },
     };
     match file(&mut reader) {
-        Ok(()) => {
-            let mut document = reader.dialect.document;
-            document.header = document.header_for(PointerSize::Eight);
-            Ok(document)
-        }
-        Err(failure) => Err(failure.show(text)),
+        Ok(()) => Ok(reader.dialect.document),
+        Err(failure) => Err(XmlError::new(failure, text)),
     }
 }
-
-/// Why XML could not be read, and where.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ReadError {
-    /// `None`: not in an object.
-    pub place: Option<Place>,
-    /// Message, line and column.
-    pub source: Box<ReadableError>,
-}
-
-impl Failure {
-    /// Adds the line of `text` where this is.
-    #[cold]
-    #[must_use]
-    pub fn show(self, text: &str) -> ReadError {
-        ReadError {
-            place: self.place,
-            source: Box::new(ReadableError::from_display(
-                self.message,
-                text,
-                self.position,
-            )),
-        }
-    }
-}
-
-impl fmt::Display for ReadError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.source)?;
-        match &self.place {
-            Some(place) => write!(f, "\n  in {place}"),
-            None => Ok(()),
-        }
-    }
-}
-
-impl std::error::Error for ReadError {}
 
 /// The objects read so far, by name.
 struct Objects<'a> {

@@ -1,5 +1,5 @@
 use crate::{ReadError, fields::Fields};
-use hkx::{Document, Value};
+use havok_document::{Document, Value};
 use rig::{Bone, Skeleton};
 
 /// The skeleton with the most bones. The others in the file are for ragdolls.

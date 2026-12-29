@@ -683,7 +683,7 @@ pub static CLASSES: &[&Class] = &[
     &hkxVertexVectorDataChannel,
 ];
 
-static BGSGamebryoSequenceGenerator: Class = Class { name: "BGSGamebryoSequenceGenerator", signature: 0xc8df2d77, parent: Some(&hkbGenerator), size: l(72, 112), fields: &[
+static BGSGamebryoSequenceGenerator: Class = Class { name: "BGSGamebryoSequenceGenerator", signature: 0xc8df2d77, version: 2, parent: Some(&hkbGenerator), size: l(72, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -702,7 +702,7 @@ static BGSGamebryoSequenceGenerator: Class = Class { name: "BGSGamebryoSequenceG
     F { name: "bDelayedActivate", kind: K::Bool, shape: S::One, offset: l(68, 108), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "bLooping", kind: K::Bool, shape: S::One, offset: l(69, 109), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static BSBoneSwitchGenerator: Class = Class { name: "BSBoneSwitchGenerator", signature: 0xf33d3eea, parent: Some(&hkbGenerator), size: l(64, 112), fields: &[
+static BSBoneSwitchGenerator: Class = Class { name: "BSBoneSwitchGenerator", signature: 0xf33d3eea, version: 1, parent: Some(&hkbGenerator), size: l(64, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -716,7 +716,7 @@ static BSBoneSwitchGenerator: Class = Class { name: "BSBoneSwitchGenerator", sig
     F { name: "pDefaultGenerator", kind: K::Pointer, shape: S::One, offset: l(48, 80), size: l(4, 8), class: Some(&hkbGenerator), names: None, ignored: false },
     F { name: "ChildrenA", kind: K::Pointer, shape: S::Array, offset: l(52, 88), size: l(4, 8), class: Some(&BSBoneSwitchGeneratorBoneData), names: None, ignored: false },
 ] };
-static BSBoneSwitchGeneratorBoneData: Class = Class { name: "BSBoneSwitchGeneratorBoneData", signature: 0xc1215be6, parent: Some(&hkbBindable), size: l(48, 64), fields: &[
+static BSBoneSwitchGeneratorBoneData: Class = Class { name: "BSBoneSwitchGeneratorBoneData", signature: 0xc1215be6, version: 1, parent: Some(&hkbBindable), size: l(48, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -725,7 +725,7 @@ static BSBoneSwitchGeneratorBoneData: Class = Class { name: "BSBoneSwitchGenerat
     F { name: "pGenerator", kind: K::Pointer, shape: S::One, offset: l(32, 48), size: l(4, 8), class: Some(&hkbGenerator), names: None, ignored: false },
     F { name: "spBoneWeight", kind: K::Pointer, shape: S::One, offset: l(36, 56), size: l(4, 8), class: Some(&hkbBoneWeightArray), names: None, ignored: false },
 ] };
-static BSComputeAddBoneAnimModifier: Class = Class { name: "BSComputeAddBoneAnimModifier", signature: 0xa67f8c46, parent: Some(&hkbModifier), size: l(112, 160), fields: &[
+static BSComputeAddBoneAnimModifier: Class = Class { name: "BSComputeAddBoneAnimModifier", signature: 0xa67f8c46, version: 1, parent: Some(&hkbModifier), size: l(112, 160), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -744,7 +744,7 @@ static BSComputeAddBoneAnimModifier: Class = Class { name: "BSComputeAddBoneAnim
     F { name: "scaleLSOut", kind: K::Vector4, shape: S::One, offset: l(80, 128), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "pSkeletonMemory", kind: K::Pointer, shape: S::One, offset: l(96, 144), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static BSCyclicBlendTransitionGenerator: Class = Class { name: "BSCyclicBlendTransitionGenerator", signature: 0x5119eb06, parent: Some(&hkbGenerator), size: l(112, 176), fields: &[
+static BSCyclicBlendTransitionGenerator: Class = Class { name: "BSCyclicBlendTransitionGenerator", signature: 0x5119eb06, version: 1, parent: Some(&hkbGenerator), size: l(112, 176), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -765,7 +765,7 @@ static BSCyclicBlendTransitionGenerator: Class = Class { name: "BSCyclicBlendTra
     F { name: "pTransitionEffect", kind: K::Pointer, shape: S::One, offset: l(96, 160), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "currentMode", kind: K::I8, shape: S::One, offset: l(100, 168), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static BSDecomposeVectorModifier: Class = Class { name: "BSDecomposeVectorModifier", signature: 0x31f6b8b6, parent: Some(&hkbModifier), size: l(80, 112), fields: &[
+static BSDecomposeVectorModifier: Class = Class { name: "BSDecomposeVectorModifier", signature: 0x31f6b8b6, version: 0, parent: Some(&hkbModifier), size: l(80, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -784,7 +784,7 @@ static BSDecomposeVectorModifier: Class = Class { name: "BSDecomposeVectorModifi
     F { name: "z", kind: K::F32, shape: S::One, offset: l(72, 104), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "w", kind: K::F32, shape: S::One, offset: l(76, 108), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static BSDirectAtModifier: Class = Class { name: "BSDirectAtModifier", signature: 0x19a005c0, parent: Some(&hkbModifier), size: l(176, 224), fields: &[
+static BSDirectAtModifier: Class = Class { name: "BSDirectAtModifier", signature: 0x19a005c0, version: 0, parent: Some(&hkbModifier), size: l(176, 224), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -822,7 +822,7 @@ static BSDirectAtModifier: Class = Class { name: "BSDirectAtModifier", signature
     F { name: "directAtTargetLocation", kind: K::Vector4, shape: S::One, offset: l(144, 192), size: l(16, 16), class: None, names: None, ignored: true },
     F { name: "boneChainIndices", kind: K::Void, shape: S::Array, offset: l(160, 208), size: l(0, 0), class: None, names: None, ignored: true },
 ] };
-static BSDistTriggerModifier: Class = Class { name: "BSDistTriggerModifier", signature: 0xb34d2bbd, parent: Some(&hkbModifier), size: l(80, 128), fields: &[
+static BSDistTriggerModifier: Class = Class { name: "BSDistTriggerModifier", signature: 0xb34d2bbd, version: 1, parent: Some(&hkbModifier), size: l(80, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -840,7 +840,7 @@ static BSDistTriggerModifier: Class = Class { name: "BSDistTriggerModifier", sig
     F { name: "distanceTrigger", kind: K::F32, shape: S::One, offset: l(68, 100), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "triggerEvent", kind: K::Struct, shape: S::One, offset: l(72, 104), size: l(8, 16), class: Some(&hkbEventProperty), names: None, ignored: false },
 ] };
-static BSEventEveryNEventsModifier: Class = Class { name: "BSEventEveryNEventsModifier", signature: 0x6030970c, parent: Some(&hkbModifier), size: l(72, 128), fields: &[
+static BSEventEveryNEventsModifier: Class = Class { name: "BSEventEveryNEventsModifier", signature: 0x6030970c, version: 1, parent: Some(&hkbModifier), size: l(72, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -861,7 +861,7 @@ static BSEventEveryNEventsModifier: Class = Class { name: "BSEventEveryNEventsMo
     F { name: "numberOfEventsSeen", kind: K::I32, shape: S::One, offset: l(64, 116), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "calculatedNumberOfEventsBeforeSend", kind: K::I8, shape: S::One, offset: l(68, 120), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static BSEventOnDeactivateModifier: Class = Class { name: "BSEventOnDeactivateModifier", signature: 0x1062d993, parent: Some(&hkbModifier), size: l(52, 96), fields: &[
+static BSEventOnDeactivateModifier: Class = Class { name: "BSEventOnDeactivateModifier", signature: 0x1062d993, version: 1, parent: Some(&hkbModifier), size: l(52, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -876,7 +876,7 @@ static BSEventOnDeactivateModifier: Class = Class { name: "BSEventOnDeactivateMo
     F { name: "padModifier", kind: K::Bool, shape: S::Fixed(3), offset: l(41, 73), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "event", kind: K::Struct, shape: S::One, offset: l(44, 80), size: l(8, 16), class: Some(&hkbEventProperty), names: None, ignored: false },
 ] };
-static BSEventOnFalseToTrueModifier: Class = Class { name: "BSEventOnFalseToTrueModifier", signature: 0x81d0777a, parent: Some(&hkbModifier), size: l(84, 160), fields: &[
+static BSEventOnFalseToTrueModifier: Class = Class { name: "BSEventOnFalseToTrueModifier", signature: 0x81d0777a, version: 1, parent: Some(&hkbModifier), size: l(84, 160), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -902,7 +902,7 @@ static BSEventOnFalseToTrueModifier: Class = Class { name: "BSEventOnFalseToTrue
     F { name: "bSlot2ActivatedLastFrame", kind: K::Bool, shape: S::One, offset: l(81, 153), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "bSlot3ActivatedLastFrame", kind: K::Bool, shape: S::One, offset: l(82, 154), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static BSGetTimeStepModifier: Class = Class { name: "BSGetTimeStepModifier", signature: 0xbda33bfe, parent: Some(&hkbModifier), size: l(48, 88), fields: &[
+static BSGetTimeStepModifier: Class = Class { name: "BSGetTimeStepModifier", signature: 0xbda33bfe, version: 0, parent: Some(&hkbModifier), size: l(48, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -917,7 +917,7 @@ static BSGetTimeStepModifier: Class = Class { name: "BSGetTimeStepModifier", sig
     F { name: "padModifier", kind: K::Bool, shape: S::Fixed(3), offset: l(41, 73), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "timeStep", kind: K::F32, shape: S::One, offset: l(44, 80), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static BSIStateManagerModifier: Class = Class { name: "BSIStateManagerModifier", signature: 0x6cb24f2e, parent: Some(&hkbModifier), size: l(72, 128), fields: &[
+static BSIStateManagerModifier: Class = Class { name: "BSIStateManagerModifier", signature: 0x6cb24f2e, version: 1, parent: Some(&hkbModifier), size: l(72, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -934,17 +934,17 @@ static BSIStateManagerModifier: Class = Class { name: "BSIStateManagerModifier",
     F { name: "stateData", kind: K::Struct, shape: S::Array, offset: l(48, 88), size: l(12, 16), class: Some(&BSIStateManagerModifierBSiStateData), names: None, ignored: false },
     F { name: "myStateListener", kind: K::Struct, shape: S::One, offset: l(60, 104), size: l(12, 24), class: Some(&BSIStateManagerModifierBSIStateManagerStateListener), names: None, ignored: true },
 ] };
-static BSIStateManagerModifierBSIStateManagerStateListener: Class = Class { name: "BSIStateManagerModifierBSIStateManagerStateListener", signature: 0x99463586, parent: Some(&hkbStateListener), size: l(12, 24), fields: &[
+static BSIStateManagerModifierBSIStateManagerStateListener: Class = Class { name: "BSIStateManagerModifierBSIStateManagerStateListener", signature: 0x99463586, version: 0, parent: Some(&hkbStateListener), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "pStateManager", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static BSIStateManagerModifierBSiStateData: Class = Class { name: "BSIStateManagerModifierBSiStateData", signature: 0x6b8a15fc, parent: None, size: l(12, 16), fields: &[
+static BSIStateManagerModifierBSiStateData: Class = Class { name: "BSIStateManagerModifierBSiStateData", signature: 0x6b8a15fc, version: 0, parent: None, size: l(12, 16), fields: &[
     F { name: "pStateMachine", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkbGenerator), names: None, ignored: false },
     F { name: "StateID", kind: K::I32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "iStateToSetAs", kind: K::I32, shape: S::One, offset: l(8, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static BSInterpValueModifier: Class = Class { name: "BSInterpValueModifier", signature: 0x29adc802, parent: Some(&hkbModifier), size: l(64, 104), fields: &[
+static BSInterpValueModifier: Class = Class { name: "BSInterpValueModifier", signature: 0x29adc802, version: 0, parent: Some(&hkbModifier), size: l(64, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -963,7 +963,7 @@ static BSInterpValueModifier: Class = Class { name: "BSInterpValueModifier", sig
     F { name: "gain", kind: K::F32, shape: S::One, offset: l(56, 92), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "timeStep", kind: K::F32, shape: S::One, offset: l(60, 96), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static BSIsActiveModifier: Class = Class { name: "BSIsActiveModifier", signature: 0xb0fde45a, parent: Some(&hkbModifier), size: l(56, 96), fields: &[
+static BSIsActiveModifier: Class = Class { name: "BSIsActiveModifier", signature: 0xb0fde45a, version: 1, parent: Some(&hkbModifier), size: l(56, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -987,7 +987,7 @@ static BSIsActiveModifier: Class = Class { name: "BSIsActiveModifier", signature
     F { name: "bIsActive4", kind: K::Bool, shape: S::One, offset: l(52, 88), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "bInvertActive4", kind: K::Bool, shape: S::One, offset: l(53, 89), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static BSLimbIKModifier: Class = Class { name: "BSLimbIKModifier", signature: 0x8ea971e5, parent: Some(&hkbModifier), size: l(76, 120), fields: &[
+static BSLimbIKModifier: Class = Class { name: "BSLimbIKModifier", signature: 0x8ea971e5, version: 0, parent: Some(&hkbModifier), size: l(76, 120), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1010,7 +1010,7 @@ static BSLimbIKModifier: Class = Class { name: "BSLimbIKModifier", signature: 0x
     F { name: "timeStep", kind: K::F32, shape: S::One, offset: l(68, 104), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "pSkeletonMemory", kind: K::Pointer, shape: S::One, offset: l(72, 112), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static BSLookAtModifier: Class = Class { name: "BSLookAtModifier", signature: 0xd756fc25, parent: Some(&hkbModifier), size: l(160, 224), fields: &[
+static BSLookAtModifier: Class = Class { name: "BSLookAtModifier", signature: 0xd756fc25, version: 4, parent: Some(&hkbModifier), size: l(160, 224), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1043,7 +1043,7 @@ static BSLookAtModifier: Class = Class { name: "BSLookAtModifier", signature: 0x
     F { name: "ballBonesValid", kind: K::Bool, shape: S::One, offset: l(144, 204), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "pSkeletonMemory", kind: K::Pointer, shape: S::One, offset: l(148, 208), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static BSLookAtModifierBoneData: Class = Class { name: "BSLookAtModifierBoneData", signature: 0x29efee59, parent: None, size: l(64, 64), fields: &[
+static BSLookAtModifierBoneData: Class = Class { name: "BSLookAtModifierBoneData", signature: 0x29efee59, version: 0, parent: None, size: l(64, 64), fields: &[
     F { name: "index", kind: K::I16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "fwdAxisLS", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "limitAngleDegrees", kind: K::F32, shape: S::One, offset: l(32, 32), size: l(4, 4), class: None, names: None, ignored: false },
@@ -1052,7 +1052,7 @@ static BSLookAtModifierBoneData: Class = Class { name: "BSLookAtModifierBoneData
     F { name: "enabled", kind: K::Bool, shape: S::One, offset: l(44, 44), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "currentFwdAxisLS", kind: K::Vector4, shape: S::One, offset: l(48, 48), size: l(16, 16), class: None, names: None, ignored: true },
 ] };
-static BSModifyOnceModifier: Class = Class { name: "BSModifyOnceModifier", signature: 0x1e20a97a, parent: Some(&hkbModifier), size: l(80, 112), fields: &[
+static BSModifyOnceModifier: Class = Class { name: "BSModifyOnceModifier", signature: 0x1e20a97a, version: 1, parent: Some(&hkbModifier), size: l(80, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1068,7 +1068,7 @@ static BSModifyOnceModifier: Class = Class { name: "BSModifyOnceModifier", signa
     F { name: "pOnActivateModifier", kind: K::Pointer, shape: S::One, offset: l(48, 80), size: l(4, 8), class: Some(&hkbModifier), names: None, ignored: false },
     F { name: "pOnDeactivateModifier", kind: K::Pointer, shape: S::One, offset: l(64, 96), size: l(4, 8), class: Some(&hkbModifier), names: None, ignored: false },
 ] };
-static BSOffsetAnimationGenerator: Class = Class { name: "BSOffsetAnimationGenerator", signature: 0xb8571122, parent: Some(&hkbGenerator), size: l(128, 176), fields: &[
+static BSOffsetAnimationGenerator: Class = Class { name: "BSOffsetAnimationGenerator", signature: 0xb8571122, version: 1, parent: Some(&hkbGenerator), size: l(128, 176), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1091,7 +1091,7 @@ static BSOffsetAnimationGenerator: Class = Class { name: "BSOffsetAnimationGener
     F { name: "bZeroOffset", kind: K::Bool, shape: S::One, offset: l(112, 160), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "bOffsetValid", kind: K::Bool, shape: S::One, offset: l(113, 161), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static BSPassByTargetTriggerModifier: Class = Class { name: "BSPassByTargetTriggerModifier", signature: 0x703d7b66, parent: Some(&hkbModifier), size: l(112, 160), fields: &[
+static BSPassByTargetTriggerModifier: Class = Class { name: "BSPassByTargetTriggerModifier", signature: 0x703d7b66, version: 1, parent: Some(&hkbModifier), size: l(112, 160), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1110,7 +1110,7 @@ static BSPassByTargetTriggerModifier: Class = Class { name: "BSPassByTargetTrigg
     F { name: "triggerEvent", kind: K::Struct, shape: S::One, offset: l(96, 128), size: l(8, 16), class: Some(&hkbEventProperty), names: None, ignored: false },
     F { name: "targetPassed", kind: K::Bool, shape: S::One, offset: l(104, 144), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static BSRagdollContactListenerModifier: Class = Class { name: "BSRagdollContactListenerModifier", signature: 0x8003d8ce, parent: Some(&hkbModifier), size: l(76, 136), fields: &[
+static BSRagdollContactListenerModifier: Class = Class { name: "BSRagdollContactListenerModifier", signature: 0x8003d8ce, version: 0, parent: Some(&hkbModifier), size: l(76, 136), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1128,7 +1128,7 @@ static BSRagdollContactListenerModifier: Class = Class { name: "BSRagdollContact
     F { name: "throwEvent", kind: K::Bool, shape: S::One, offset: l(60, 112), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "ragdollRigidBodies", kind: K::Pointer, shape: S::Array, offset: l(64, 120), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static BSSpeedSamplerModifier: Class = Class { name: "BSSpeedSamplerModifier", signature: 0xd297fda9, parent: Some(&hkbModifier), size: l(60, 96), fields: &[
+static BSSpeedSamplerModifier: Class = Class { name: "BSSpeedSamplerModifier", signature: 0xd297fda9, version: 1, parent: Some(&hkbModifier), size: l(60, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1146,7 +1146,7 @@ static BSSpeedSamplerModifier: Class = Class { name: "BSSpeedSamplerModifier", s
     F { name: "goalSpeed", kind: K::F32, shape: S::One, offset: l(52, 88), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "speedOut", kind: K::F32, shape: S::One, offset: l(56, 92), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static BSSynchronizedClipGenerator: Class = Class { name: "BSSynchronizedClipGenerator", signature: 0xd83bea64, parent: Some(&hkbGenerator), size: l(256, 304), fields: &[
+static BSSynchronizedClipGenerator: Class = Class { name: "BSSynchronizedClipGenerator", signature: 0xd83bea64, version: 1, parent: Some(&hkbGenerator), size: l(256, 304), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1177,7 +1177,7 @@ static BSSynchronizedClipGenerator: Class = Class { name: "BSSynchronizedClipGen
     F { name: "bAllCharactersInScene", kind: K::Bool, shape: S::One, offset: l(239, 299), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "bAllCharactersAtMarks", kind: K::Bool, shape: S::One, offset: l(240, 300), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static BSTimerModifier: Class = Class { name: "BSTimerModifier", signature: 0x531f3292, parent: Some(&hkbModifier), size: l(64, 112), fields: &[
+static BSTimerModifier: Class = Class { name: "BSTimerModifier", signature: 0x531f3292, version: 0, parent: Some(&hkbModifier), size: l(64, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1195,7 +1195,7 @@ static BSTimerModifier: Class = Class { name: "BSTimerModifier", signature: 0x53
     F { name: "resetAlarm", kind: K::Bool, shape: S::One, offset: l(56, 104), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "secondsElapsed", kind: K::F32, shape: S::One, offset: l(60, 108), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static BSTweenerModifier: Class = Class { name: "BSTweenerModifier", signature: 0x0d2d9a04, parent: Some(&hkbModifier), size: l(176, 208), fields: &[
+static BSTweenerModifier: Class = Class { name: "BSTweenerModifier", signature: 0x0d2d9a04, version: 1, parent: Some(&hkbModifier), size: l(176, 208), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1218,7 +1218,7 @@ static BSTweenerModifier: Class = Class { name: "BSTweenerModifier", signature: 
     F { name: "startTransform", kind: K::QsTransform, shape: S::One, offset: l(112, 144), size: l(48, 48), class: None, names: None, ignored: true },
     F { name: "time", kind: K::F32, shape: S::One, offset: l(160, 192), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static BSiStateTaggingGenerator: Class = Class { name: "BSiStateTaggingGenerator", signature: 0xf0826fc1, parent: Some(&hkbGenerator), size: l(64, 96), fields: &[
+static BSiStateTaggingGenerator: Class = Class { name: "BSiStateTaggingGenerator", signature: 0xf0826fc1, version: 1, parent: Some(&hkbGenerator), size: l(64, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -1233,15 +1233,15 @@ static BSiStateTaggingGenerator: Class = Class { name: "BSiStateTaggingGenerator
     F { name: "iStateToSetAs", kind: K::I32, shape: S::One, offset: l(52, 88), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "iPriority", kind: K::I32, shape: S::One, offset: l(56, 92), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkAabb: Class = Class { name: "hkAabb", signature: 0x4a948b16, parent: None, size: l(32, 32), fields: &[
+static hkAabb: Class = Class { name: "hkAabb", signature: 0x4a948b16, version: 0, parent: None, size: l(32, 32), fields: &[
     F { name: "min", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "max", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkAabbHalf: Class = Class { name: "hkAabbHalf", signature: 0x1d716a17, parent: None, size: l(16, 16), fields: &[
+static hkAabbHalf: Class = Class { name: "hkAabbHalf", signature: 0x1d716a17, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "data", kind: K::U16, shape: S::Fixed(6), offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "extras", kind: K::U16, shape: S::Fixed(2), offset: l(12, 12), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkAabbUint32: Class = Class { name: "hkAabbUint32", signature: 0x011e7c11, parent: None, size: l(32, 32), fields: &[
+static hkAabbUint32: Class = Class { name: "hkAabbUint32", signature: 0x011e7c11, version: 0, parent: None, size: l(32, 32), fields: &[
     F { name: "min", kind: K::U32, shape: S::Fixed(3), offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "expansionMin", kind: K::U8, shape: S::Fixed(3), offset: l(12, 12), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "expansionShift", kind: K::U8, shape: S::One, offset: l(15, 15), size: l(1, 1), class: None, names: None, ignored: false },
@@ -1249,7 +1249,7 @@ static hkAabbUint32: Class = Class { name: "hkAabbUint32", signature: 0x011e7c11
     F { name: "expansionMax", kind: K::U8, shape: S::Fixed(3), offset: l(28, 28), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "shapeKeyByte", kind: K::U8, shape: S::One, offset: l(31, 31), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkAlignSceneToNodeOptions: Class = Class { name: "hkAlignSceneToNodeOptions", signature: 0x0207cb01, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
+static hkAlignSceneToNodeOptions: Class = Class { name: "hkAlignSceneToNodeOptions", signature: 0x0207cb01, version: 2, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "invert", kind: K::Bool, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
@@ -1262,16 +1262,16 @@ static hkAlignSceneToNodeOptions: Class = Class { name: "hkAlignSceneToNodeOptio
     F { name: "keyframe", kind: K::I32, shape: S::One, offset: l(16, 24), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "nodeName", kind: K::String, shape: S::One, offset: l(20, 32), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkArrayTypeAttribute: Class = Class { name: "hkArrayTypeAttribute", signature: 0xd404a39a, parent: None, size: l(1, 1), fields: &[
+static hkArrayTypeAttribute: Class = Class { name: "hkArrayTypeAttribute", signature: 0xd404a39a, version: 0, parent: None, size: l(1, 1), fields: &[
     F { name: "type", kind: K::I8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: Some(E(&hkArrayTypeAttribute_ArrayType)), ignored: false },
 ] };
-static hkBaseObject: Class = Class { name: "hkBaseObject", signature: 0xe0708a00, parent: None, size: l(4, 8), fields: &[
+static hkBaseObject: Class = Class { name: "hkBaseObject", signature: 0xe0708a00, version: 0, parent: None, size: l(4, 8), fields: &[
 ] };
-static hkBitField: Class = Class { name: "hkBitField", signature: 0xda41bd9b, parent: None, size: l(16, 24), fields: &[
+static hkBitField: Class = Class { name: "hkBitField", signature: 0xda41bd9b, version: 0, parent: None, size: l(16, 24), fields: &[
     F { name: "words", kind: K::U32, shape: S::Array, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "numBits", kind: K::I32, shape: S::One, offset: l(12, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkClass: Class = Class { name: "hkClass", signature: 0x75585ef6, parent: None, size: l(48, 80), fields: &[
+static hkClass: Class = Class { name: "hkClass", signature: 0x75585ef6, version: 0, parent: None, size: l(48, 80), fields: &[
     F { name: "name", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "parent", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkClass), names: None, ignored: false },
     F { name: "objectSize", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -1283,17 +1283,17 @@ static hkClass: Class = Class { name: "hkClass", signature: 0x75585ef6, parent: 
     F { name: "flags", kind: K::U32, shape: S::One, offset: l(40, 72), size: l(4, 4), class: None, names: Some(Fl(&hkClass_FlagValues)), ignored: false },
     F { name: "describedVersion", kind: K::I32, shape: S::One, offset: l(44, 76), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkClassEnum: Class = Class { name: "hkClassEnum", signature: 0x8a3609cf, parent: None, size: l(20, 40), fields: &[
+static hkClassEnum: Class = Class { name: "hkClassEnum", signature: 0x8a3609cf, version: 0, parent: None, size: l(20, 40), fields: &[
     F { name: "name", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "items", kind: K::Struct, shape: S::SimpleArray, offset: l(4, 8), size: l(8, 16), class: Some(&hkClassEnumItem), names: None, ignored: false },
     F { name: "attributes", kind: K::Pointer, shape: S::One, offset: l(12, 24), size: l(4, 8), class: Some(&hkCustomAttributes), names: None, ignored: true },
     F { name: "flags", kind: K::U32, shape: S::One, offset: l(16, 32), size: l(4, 4), class: None, names: Some(Fl(&hkClassEnum_FlagValues)), ignored: false },
 ] };
-static hkClassEnumItem: Class = Class { name: "hkClassEnumItem", signature: 0xce6f8a6c, parent: None, size: l(8, 16), fields: &[
+static hkClassEnumItem: Class = Class { name: "hkClassEnumItem", signature: 0xce6f8a6c, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "value", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkClassMember: Class = Class { name: "hkClassMember", signature: 0x5c7ea4c2, parent: None, size: l(24, 40), fields: &[
+static hkClassMember: Class = Class { name: "hkClassMember", signature: 0x5c7ea4c2, version: 0, parent: None, size: l(24, 40), fields: &[
     F { name: "name", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "class", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkClass), names: None, ignored: false },
     F { name: "enum", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkClassEnum), names: None, ignored: false },
@@ -1304,54 +1304,54 @@ static hkClassMember: Class = Class { name: "hkClassMember", signature: 0x5c7ea4
     F { name: "offset", kind: K::U16, shape: S::One, offset: l(18, 30), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "attributes", kind: K::Pointer, shape: S::One, offset: l(20, 32), size: l(4, 8), class: Some(&hkCustomAttributes), names: None, ignored: true },
 ] };
-static hkColor: Class = Class { name: "hkColor", signature: 0x106b96ce, parent: None, size: l(1, 1), fields: &[
+static hkColor: Class = Class { name: "hkColor", signature: 0x106b96ce, version: 0, parent: None, size: l(1, 1), fields: &[
 ] };
-static hkContactPoint: Class = Class { name: "hkContactPoint", signature: 0x91d7dd8e, parent: None, size: l(32, 32), fields: &[
+static hkContactPoint: Class = Class { name: "hkContactPoint", signature: 0x91d7dd8e, version: 0, parent: None, size: l(32, 32), fields: &[
     F { name: "position", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "separatingNormal", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkContactPointMaterial: Class = Class { name: "hkContactPointMaterial", signature: 0x4e32287c, parent: None, size: l(8, 16), fields: &[
+static hkContactPointMaterial: Class = Class { name: "hkContactPointMaterial", signature: 0x4e32287c, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "friction", kind: K::U8, shape: S::One, offset: l(4, 8), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "restitution", kind: K::U8, shape: S::One, offset: l(5, 9), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "maxImpulse", kind: K::U8, shape: S::One, offset: l(6, 10), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "flags", kind: K::U8, shape: S::One, offset: l(7, 11), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkCustomAttributes: Class = Class { name: "hkCustomAttributes", signature: 0xbff19005, parent: None, size: l(8, 16), fields: &[
+static hkCustomAttributes: Class = Class { name: "hkCustomAttributes", signature: 0xbff19005, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "attributes", kind: K::Struct, shape: S::SimpleArray, offset: l(0, 0), size: l(12, 24), class: Some(&hkCustomAttributesAttribute), names: None, ignored: false },
 ] };
-static hkCustomAttributesAttribute: Class = Class { name: "hkCustomAttributesAttribute", signature: 0x1388d601, parent: None, size: l(12, 24), fields: &[
+static hkCustomAttributesAttribute: Class = Class { name: "hkCustomAttributesAttribute", signature: 0x1388d601, version: 0, parent: None, size: l(12, 24), fields: &[
     F { name: "name", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "value", kind: K::Variant, shape: S::One, offset: l(4, 8), size: l(8, 16), class: None, names: None, ignored: false },
 ] };
-static hkDataObjectTypeAttribute: Class = Class { name: "hkDataObjectTypeAttribute", signature: 0x1e3857bb, parent: None, size: l(4, 8), fields: &[
+static hkDataObjectTypeAttribute: Class = Class { name: "hkDataObjectTypeAttribute", signature: 0x1e3857bb, version: 0, parent: None, size: l(4, 8), fields: &[
     F { name: "typeName", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkDescriptionAttribute: Class = Class { name: "hkDescriptionAttribute", signature: 0xe9f9578a, parent: None, size: l(4, 8), fields: &[
+static hkDescriptionAttribute: Class = Class { name: "hkDescriptionAttribute", signature: 0xe9f9578a, version: 0, parent: None, size: l(4, 8), fields: &[
     F { name: "string", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkDocumentationAttribute: Class = Class { name: "hkDocumentationAttribute", signature: 0x630edd9e, parent: None, size: l(4, 8), fields: &[
+static hkDocumentationAttribute: Class = Class { name: "hkDocumentationAttribute", signature: 0x630edd9e, version: 0, parent: None, size: l(4, 8), fields: &[
     F { name: "docsSectionTag", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkGeometry: Class = Class { name: "hkGeometry", signature: 0x98dd8bdc, parent: None, size: l(24, 32), fields: &[
+static hkGeometry: Class = Class { name: "hkGeometry", signature: 0x98dd8bdc, version: 0, parent: None, size: l(24, 32), fields: &[
     F { name: "vertices", kind: K::Vector4, shape: S::Array, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "triangles", kind: K::Struct, shape: S::Array, offset: l(12, 16), size: l(16, 16), class: Some(&hkGeometryTriangle), names: None, ignored: false },
 ] };
-static hkGeometryTriangle: Class = Class { name: "hkGeometryTriangle", signature: 0x9687513b, parent: None, size: l(16, 16), fields: &[
+static hkGeometryTriangle: Class = Class { name: "hkGeometryTriangle", signature: 0x9687513b, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "a", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "b", kind: K::I32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "c", kind: K::I32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "material", kind: K::I32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkGizmoAttribute: Class = Class { name: "hkGizmoAttribute", signature: 0x23aadfb6, parent: None, size: l(12, 24), fields: &[
+static hkGizmoAttribute: Class = Class { name: "hkGizmoAttribute", signature: 0x23aadfb6, version: 0, parent: None, size: l(12, 24), fields: &[
     F { name: "visible", kind: K::Bool, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "label", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkGizmoAttribute_GizmoType)), ignored: false },
 ] };
-static hkHalf8: Class = Class { name: "hkHalf8", signature: 0x7684dc80, parent: None, size: l(16, 16), fields: &[
+static hkHalf8: Class = Class { name: "hkHalf8", signature: 0x7684dc80, version: 1, parent: None, size: l(16, 16), fields: &[
     F { name: "quad", kind: K::Half, shape: S::Fixed(8), offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkIndexedTransformSet: Class = Class { name: "hkIndexedTransformSet", signature: 0x87fe6b5c, parent: Some(&hkReferencedObject), size: l(72, 104), fields: &[
+static hkIndexedTransformSet: Class = Class { name: "hkIndexedTransformSet", signature: 0x87fe6b5c, version: 1, parent: Some(&hkReferencedObject), size: l(72, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "matrices", kind: K::Matrix4, shape: S::Array, offset: l(8, 16), size: l(64, 64), class: None, names: None, ignored: false },
@@ -1361,19 +1361,19 @@ static hkIndexedTransformSet: Class = Class { name: "hkIndexedTransformSet", sig
     F { name: "indexMappings", kind: K::Struct, shape: S::Array, offset: l(56, 80), size: l(12, 16), class: Some(&hkMeshBoneIndexMapping), names: None, ignored: false },
     F { name: "allMatricesAreAffine", kind: K::Bool, shape: S::One, offset: l(68, 96), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkLinkAttribute: Class = Class { name: "hkLinkAttribute", signature: 0x255d8164, parent: None, size: l(1, 1), fields: &[
+static hkLinkAttribute: Class = Class { name: "hkLinkAttribute", signature: 0x255d8164, version: 0, parent: None, size: l(1, 1), fields: &[
     F { name: "type", kind: K::I8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: Some(E(&hkLinkAttribute_Link)), ignored: false },
 ] };
-static hkLocalFrame: Class = Class { name: "hkLocalFrame", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkLocalFrame: Class = Class { name: "hkLocalFrame", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkLocalFrameGroup: Class = Class { name: "hkLocalFrameGroup", signature: 0xb1a96c2f, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkLocalFrameGroup: Class = Class { name: "hkLocalFrameGroup", signature: 0xb1a96c2f, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "name", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkMemoryMeshBody: Class = Class { name: "hkMemoryMeshBody", signature: 0x94a620a8, parent: Some(&hkMeshBody), size: l(112, 128), fields: &[
+static hkMemoryMeshBody: Class = Class { name: "hkMemoryMeshBody", signature: 0x94a620a8, version: 0, parent: Some(&hkMeshBody), size: l(112, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "transform", kind: K::Matrix4, shape: S::One, offset: l(16, 16), size: l(64, 64), class: None, names: None, ignored: false },
@@ -1382,13 +1382,13 @@ static hkMemoryMeshBody: Class = Class { name: "hkMemoryMeshBody", signature: 0x
     F { name: "vertexBuffers", kind: K::Pointer, shape: S::Array, offset: l(88, 96), size: l(4, 8), class: Some(&hkMeshVertexBuffer), names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(100, 112), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkMemoryMeshMaterial: Class = Class { name: "hkMemoryMeshMaterial", signature: 0x12156ee3, parent: Some(&hkMeshMaterial), size: l(24, 40), fields: &[
+static hkMemoryMeshMaterial: Class = Class { name: "hkMemoryMeshMaterial", signature: 0x12156ee3, version: 0, parent: Some(&hkMeshMaterial), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "materialName", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "textures", kind: K::Pointer, shape: S::Array, offset: l(12, 24), size: l(4, 8), class: Some(&hkMeshTexture), names: None, ignored: false },
 ] };
-static hkMemoryMeshShape: Class = Class { name: "hkMemoryMeshShape", signature: 0xb743a578, parent: Some(&hkMeshShape), size: l(48, 72), fields: &[
+static hkMemoryMeshShape: Class = Class { name: "hkMemoryMeshShape", signature: 0xb743a578, version: 0, parent: Some(&hkMeshShape), size: l(48, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "sections", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(32, 48), class: Some(&hkMeshSectionCinfo), names: None, ignored: false },
@@ -1396,7 +1396,7 @@ static hkMemoryMeshShape: Class = Class { name: "hkMemoryMeshShape", signature: 
     F { name: "indices32", kind: K::U32, shape: S::Array, offset: l(32, 48), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(44, 64), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkMemoryMeshTexture: Class = Class { name: "hkMemoryMeshTexture", signature: 0x2db6577c, parent: Some(&hkMeshTexture), size: l(32, 48), fields: &[
+static hkMemoryMeshTexture: Class = Class { name: "hkMemoryMeshTexture", signature: 0x2db6577c, version: 2, parent: Some(&hkMeshTexture), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "filename", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -1407,7 +1407,7 @@ static hkMemoryMeshTexture: Class = Class { name: "hkMemoryMeshTexture", signatu
     F { name: "usageHint", kind: K::I8, shape: S::One, offset: l(27, 43), size: l(1, 1), class: None, names: Some(E(&hkMeshTexture_TextureUsageType)), ignored: false },
     F { name: "textureCoordChannel", kind: K::I32, shape: S::One, offset: l(28, 44), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkMemoryMeshVertexBuffer: Class = Class { name: "hkMemoryMeshVertexBuffer", signature: 0xa2e50753, parent: Some(&hkMeshVertexBuffer), size: l(424, 440), fields: &[
+static hkMemoryMeshVertexBuffer: Class = Class { name: "hkMemoryMeshVertexBuffer", signature: 0xa2e50753, version: 1, parent: Some(&hkMeshVertexBuffer), size: l(424, 440), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "format", kind: K::Struct, shape: S::One, offset: l(8, 16), size: l(260, 260), class: Some(&hkVertexFormat), names: None, ignored: false },
@@ -1419,7 +1419,7 @@ static hkMemoryMeshVertexBuffer: Class = Class { name: "hkMemoryMeshVertexBuffer
     F { name: "isBigEndian", kind: K::Bool, shape: S::One, offset: l(420, 436), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "isSharable", kind: K::Bool, shape: S::One, offset: l(421, 437), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkMemoryResourceContainer: Class = Class { name: "hkMemoryResourceContainer", signature: 0x4762f92a, parent: Some(&hkResourceContainer), size: l(40, 64), fields: &[
+static hkMemoryResourceContainer: Class = Class { name: "hkMemoryResourceContainer", signature: 0x4762f92a, version: 1, parent: Some(&hkResourceContainer), size: l(40, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "name", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -1427,31 +1427,31 @@ static hkMemoryResourceContainer: Class = Class { name: "hkMemoryResourceContain
     F { name: "resourceHandles", kind: K::Pointer, shape: S::Array, offset: l(16, 32), size: l(4, 8), class: Some(&hkMemoryResourceHandle), names: None, ignored: false },
     F { name: "children", kind: K::Pointer, shape: S::Array, offset: l(28, 48), size: l(4, 8), class: Some(&hkMemoryResourceContainer), names: None, ignored: false },
 ] };
-static hkMemoryResourceHandle: Class = Class { name: "hkMemoryResourceHandle", signature: 0xbffac086, parent: Some(&hkResourceHandle), size: l(28, 48), fields: &[
+static hkMemoryResourceHandle: Class = Class { name: "hkMemoryResourceHandle", signature: 0xbffac086, version: 2, parent: Some(&hkResourceHandle), size: l(28, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variant", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkReferencedObject), names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(12, 24), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "references", kind: K::Struct, shape: S::Array, offset: l(16, 32), size: l(8, 16), class: Some(&hkMemoryResourceHandleExternalLink), names: None, ignored: false },
 ] };
-static hkMemoryResourceHandleExternalLink: Class = Class { name: "hkMemoryResourceHandleExternalLink", signature: 0x3144d17c, parent: None, size: l(8, 16), fields: &[
+static hkMemoryResourceHandleExternalLink: Class = Class { name: "hkMemoryResourceHandleExternalLink", signature: 0x3144d17c, version: 1, parent: None, size: l(8, 16), fields: &[
     F { name: "memberName", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "externalId", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkMemoryTrackerAttribute: Class = Class { name: "hkMemoryTrackerAttribute", signature: 0x7bd5c66f, parent: None, size: l(1, 1), fields: &[
+static hkMemoryTrackerAttribute: Class = Class { name: "hkMemoryTrackerAttribute", signature: 0x7bd5c66f, version: 0, parent: None, size: l(1, 1), fields: &[
 ] };
-static hkMeshBody: Class = Class { name: "hkMeshBody", signature: 0xd0be5d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkMeshBody: Class = Class { name: "hkMeshBody", signature: 0xd0be5d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkMeshBoneIndexMapping: Class = Class { name: "hkMeshBoneIndexMapping", signature: 0x48aceb75, parent: None, size: l(12, 16), fields: &[
+static hkMeshBoneIndexMapping: Class = Class { name: "hkMeshBoneIndexMapping", signature: 0x48aceb75, version: 0, parent: None, size: l(12, 16), fields: &[
     F { name: "mapping", kind: K::I16, shape: S::Array, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkMeshMaterial: Class = Class { name: "hkMeshMaterial", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkMeshMaterial: Class = Class { name: "hkMeshMaterial", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkMeshSection: Class = Class { name: "hkMeshSection", signature: 0x1893c365, parent: None, size: l(40, 56), fields: &[
+static hkMeshSection: Class = Class { name: "hkMeshSection", signature: 0x1893c365, version: 1, parent: None, size: l(40, 56), fields: &[
     F { name: "primitiveType", kind: K::U8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: Some(E(&hkMeshSection_PrimitiveType)), ignored: false },
     F { name: "numPrimitives", kind: K::I32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "numIndices", kind: K::I32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
@@ -1463,7 +1463,7 @@ static hkMeshSection: Class = Class { name: "hkMeshSection", signature: 0x1893c3
     F { name: "material", kind: K::Pointer, shape: S::One, offset: l(32, 40), size: l(4, 8), class: Some(&hkMeshMaterial), names: None, ignored: false },
     F { name: "sectionIndex", kind: K::I32, shape: S::One, offset: l(36, 48), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkMeshSectionCinfo: Class = Class { name: "hkMeshSectionCinfo", signature: 0x6075f3ff, parent: None, size: l(32, 48), fields: &[
+static hkMeshSectionCinfo: Class = Class { name: "hkMeshSectionCinfo", signature: 0x6075f3ff, version: 1, parent: None, size: l(32, 48), fields: &[
     F { name: "vertexBuffer", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkMeshVertexBuffer), names: None, ignored: false },
     F { name: "material", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkMeshMaterial), names: None, ignored: false },
     F { name: "primitiveType", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkMeshSection_PrimitiveType)), ignored: false },
@@ -1473,32 +1473,32 @@ static hkMeshSectionCinfo: Class = Class { name: "hkMeshSectionCinfo", signature
     F { name: "vertexStartIndex", kind: K::I32, shape: S::One, offset: l(24, 40), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "transformIndex", kind: K::I32, shape: S::One, offset: l(28, 44), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkMeshShape: Class = Class { name: "hkMeshShape", signature: 0x9117d62e, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkMeshShape: Class = Class { name: "hkMeshShape", signature: 0x9117d62e, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkMeshTexture: Class = Class { name: "hkMeshTexture", signature: 0xc9887918, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkMeshTexture: Class = Class { name: "hkMeshTexture", signature: 0xc9887918, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkMeshVertexBuffer: Class = Class { name: "hkMeshVertexBuffer", signature: 0x534b08c8, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkMeshVertexBuffer: Class = Class { name: "hkMeshVertexBuffer", signature: 0x534b08c8, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkModelerNodeTypeAttribute: Class = Class { name: "hkModelerNodeTypeAttribute", signature: 0x338c092f, parent: None, size: l(1, 1), fields: &[
+static hkModelerNodeTypeAttribute: Class = Class { name: "hkModelerNodeTypeAttribute", signature: 0x338c092f, version: 0, parent: None, size: l(1, 1), fields: &[
     F { name: "type", kind: K::I8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: Some(E(&hkModelerNodeTypeAttribute_ModelerType)), ignored: false },
 ] };
-static hkMonitorStreamColorTable: Class = Class { name: "hkMonitorStreamColorTable", signature: 0x79e53e85, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
+static hkMonitorStreamColorTable: Class = Class { name: "hkMonitorStreamColorTable", signature: 0x79e53e85, version: 0, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "colorPairs", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(8, 16), class: Some(&hkMonitorStreamColorTableColorPair), names: None, ignored: false },
     F { name: "defaultColor", kind: K::U32, shape: S::One, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkMonitorStreamColorTableColorPair: Class = Class { name: "hkMonitorStreamColorTableColorPair", signature: 0x738fca05, parent: None, size: l(8, 16), fields: &[
+static hkMonitorStreamColorTableColorPair: Class = Class { name: "hkMonitorStreamColorTableColorPair", signature: 0x738fca05, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "colorName", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "color", kind: K::U32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: Some(E(&hkColor_ExtendedColors)), ignored: false },
 ] };
-static hkMonitorStreamFrameInfo: Class = Class { name: "hkMonitorStreamFrameInfo", signature: 0x7798b7db, parent: None, size: l(36, 40), fields: &[
+static hkMonitorStreamFrameInfo: Class = Class { name: "hkMonitorStreamFrameInfo", signature: 0x7798b7db, version: 0, parent: None, size: l(36, 40), fields: &[
     F { name: "heading", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "indexOfTimer0", kind: K::I32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "indexOfTimer1", kind: K::I32, shape: S::One, offset: l(8, 12), size: l(4, 4), class: None, names: None, ignored: false },
@@ -1509,14 +1509,14 @@ static hkMonitorStreamFrameInfo: Class = Class { name: "hkMonitorStreamFrameInfo
     F { name: "frameStreamStart", kind: K::I32, shape: S::One, offset: l(28, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "frameStreamEnd", kind: K::I32, shape: S::One, offset: l(32, 36), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkMonitorStreamStringMap: Class = Class { name: "hkMonitorStreamStringMap", signature: 0xc4d3a8b4, parent: None, size: l(12, 16), fields: &[
+static hkMonitorStreamStringMap: Class = Class { name: "hkMonitorStreamStringMap", signature: 0xc4d3a8b4, version: 0, parent: None, size: l(12, 16), fields: &[
     F { name: "map", kind: K::Struct, shape: S::Array, offset: l(0, 0), size: l(16, 16), class: Some(&hkMonitorStreamStringMapStringMap), names: None, ignored: false },
 ] };
-static hkMonitorStreamStringMapStringMap: Class = Class { name: "hkMonitorStreamStringMapStringMap", signature: 0x2c76ce16, parent: None, size: l(16, 16), fields: &[
+static hkMonitorStreamStringMapStringMap: Class = Class { name: "hkMonitorStreamStringMapStringMap", signature: 0x2c76ce16, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "id", kind: K::U64, shape: S::One, offset: l(0, 0), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "string", kind: K::String, shape: S::One, offset: l(8, 8), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkMoppBvTreeShapeBase: Class = Class { name: "hkMoppBvTreeShapeBase", signature: 0x7c338c66, parent: Some(&hkpBvTreeShape), size: l(48, 80), fields: &[
+static hkMoppBvTreeShapeBase: Class = Class { name: "hkMoppBvTreeShapeBase", signature: 0x7c338c66, version: 0, parent: Some(&hkpBvTreeShape), size: l(48, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -1527,7 +1527,7 @@ static hkMoppBvTreeShapeBase: Class = Class { name: "hkMoppBvTreeShapeBase", sig
     F { name: "moppDataSize", kind: K::U32, shape: S::One, offset: l(28, 56), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "codeInfoCopy", kind: K::Vector4, shape: S::One, offset: l(32, 64), size: l(16, 16), class: None, names: None, ignored: true },
 ] };
-static hkMotionState: Class = Class { name: "hkMotionState", signature: 0x5797386e, parent: None, size: l(176, 176), fields: &[
+static hkMotionState: Class = Class { name: "hkMotionState", signature: 0x5797386e, version: 1, parent: None, size: l(176, 176), fields: &[
     F { name: "transform", kind: K::Transform, shape: S::One, offset: l(0, 0), size: l(64, 64), class: None, names: None, ignored: false },
     F { name: "sweptTransform", kind: K::Struct, shape: S::One, offset: l(64, 64), size: l(80, 80), class: Some(&hkSweptTransform), names: None, ignored: false },
     F { name: "deltaAngle", kind: K::Vector4, shape: S::One, offset: l(144, 144), size: l(16, 16), class: None, names: None, ignored: false },
@@ -1539,13 +1539,13 @@ static hkMotionState: Class = Class { name: "hkMotionState", signature: 0x579738
     F { name: "maxAngularVelocity", kind: K::U8, shape: S::One, offset: l(171, 171), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "deactivationClass", kind: K::U8, shape: S::One, offset: l(172, 172), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkMultiThreadCheck: Class = Class { name: "hkMultiThreadCheck", signature: 0x11e4408b, parent: None, size: l(12, 12), fields: &[
+static hkMultiThreadCheck: Class = Class { name: "hkMultiThreadCheck", signature: 0x11e4408b, version: 0, parent: None, size: l(12, 12), fields: &[
     F { name: "threadId", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "stackTraceId", kind: K::I32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "markCount", kind: K::U16, shape: S::One, offset: l(8, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "markBitStack", kind: K::U16, shape: S::One, offset: l(10, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkMultipleVertexBuffer: Class = Class { name: "hkMultipleVertexBuffer", signature: 0xde3ab602, parent: Some(&hkMeshVertexBuffer), size: l(324, 352), fields: &[
+static hkMultipleVertexBuffer: Class = Class { name: "hkMultipleVertexBuffer", signature: 0xde3ab602, version: 0, parent: Some(&hkMeshVertexBuffer), size: l(324, 352), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "vertexFormat", kind: K::Struct, shape: S::One, offset: l(8, 16), size: l(260, 260), class: Some(&hkVertexFormat), names: None, ignored: false },
@@ -1560,11 +1560,11 @@ static hkMultipleVertexBuffer: Class = Class { name: "hkMultipleVertexBuffer", s
     F { name: "isSharable", kind: K::Bool, shape: S::One, offset: l(321, 349), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "constructionComplete", kind: K::Bool, shape: S::One, offset: l(322, 350), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkMultipleVertexBufferElementInfo: Class = Class { name: "hkMultipleVertexBufferElementInfo", signature: 0x4731fb1b, parent: None, size: l(2, 2), fields: &[
+static hkMultipleVertexBufferElementInfo: Class = Class { name: "hkMultipleVertexBufferElementInfo", signature: 0x4731fb1b, version: 0, parent: None, size: l(2, 2), fields: &[
     F { name: "vertexBufferIndex", kind: K::U8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "elementIndex", kind: K::U8, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkMultipleVertexBufferLockedElement: Class = Class { name: "hkMultipleVertexBufferLockedElement", signature: 0xa0e22afc, parent: None, size: l(7, 7), fields: &[
+static hkMultipleVertexBufferLockedElement: Class = Class { name: "hkMultipleVertexBufferLockedElement", signature: 0xa0e22afc, version: 0, parent: None, size: l(7, 7), fields: &[
     F { name: "vertexBufferIndex", kind: K::U8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "elementIndex", kind: K::U8, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "lockedBufferIndex", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
@@ -1573,15 +1573,15 @@ static hkMultipleVertexBufferLockedElement: Class = Class { name: "hkMultipleVer
     F { name: "outputBufferIndex", kind: K::U8, shape: S::One, offset: l(5, 5), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "emulatedIndex", kind: K::I8, shape: S::One, offset: l(6, 6), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkMultipleVertexBufferVertexBufferInfo: Class = Class { name: "hkMultipleVertexBufferVertexBufferInfo", signature: 0xdafbe0e6, parent: None, size: l(12, 24), fields: &[
+static hkMultipleVertexBufferVertexBufferInfo: Class = Class { name: "hkMultipleVertexBufferVertexBufferInfo", signature: 0xdafbe0e6, version: 0, parent: None, size: l(12, 24), fields: &[
     F { name: "vertexBuffer", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkMeshVertexBuffer), names: None, ignored: false },
     F { name: "lockedVertices", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "isLocked", kind: K::Bool, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkPackedVector3: Class = Class { name: "hkPackedVector3", signature: 0x9c16df5b, parent: None, size: l(8, 8), fields: &[
+static hkPackedVector3: Class = Class { name: "hkPackedVector3", signature: 0x9c16df5b, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "values", kind: K::I16, shape: S::Fixed(4), offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkPackfileHeader: Class = Class { name: "hkPackfileHeader", signature: 0x79f9ffda, parent: None, size: l(64, 64), fields: &[
+static hkPackfileHeader: Class = Class { name: "hkPackfileHeader", signature: 0x79f9ffda, version: 1, parent: None, size: l(64, 64), fields: &[
     F { name: "magic", kind: K::I32, shape: S::Fixed(2), offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "userTag", kind: K::I32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "fileVersion", kind: K::I32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
@@ -1595,7 +1595,7 @@ static hkPackfileHeader: Class = Class { name: "hkPackfileHeader", signature: 0x
     F { name: "flags", kind: K::I32, shape: S::One, offset: l(56, 56), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "pad", kind: K::I32, shape: S::Fixed(1), offset: l(60, 60), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkPackfileSectionHeader: Class = Class { name: "hkPackfileSectionHeader", signature: 0xf2a92154, parent: None, size: l(48, 48), fields: &[
+static hkPackfileSectionHeader: Class = Class { name: "hkPackfileSectionHeader", signature: 0xf2a92154, version: 0, parent: None, size: l(48, 48), fields: &[
     F { name: "sectionTag", kind: K::Char, shape: S::Fixed(19), offset: l(0, 0), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "nullByte", kind: K::Char, shape: S::One, offset: l(19, 19), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "absoluteDataStart", kind: K::I32, shape: S::One, offset: l(20, 20), size: l(4, 4), class: None, names: None, ignored: false },
@@ -1606,56 +1606,56 @@ static hkPackfileSectionHeader: Class = Class { name: "hkPackfileSectionHeader",
     F { name: "importsOffset", kind: K::I32, shape: S::One, offset: l(40, 40), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "endOffset", kind: K::I32, shape: S::One, offset: l(44, 44), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkPostFinishAttribute: Class = Class { name: "hkPostFinishAttribute", signature: 0x903abb2c, parent: None, size: l(4, 8), fields: &[
+static hkPostFinishAttribute: Class = Class { name: "hkPostFinishAttribute", signature: 0x903abb2c, version: 0, parent: None, size: l(4, 8), fields: &[
     F { name: "postFinishFunction", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkQTransform: Class = Class { name: "hkQTransform", signature: 0x471a21ee, parent: None, size: l(32, 32), fields: &[
+static hkQTransform: Class = Class { name: "hkQTransform", signature: 0x471a21ee, version: 0, parent: None, size: l(32, 32), fields: &[
     F { name: "rotation", kind: K::Quaternion, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "translation", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkRangeInt32Attribute: Class = Class { name: "hkRangeInt32Attribute", signature: 0x4846be29, parent: None, size: l(16, 16), fields: &[
+static hkRangeInt32Attribute: Class = Class { name: "hkRangeInt32Attribute", signature: 0x4846be29, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "absmin", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "absmax", kind: K::I32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "softmin", kind: K::I32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "softmax", kind: K::I32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkRangeRealAttribute: Class = Class { name: "hkRangeRealAttribute", signature: 0x949db24f, parent: None, size: l(16, 16), fields: &[
+static hkRangeRealAttribute: Class = Class { name: "hkRangeRealAttribute", signature: 0x949db24f, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "absmin", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "absmax", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "softmin", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "softmax", kind: K::F32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkReferencedObject: Class = Class { name: "hkReferencedObject", signature: 0x3b1c1113, parent: Some(&hkBaseObject), size: l(8, 16), fields: &[
+static hkReferencedObject: Class = Class { name: "hkReferencedObject", signature: 0x3b1c1113, version: 0, parent: Some(&hkBaseObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkReflectedFileAttribute: Class = Class { name: "hkReflectedFileAttribute", signature: 0xedb6b8f7, parent: None, size: l(4, 8), fields: &[
+static hkReflectedFileAttribute: Class = Class { name: "hkReflectedFileAttribute", signature: 0xedb6b8f7, version: 0, parent: None, size: l(4, 8), fields: &[
     F { name: "value", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkResourceBase: Class = Class { name: "hkResourceBase", signature: 0x660d7cac, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkResourceBase: Class = Class { name: "hkResourceBase", signature: 0x660d7cac, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkResourceContainer: Class = Class { name: "hkResourceContainer", signature: 0x04e94146, parent: Some(&hkResourceBase), size: l(8, 16), fields: &[
+static hkResourceContainer: Class = Class { name: "hkResourceContainer", signature: 0x04e94146, version: 0, parent: Some(&hkResourceBase), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkResourceHandle: Class = Class { name: "hkResourceHandle", signature: 0x04e94146, parent: Some(&hkResourceBase), size: l(8, 16), fields: &[
+static hkResourceHandle: Class = Class { name: "hkResourceHandle", signature: 0x04e94146, version: 0, parent: Some(&hkResourceBase), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkRootLevelContainer: Class = Class { name: "hkRootLevelContainer", signature: 0x2772c11e, parent: None, size: l(12, 16), fields: &[
+static hkRootLevelContainer: Class = Class { name: "hkRootLevelContainer", signature: 0x2772c11e, version: 0, parent: None, size: l(12, 16), fields: &[
     F { name: "namedVariants", kind: K::Struct, shape: S::Array, offset: l(0, 0), size: l(12, 24), class: Some(&hkRootLevelContainerNamedVariant), names: None, ignored: false },
 ] };
-static hkRootLevelContainerNamedVariant: Class = Class { name: "hkRootLevelContainerNamedVariant", signature: 0xb103a2cd, parent: None, size: l(12, 24), fields: &[
+static hkRootLevelContainerNamedVariant: Class = Class { name: "hkRootLevelContainerNamedVariant", signature: 0xb103a2cd, version: 0, parent: None, size: l(12, 24), fields: &[
     F { name: "name", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "className", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "variant", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkReferencedObject), names: None, ignored: false },
 ] };
-static hkSemanticsAttribute: Class = Class { name: "hkSemanticsAttribute", signature: 0x837099c3, parent: None, size: l(1, 1), fields: &[
+static hkSemanticsAttribute: Class = Class { name: "hkSemanticsAttribute", signature: 0x837099c3, version: 0, parent: None, size: l(1, 1), fields: &[
     F { name: "type", kind: K::I8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: Some(E(&hkSemanticsAttribute_Semantics)), ignored: false },
 ] };
-static hkSimpleLocalFrame: Class = Class { name: "hkSimpleLocalFrame", signature: 0xe758f63c, parent: Some(&hkLocalFrame), size: l(112, 128), fields: &[
+static hkSimpleLocalFrame: Class = Class { name: "hkSimpleLocalFrame", signature: 0xe758f63c, version: 1, parent: Some(&hkLocalFrame), size: l(112, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "transform", kind: K::Transform, shape: S::One, offset: l(16, 16), size: l(64, 64), class: None, names: None, ignored: false },
@@ -1664,20 +1664,20 @@ static hkSimpleLocalFrame: Class = Class { name: "hkSimpleLocalFrame", signature
     F { name: "group", kind: K::Pointer, shape: S::One, offset: l(96, 104), size: l(4, 8), class: Some(&hkLocalFrameGroup), names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(100, 112), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkSphere: Class = Class { name: "hkSphere", signature: 0x143dff99, parent: None, size: l(16, 16), fields: &[
+static hkSphere: Class = Class { name: "hkSphere", signature: 0x143dff99, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "pos", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkSweptTransform: Class = Class { name: "hkSweptTransform", signature: 0x0b4e5770, parent: None, size: l(80, 80), fields: &[
+static hkSweptTransform: Class = Class { name: "hkSweptTransform", signature: 0x0b4e5770, version: 0, parent: None, size: l(80, 80), fields: &[
     F { name: "centerOfMass0", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "centerOfMass1", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "rotation0", kind: K::Quaternion, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "rotation1", kind: K::Quaternion, shape: S::One, offset: l(48, 48), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "centerOfMassLocal", kind: K::Vector4, shape: S::One, offset: l(64, 64), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkTraceStreamTitle: Class = Class { name: "hkTraceStreamTitle", signature: 0x6a4ca82c, parent: None, size: l(32, 32), fields: &[
+static hkTraceStreamTitle: Class = Class { name: "hkTraceStreamTitle", signature: 0x6a4ca82c, version: 0, parent: None, size: l(32, 32), fields: &[
     F { name: "value", kind: K::Char, shape: S::Fixed(32), offset: l(0, 0), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkTrackerSerializableScanSnapshot: Class = Class { name: "hkTrackerSerializableScanSnapshot", signature: 0x875af1d9, parent: Some(&hkReferencedObject), size: l(92, 128), fields: &[
+static hkTrackerSerializableScanSnapshot: Class = Class { name: "hkTrackerSerializableScanSnapshot", signature: 0x875af1d9, version: 0, parent: Some(&hkReferencedObject), size: l(92, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "allocations", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(12, 24), class: Some(&hkTrackerSerializableScanSnapshotAllocation), names: None, ignored: false },
@@ -1688,12 +1688,12 @@ static hkTrackerSerializableScanSnapshot: Class = Class { name: "hkTrackerSerial
     F { name: "traceAddrs", kind: K::U64, shape: S::Array, offset: l(68, 96), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "traceParents", kind: K::I32, shape: S::Array, offset: l(80, 112), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkTrackerSerializableScanSnapshotAllocation: Class = Class { name: "hkTrackerSerializableScanSnapshotAllocation", signature: 0x9ab3a6ac, parent: None, size: l(12, 24), fields: &[
+static hkTrackerSerializableScanSnapshotAllocation: Class = Class { name: "hkTrackerSerializableScanSnapshotAllocation", signature: 0x9ab3a6ac, version: 0, parent: None, size: l(12, 24), fields: &[
     F { name: "start", kind: K::Ulong, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "size", kind: K::Ulong, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "traceId", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkTrackerSerializableScanSnapshotBlock: Class = Class { name: "hkTrackerSerializableScanSnapshotBlock", signature: 0xe7f23e6d, parent: None, size: l(24, 40), fields: &[
+static hkTrackerSerializableScanSnapshotBlock: Class = Class { name: "hkTrackerSerializableScanSnapshotBlock", signature: 0xe7f23e6d, version: 0, parent: None, size: l(24, 40), fields: &[
     F { name: "typeIndex", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "start", kind: K::Ulong, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "size", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -1701,7 +1701,7 @@ static hkTrackerSerializableScanSnapshotBlock: Class = Class { name: "hkTrackerS
     F { name: "startReferenceIndex", kind: K::I32, shape: S::One, offset: l(16, 28), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "numReferences", kind: K::I32, shape: S::One, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkUiAttribute: Class = Class { name: "hkUiAttribute", signature: 0xeb6e96e3, parent: None, size: l(20, 40), fields: &[
+static hkUiAttribute: Class = Class { name: "hkUiAttribute", signature: 0xeb6e96e3, version: 2, parent: None, size: l(20, 40), fields: &[
     F { name: "visible", kind: K::Bool, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "hideInModeler", kind: K::I8, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: Some(E(&hkUiAttribute_HideInModeler)), ignored: false },
     F { name: "label", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
@@ -1711,11 +1711,11 @@ static hkUiAttribute: Class = Class { name: "hkUiAttribute", signature: 0xeb6e96
     F { name: "endGroup2", kind: K::Bool, shape: S::One, offset: l(17, 33), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "advanced", kind: K::Bool, shape: S::One, offset: l(18, 34), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkVertexFormat: Class = Class { name: "hkVertexFormat", signature: 0xf11e3ff7, parent: None, size: l(260, 260), fields: &[
+static hkVertexFormat: Class = Class { name: "hkVertexFormat", signature: 0xf11e3ff7, version: 0, parent: None, size: l(260, 260), fields: &[
     F { name: "elements", kind: K::Struct, shape: S::Fixed(32), offset: l(0, 0), size: l(8, 8), class: Some(&hkVertexFormatElement), names: None, ignored: false },
     F { name: "numElements", kind: K::I32, shape: S::One, offset: l(256, 256), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkVertexFormatElement: Class = Class { name: "hkVertexFormatElement", signature: 0x54867cbf, parent: None, size: l(8, 8), fields: &[
+static hkVertexFormatElement: Class = Class { name: "hkVertexFormatElement", signature: 0x54867cbf, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "dataType", kind: K::U8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: Some(E(&hkVertexFormat_ComponentType)), ignored: false },
     F { name: "numValues", kind: K::U8, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "usage", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: Some(E(&hkVertexFormat_ComponentUsage)), ignored: false },
@@ -1723,15 +1723,15 @@ static hkVertexFormatElement: Class = Class { name: "hkVertexFormatElement", sig
     F { name: "flags", kind: K::U8, shape: S::One, offset: l(4, 4), size: l(1, 1), class: None, names: Some(Fl(&hkVertexFormat_HintFlags)), ignored: false },
     F { name: "pad", kind: K::U8, shape: S::Fixed(3), offset: l(5, 5), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkWorldMemoryAvailableWatchDog: Class = Class { name: "hkWorldMemoryAvailableWatchDog", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkWorldMemoryAvailableWatchDog: Class = Class { name: "hkWorldMemoryAvailableWatchDog", signature: 0xda8c7d7d, version: 1, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkaAnimatedReferenceFrame: Class = Class { name: "hkaAnimatedReferenceFrame", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkaAnimatedReferenceFrame: Class = Class { name: "hkaAnimatedReferenceFrame", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkaAnimation: Class = Class { name: "hkaAnimation", signature: 0xa6fa7e88, parent: Some(&hkReferencedObject), size: l(40, 56), fields: &[
+static hkaAnimation: Class = Class { name: "hkaAnimation", signature: 0xa6fa7e88, version: 1, parent: Some(&hkReferencedObject), size: l(40, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: Some(E(&hkaAnimation_AnimationType)), ignored: false },
@@ -1741,7 +1741,7 @@ static hkaAnimation: Class = Class { name: "hkaAnimation", signature: 0xa6fa7e88
     F { name: "extractedMotion", kind: K::Pointer, shape: S::One, offset: l(24, 32), size: l(4, 8), class: Some(&hkaAnimatedReferenceFrame), names: None, ignored: false },
     F { name: "annotationTracks", kind: K::Struct, shape: S::Array, offset: l(28, 40), size: l(16, 24), class: Some(&hkaAnnotationTrack), names: None, ignored: false },
 ] };
-static hkaAnimationBinding: Class = Class { name: "hkaAnimationBinding", signature: 0x66eac971, parent: Some(&hkReferencedObject), size: l(44, 72), fields: &[
+static hkaAnimationBinding: Class = Class { name: "hkaAnimationBinding", signature: 0x66eac971, version: 1, parent: Some(&hkReferencedObject), size: l(44, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "originalSkeletonName", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -1750,7 +1750,7 @@ static hkaAnimationBinding: Class = Class { name: "hkaAnimationBinding", signatu
     F { name: "floatTrackToFloatSlotIndices", kind: K::I16, shape: S::Array, offset: l(28, 48), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "blendHint", kind: K::I8, shape: S::One, offset: l(40, 64), size: l(1, 1), class: None, names: Some(E(&hkaAnimationBinding_BlendHint)), ignored: false },
 ] };
-static hkaAnimationContainer: Class = Class { name: "hkaAnimationContainer", signature: 0x8dc20333, parent: Some(&hkReferencedObject), size: l(68, 96), fields: &[
+static hkaAnimationContainer: Class = Class { name: "hkaAnimationContainer", signature: 0x8dc20333, version: 1, parent: Some(&hkReferencedObject), size: l(68, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "skeletons", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkaSkeleton), names: None, ignored: false },
@@ -1759,24 +1759,24 @@ static hkaAnimationContainer: Class = Class { name: "hkaAnimationContainer", sig
     F { name: "attachments", kind: K::Pointer, shape: S::Array, offset: l(44, 64), size: l(4, 8), class: Some(&hkaBoneAttachment), names: None, ignored: false },
     F { name: "skins", kind: K::Pointer, shape: S::Array, offset: l(56, 80), size: l(4, 8), class: Some(&hkaMeshBinding), names: None, ignored: false },
 ] };
-static hkaAnimationPreviewColorContainer: Class = Class { name: "hkaAnimationPreviewColorContainer", signature: 0x4bc4c3e0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkaAnimationPreviewColorContainer: Class = Class { name: "hkaAnimationPreviewColorContainer", signature: 0x4bc4c3e0, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "previewColor", kind: K::U32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkaAnnotationTrack: Class = Class { name: "hkaAnnotationTrack", signature: 0xd4114fdd, parent: None, size: l(16, 24), fields: &[
+static hkaAnnotationTrack: Class = Class { name: "hkaAnnotationTrack", signature: 0xd4114fdd, version: 0, parent: None, size: l(16, 24), fields: &[
     F { name: "trackName", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "annotations", kind: K::Struct, shape: S::Array, offset: l(4, 8), size: l(8, 16), class: Some(&hkaAnnotationTrackAnnotation), names: None, ignored: false },
 ] };
-static hkaAnnotationTrackAnnotation: Class = Class { name: "hkaAnnotationTrackAnnotation", signature: 0x623bf34f, parent: None, size: l(8, 16), fields: &[
+static hkaAnnotationTrackAnnotation: Class = Class { name: "hkaAnnotationTrackAnnotation", signature: 0x623bf34f, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "time", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "text", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkaBone: Class = Class { name: "hkaBone", signature: 0x35912f8a, parent: None, size: l(8, 16), fields: &[
+static hkaBone: Class = Class { name: "hkaBone", signature: 0x35912f8a, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "name", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "lockTranslation", kind: K::Bool, shape: S::One, offset: l(4, 8), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkaBoneAttachment: Class = Class { name: "hkaBoneAttachment", signature: 0xa8ccd5cf, parent: Some(&hkReferencedObject), size: l(96, 128), fields: &[
+static hkaBoneAttachment: Class = Class { name: "hkaBoneAttachment", signature: 0xa8ccd5cf, version: 1, parent: Some(&hkReferencedObject), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "originalSkeletonName", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -1785,7 +1785,7 @@ static hkaBoneAttachment: Class = Class { name: "hkaBoneAttachment", signature: 
     F { name: "name", kind: K::String, shape: S::One, offset: l(84, 104), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "boneIndex", kind: K::I16, shape: S::One, offset: l(88, 112), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkaDefaultAnimatedReferenceFrame: Class = Class { name: "hkaDefaultAnimatedReferenceFrame", signature: 0x6d85e445, parent: Some(&hkaAnimatedReferenceFrame), size: l(64, 80), fields: &[
+static hkaDefaultAnimatedReferenceFrame: Class = Class { name: "hkaDefaultAnimatedReferenceFrame", signature: 0x6d85e445, version: 0, parent: Some(&hkaAnimatedReferenceFrame), size: l(64, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "up", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
@@ -1793,7 +1793,7 @@ static hkaDefaultAnimatedReferenceFrame: Class = Class { name: "hkaDefaultAnimat
     F { name: "duration", kind: K::F32, shape: S::One, offset: l(48, 48), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "referenceFrameSamples", kind: K::Vector4, shape: S::Array, offset: l(52, 56), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkaDeltaCompressedAnimation: Class = Class { name: "hkaDeltaCompressedAnimation", signature: 0x90a68d40, parent: Some(&hkaAnimation), size: l(120, 144), fields: &[
+static hkaDeltaCompressedAnimation: Class = Class { name: "hkaDeltaCompressedAnimation", signature: 0x90a68d40, version: 0, parent: Some(&hkaAnimation), size: l(120, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: Some(E(&hkaAnimation_AnimationType)), ignored: false },
@@ -1817,7 +1817,7 @@ static hkaDeltaCompressedAnimation: Class = Class { name: "hkaDeltaCompressedAni
     F { name: "lastBlockSize", kind: K::U32, shape: S::One, offset: l(104, 120), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "dataBuffer", kind: K::U8, shape: S::Array, offset: l(108, 128), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkaDeltaCompressedAnimationQuantizationFormat: Class = Class { name: "hkaDeltaCompressedAnimationQuantizationFormat", signature: 0x724a7561, parent: None, size: l(20, 20), fields: &[
+static hkaDeltaCompressedAnimationQuantizationFormat: Class = Class { name: "hkaDeltaCompressedAnimationQuantizationFormat", signature: 0x724a7561, version: 0, parent: None, size: l(20, 20), fields: &[
     F { name: "maxBitWidth", kind: K::U8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "preserved", kind: K::U8, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "numD", kind: K::U32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
@@ -1825,7 +1825,7 @@ static hkaDeltaCompressedAnimationQuantizationFormat: Class = Class { name: "hka
     F { name: "scaleIdx", kind: K::U32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "bitWidthIdx", kind: K::U32, shape: S::One, offset: l(16, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkaFootstepAnalysisInfo: Class = Class { name: "hkaFootstepAnalysisInfo", signature: 0x824faf75, parent: Some(&hkReferencedObject), size: l(152, 208), fields: &[
+static hkaFootstepAnalysisInfo: Class = Class { name: "hkaFootstepAnalysisInfo", signature: 0x824faf75, version: 1, parent: Some(&hkReferencedObject), size: l(152, 208), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "name", kind: K::Char, shape: S::Array, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
@@ -1843,12 +1843,12 @@ static hkaFootstepAnalysisInfo: Class = Class { name: "hkaFootstepAnalysisInfo",
     F { name: "velTol", kind: K::F32, shape: S::One, offset: l(144, 196), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "duration", kind: K::F32, shape: S::One, offset: l(148, 200), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkaFootstepAnalysisInfoContainer: Class = Class { name: "hkaFootstepAnalysisInfoContainer", signature: 0x1d81207c, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkaFootstepAnalysisInfoContainer: Class = Class { name: "hkaFootstepAnalysisInfoContainer", signature: 0x1d81207c, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "previewInfo", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkaFootstepAnalysisInfo), names: None, ignored: false },
 ] };
-static hkaInterleavedUncompressedAnimation: Class = Class { name: "hkaInterleavedUncompressedAnimation", signature: 0x930af031, parent: Some(&hkaAnimation), size: l(64, 88), fields: &[
+static hkaInterleavedUncompressedAnimation: Class = Class { name: "hkaInterleavedUncompressedAnimation", signature: 0x930af031, version: 0, parent: Some(&hkaAnimation), size: l(64, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: Some(E(&hkaAnimation_AnimationType)), ignored: false },
@@ -1860,9 +1860,9 @@ static hkaInterleavedUncompressedAnimation: Class = Class { name: "hkaInterleave
     F { name: "transforms", kind: K::QsTransform, shape: S::Array, offset: l(40, 56), size: l(48, 48), class: None, names: None, ignored: false },
     F { name: "floats", kind: K::F32, shape: S::Array, offset: l(52, 72), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkaKeyFrameHierarchyUtility: Class = Class { name: "hkaKeyFrameHierarchyUtility", signature: 0x7bd5c66f, parent: None, size: l(1, 1), fields: &[
+static hkaKeyFrameHierarchyUtility: Class = Class { name: "hkaKeyFrameHierarchyUtility", signature: 0x7bd5c66f, version: 0, parent: None, size: l(1, 1), fields: &[
 ] };
-static hkaKeyFrameHierarchyUtilityControlData: Class = Class { name: "hkaKeyFrameHierarchyUtilityControlData", signature: 0xa3d0ac71, parent: None, size: l(48, 48), fields: &[
+static hkaKeyFrameHierarchyUtilityControlData: Class = Class { name: "hkaKeyFrameHierarchyUtilityControlData", signature: 0xa3d0ac71, version: 0, parent: None, size: l(48, 48), fields: &[
     F { name: "hierarchyGain", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "velocityDamping", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "accelerationGain", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
@@ -1876,7 +1876,7 @@ static hkaKeyFrameHierarchyUtilityControlData: Class = Class { name: "hkaKeyFram
     F { name: "snapMaxLinearDistance", kind: K::F32, shape: S::One, offset: l(40, 40), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "snapMaxAngularDistance", kind: K::F32, shape: S::One, offset: l(44, 44), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkaMeshBinding: Class = Class { name: "hkaMeshBinding", signature: 0x81d9950b, parent: Some(&hkReferencedObject), size: l(44, 72), fields: &[
+static hkaMeshBinding: Class = Class { name: "hkaMeshBinding", signature: 0x81d9950b, version: 1, parent: Some(&hkReferencedObject), size: l(44, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "mesh", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkxMesh), names: None, ignored: false },
@@ -1885,10 +1885,10 @@ static hkaMeshBinding: Class = Class { name: "hkaMeshBinding", signature: 0x81d9
     F { name: "mappings", kind: K::Struct, shape: S::Array, offset: l(20, 40), size: l(12, 16), class: Some(&hkaMeshBindingMapping), names: None, ignored: false },
     F { name: "boneFromSkinMeshTransforms", kind: K::Transform, shape: S::Array, offset: l(32, 56), size: l(64, 64), class: None, names: None, ignored: false },
 ] };
-static hkaMeshBindingMapping: Class = Class { name: "hkaMeshBindingMapping", signature: 0x48aceb75, parent: None, size: l(12, 16), fields: &[
+static hkaMeshBindingMapping: Class = Class { name: "hkaMeshBindingMapping", signature: 0x48aceb75, version: 0, parent: None, size: l(12, 16), fields: &[
     F { name: "mapping", kind: K::I16, shape: S::Array, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkaQuantizedAnimation: Class = Class { name: "hkaQuantizedAnimation", signature: 0x3920f053, parent: Some(&hkaAnimation), size: l(60, 88), fields: &[
+static hkaQuantizedAnimation: Class = Class { name: "hkaQuantizedAnimation", signature: 0x3920f053, version: 0, parent: Some(&hkaAnimation), size: l(60, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: Some(E(&hkaAnimation_AnimationType)), ignored: false },
@@ -1901,13 +1901,13 @@ static hkaQuantizedAnimation: Class = Class { name: "hkaQuantizedAnimation", sig
     F { name: "endian", kind: K::U32, shape: S::One, offset: l(52, 72), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "skeleton", kind: K::Pointer, shape: S::One, offset: l(56, 80), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkaQuantizedAnimationTrackCompressionParams: Class = Class { name: "hkaQuantizedAnimationTrackCompressionParams", signature: 0xf7d64649, parent: None, size: l(16, 16), fields: &[
+static hkaQuantizedAnimationTrackCompressionParams: Class = Class { name: "hkaQuantizedAnimationTrackCompressionParams", signature: 0xf7d64649, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "rotationTolerance", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "translationTolerance", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "scaleTolerance", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "floatingTolerance", kind: K::F32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkaRagdollInstance: Class = Class { name: "hkaRagdollInstance", signature: 0x154948e8, parent: Some(&hkReferencedObject), size: l(48, 72), fields: &[
+static hkaRagdollInstance: Class = Class { name: "hkaRagdollInstance", signature: 0x154948e8, version: 0, parent: Some(&hkReferencedObject), size: l(48, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "rigidBodies", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpRigidBody), names: None, ignored: false },
@@ -1915,7 +1915,7 @@ static hkaRagdollInstance: Class = Class { name: "hkaRagdollInstance", signature
     F { name: "boneToRigidBodyMap", kind: K::I32, shape: S::Array, offset: l(32, 48), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "skeleton", kind: K::Pointer, shape: S::One, offset: l(44, 64), size: l(4, 8), class: Some(&hkaSkeleton), names: None, ignored: false },
 ] };
-static hkaSkeleton: Class = Class { name: "hkaSkeleton", signature: 0x366e8220, parent: Some(&hkReferencedObject), size: l(84, 120), fields: &[
+static hkaSkeleton: Class = Class { name: "hkaSkeleton", signature: 0x366e8220, version: 3, parent: Some(&hkReferencedObject), size: l(84, 120), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "name", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -1926,16 +1926,16 @@ static hkaSkeleton: Class = Class { name: "hkaSkeleton", signature: 0x366e8220, 
     F { name: "floatSlots", kind: K::String, shape: S::Array, offset: l(60, 88), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "localFrames", kind: K::Struct, shape: S::Array, offset: l(72, 104), size: l(8, 16), class: Some(&hkaSkeletonLocalFrameOnBone), names: None, ignored: false },
 ] };
-static hkaSkeletonLocalFrameOnBone: Class = Class { name: "hkaSkeletonLocalFrameOnBone", signature: 0x052e8043, parent: None, size: l(8, 16), fields: &[
+static hkaSkeletonLocalFrameOnBone: Class = Class { name: "hkaSkeletonLocalFrameOnBone", signature: 0x052e8043, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "localFrame", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkLocalFrame), names: None, ignored: false },
     F { name: "boneIndex", kind: K::I32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkaSkeletonMapper: Class = Class { name: "hkaSkeletonMapper", signature: 0x12df42a5, parent: Some(&hkReferencedObject), size: l(128, 144), fields: &[
+static hkaSkeletonMapper: Class = Class { name: "hkaSkeletonMapper", signature: 0x12df42a5, version: 0, parent: Some(&hkReferencedObject), size: l(128, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "mapping", kind: K::Struct, shape: S::One, offset: l(16, 16), size: l(112, 128), class: Some(&hkaSkeletonMapperData), names: None, ignored: false },
 ] };
-static hkaSkeletonMapperData: Class = Class { name: "hkaSkeletonMapperData", signature: 0x95687ea0, parent: None, size: l(112, 128), fields: &[
+static hkaSkeletonMapperData: Class = Class { name: "hkaSkeletonMapperData", signature: 0x95687ea0, version: 1, parent: None, size: l(112, 128), fields: &[
     F { name: "skeletonA", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkaSkeleton), names: None, ignored: false },
     F { name: "skeletonB", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkaSkeleton), names: None, ignored: false },
     F { name: "simpleMappings", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(64, 64), class: Some(&hkaSkeletonMapperDataSimpleMapping), names: None, ignored: false },
@@ -1945,7 +1945,7 @@ static hkaSkeletonMapperData: Class = Class { name: "hkaSkeletonMapperData", sig
     F { name: "keepUnmappedLocal", kind: K::Bool, shape: S::One, offset: l(96, 112), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "mappingType", kind: K::I32, shape: S::One, offset: l(100, 116), size: l(4, 4), class: None, names: Some(E(&hkaSkeletonMapperData_MappingType)), ignored: false },
 ] };
-static hkaSkeletonMapperDataChainMapping: Class = Class { name: "hkaSkeletonMapperDataChainMapping", signature: 0xa528f7cf, parent: None, size: l(112, 112), fields: &[
+static hkaSkeletonMapperDataChainMapping: Class = Class { name: "hkaSkeletonMapperDataChainMapping", signature: 0xa528f7cf, version: 0, parent: None, size: l(112, 112), fields: &[
     F { name: "startBoneA", kind: K::I16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "endBoneA", kind: K::I16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "startBoneB", kind: K::I16, shape: S::One, offset: l(4, 4), size: l(2, 2), class: None, names: None, ignored: false },
@@ -1953,12 +1953,12 @@ static hkaSkeletonMapperDataChainMapping: Class = Class { name: "hkaSkeletonMapp
     F { name: "startAFromBTransform", kind: K::QsTransform, shape: S::One, offset: l(16, 16), size: l(48, 48), class: None, names: None, ignored: false },
     F { name: "endAFromBTransform", kind: K::QsTransform, shape: S::One, offset: l(64, 64), size: l(48, 48), class: None, names: None, ignored: false },
 ] };
-static hkaSkeletonMapperDataSimpleMapping: Class = Class { name: "hkaSkeletonMapperDataSimpleMapping", signature: 0x3405deca, parent: None, size: l(64, 64), fields: &[
+static hkaSkeletonMapperDataSimpleMapping: Class = Class { name: "hkaSkeletonMapperDataSimpleMapping", signature: 0x3405deca, version: 0, parent: None, size: l(64, 64), fields: &[
     F { name: "boneA", kind: K::I16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "boneB", kind: K::I16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "aFromBTransform", kind: K::QsTransform, shape: S::One, offset: l(16, 16), size: l(48, 48), class: None, names: None, ignored: false },
 ] };
-static hkaSplineCompressedAnimation: Class = Class { name: "hkaSplineCompressedAnimation", signature: 0x792ee0bb, parent: Some(&hkaAnimation), size: l(132, 176), fields: &[
+static hkaSplineCompressedAnimation: Class = Class { name: "hkaSplineCompressedAnimation", signature: 0x792ee0bb, version: 0, parent: Some(&hkaAnimation), size: l(132, 176), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: Some(E(&hkaAnimation_AnimationType)), ignored: false },
@@ -1981,11 +1981,11 @@ static hkaSplineCompressedAnimation: Class = Class { name: "hkaSplineCompressedA
     F { name: "data", kind: K::U8, shape: S::Array, offset: l(116, 152), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "endian", kind: K::I32, shape: S::One, offset: l(128, 168), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkaSplineCompressedAnimationAnimationCompressionParams: Class = Class { name: "hkaSplineCompressedAnimationAnimationCompressionParams", signature: 0xde830789, parent: None, size: l(4, 4), fields: &[
+static hkaSplineCompressedAnimationAnimationCompressionParams: Class = Class { name: "hkaSplineCompressedAnimationAnimationCompressionParams", signature: 0xde830789, version: 0, parent: None, size: l(4, 4), fields: &[
     F { name: "maxFramesPerBlock", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "enableSampleSingleTracks", kind: K::Bool, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkaSplineCompressedAnimationTrackCompressionParams: Class = Class { name: "hkaSplineCompressedAnimationTrackCompressionParams", signature: 0x42e878d3, parent: None, size: l(28, 28), fields: &[
+static hkaSplineCompressedAnimationTrackCompressionParams: Class = Class { name: "hkaSplineCompressedAnimationTrackCompressionParams", signature: 0x42e878d3, version: 0, parent: None, size: l(28, 28), fields: &[
     F { name: "rotationTolerance", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "translationTolerance", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "scaleTolerance", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
@@ -1999,7 +1999,7 @@ static hkaSplineCompressedAnimationTrackCompressionParams: Class = Class { name:
     F { name: "scaleQuantizationType", kind: K::U8, shape: S::One, offset: l(26, 26), size: l(1, 1), class: None, names: Some(E(&hkaSplineCompressedAnimationTrackCompressionParams_ScalarQuantization)), ignored: false },
     F { name: "floatQuantizationType", kind: K::U8, shape: S::One, offset: l(27, 27), size: l(1, 1), class: None, names: Some(E(&hkaSplineCompressedAnimationTrackCompressionParams_ScalarQuantization)), ignored: false },
 ] };
-static hkaWaveletCompressedAnimation: Class = Class { name: "hkaWaveletCompressedAnimation", signature: 0x77cf0962, parent: Some(&hkaAnimation), size: l(112, 136), fields: &[
+static hkaWaveletCompressedAnimation: Class = Class { name: "hkaWaveletCompressedAnimation", signature: 0x77cf0962, version: 0, parent: Some(&hkaAnimation), size: l(112, 136), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: Some(E(&hkaAnimation_AnimationType)), ignored: false },
@@ -2021,7 +2021,7 @@ static hkaWaveletCompressedAnimation: Class = Class { name: "hkaWaveletCompresse
     F { name: "quantizedDataSize", kind: K::U32, shape: S::One, offset: l(96, 112), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "dataBuffer", kind: K::U8, shape: S::Array, offset: l(100, 120), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkaWaveletCompressedAnimationCompressionParams: Class = Class { name: "hkaWaveletCompressedAnimationCompressionParams", signature: 0x27c6cafa, parent: None, size: l(36, 36), fields: &[
+static hkaWaveletCompressedAnimationCompressionParams: Class = Class { name: "hkaWaveletCompressedAnimationCompressionParams", signature: 0x27c6cafa, version: 0, parent: None, size: l(36, 36), fields: &[
     F { name: "quantizationBits", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "blockSize", kind: K::U16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "preserve", kind: K::U16, shape: S::One, offset: l(4, 4), size: l(2, 2), class: None, names: None, ignored: false },
@@ -2033,7 +2033,7 @@ static hkaWaveletCompressedAnimationCompressionParams: Class = Class { name: "hk
     F { name: "scaleTolerance", kind: K::F32, shape: S::One, offset: l(28, 28), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "absoluteFloatTolerance", kind: K::F32, shape: S::One, offset: l(32, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkaWaveletCompressedAnimationQuantizationFormat: Class = Class { name: "hkaWaveletCompressedAnimationQuantizationFormat", signature: 0x724a7561, parent: None, size: l(20, 20), fields: &[
+static hkaWaveletCompressedAnimationQuantizationFormat: Class = Class { name: "hkaWaveletCompressedAnimationQuantizationFormat", signature: 0x724a7561, version: 0, parent: None, size: l(20, 20), fields: &[
     F { name: "maxBitWidth", kind: K::U8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "preserved", kind: K::U8, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "numD", kind: K::U32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
@@ -2041,7 +2041,7 @@ static hkaWaveletCompressedAnimationQuantizationFormat: Class = Class { name: "h
     F { name: "scaleIdx", kind: K::U32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "bitWidthIdx", kind: K::U32, shape: S::One, offset: l(16, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbAttachmentModifier: Class = Class { name: "hkbAttachmentModifier", signature: 0xcc0aab32, parent: Some(&hkbModifier), size: l(108, 200), fields: &[
+static hkbAttachmentModifier: Class = Class { name: "hkbAttachmentModifier", signature: 0xcc0aab32, version: 1, parent: Some(&hkbModifier), size: l(108, 200), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2067,7 +2067,7 @@ static hkbAttachmentModifier: Class = Class { name: "hkbAttachmentModifier", sig
     F { name: "oldFilterInfo", kind: K::I32, shape: S::One, offset: l(100, 188), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "attachment", kind: K::Pointer, shape: S::One, offset: l(104, 192), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbAttachmentSetup: Class = Class { name: "hkbAttachmentSetup", signature: 0x0774632b, parent: Some(&hkReferencedObject), size: l(40, 48), fields: &[
+static hkbAttachmentSetup: Class = Class { name: "hkbAttachmentSetup", signature: 0x0774632b, version: 1, parent: Some(&hkReferencedObject), size: l(40, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "blendInTime", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -2079,7 +2079,7 @@ static hkbAttachmentSetup: Class = Class { name: "hkbAttachmentSetup", signature
     F { name: "maxAngularDistance", kind: K::F32, shape: S::One, offset: l(32, 40), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "attachmentType", kind: K::I8, shape: S::One, offset: l(36, 44), size: l(1, 1), class: None, names: Some(E(&hkbAttachmentSetup_AttachmentType)), ignored: false },
 ] };
-static hkbAttributeModifier: Class = Class { name: "hkbAttributeModifier", signature: 0x1245d97d, parent: Some(&hkbModifier), size: l(56, 96), fields: &[
+static hkbAttributeModifier: Class = Class { name: "hkbAttributeModifier", signature: 0x1245d97d, version: 0, parent: Some(&hkbModifier), size: l(56, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2094,11 +2094,11 @@ static hkbAttributeModifier: Class = Class { name: "hkbAttributeModifier", signa
     F { name: "padModifier", kind: K::Bool, shape: S::Fixed(3), offset: l(41, 73), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "assignments", kind: K::Struct, shape: S::Array, offset: l(44, 80), size: l(8, 8), class: Some(&hkbAttributeModifierAssignment), names: None, ignored: false },
 ] };
-static hkbAttributeModifierAssignment: Class = Class { name: "hkbAttributeModifierAssignment", signature: 0x48b8ad52, parent: None, size: l(8, 8), fields: &[
+static hkbAttributeModifierAssignment: Class = Class { name: "hkbAttributeModifierAssignment", signature: 0x48b8ad52, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "attributeIndex", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "attributeValue", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbAuxiliaryNodeInfo: Class = Class { name: "hkbAuxiliaryNodeInfo", signature: 0xca0888ca, parent: Some(&hkReferencedObject), size: l(28, 48), fields: &[
+static hkbAuxiliaryNodeInfo: Class = Class { name: "hkbAuxiliaryNodeInfo", signature: 0xca0888ca, version: 1, parent: Some(&hkReferencedObject), size: l(28, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkbAuxiliaryNodeInfo_NodeType)), ignored: false },
@@ -2106,14 +2106,14 @@ static hkbAuxiliaryNodeInfo: Class = Class { name: "hkbAuxiliaryNodeInfo", signa
     F { name: "referenceBehaviorName", kind: K::String, shape: S::One, offset: l(12, 24), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "selfTransitionNames", kind: K::String, shape: S::Array, offset: l(16, 32), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbBehaviorEventsInfo: Class = Class { name: "hkbBehaviorEventsInfo", signature: 0x66840004, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkbBehaviorEventsInfo: Class = Class { name: "hkbBehaviorEventsInfo", signature: 0x66840004, version: 1, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "externalEventIds", kind: K::I16, shape: S::Array, offset: l(16, 24), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "padding", kind: K::I32, shape: S::One, offset: l(28, 40), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbBehaviorGraph: Class = Class { name: "hkbBehaviorGraph", signature: 0xb1218f86, parent: Some(&hkbGenerator), size: l(176, 304), fields: &[
+static hkbBehaviorGraph: Class = Class { name: "hkbBehaviorGraph", signature: 0xb1218f86, version: 1, parent: Some(&hkbGenerator), size: l(176, 304), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2155,7 +2155,7 @@ static hkbBehaviorGraph: Class = Class { name: "hkbBehaviorGraph", signature: 0x
     F { name: "updateActiveNodes", kind: K::Bool, shape: S::One, offset: l(174, 302), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "stateOrTransitionChanged", kind: K::Bool, shape: S::One, offset: l(175, 303), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbBehaviorGraphData: Class = Class { name: "hkbBehaviorGraphData", signature: 0x095aca5d, parent: Some(&hkReferencedObject), size: l(88, 128), fields: &[
+static hkbBehaviorGraphData: Class = Class { name: "hkbBehaviorGraphData", signature: 0x095aca5d, version: 2, parent: Some(&hkReferencedObject), size: l(88, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "attributeDefaults", kind: K::F32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -2167,13 +2167,13 @@ static hkbBehaviorGraphData: Class = Class { name: "hkbBehaviorGraphData", signa
     F { name: "variableInitialValues", kind: K::Pointer, shape: S::One, offset: l(80, 112), size: l(4, 8), class: Some(&hkbVariableValueSet), names: None, ignored: false },
     F { name: "stringData", kind: K::Pointer, shape: S::One, offset: l(84, 120), size: l(4, 8), class: Some(&hkbBehaviorGraphStringData), names: None, ignored: false },
 ] };
-static hkbBehaviorGraphInternalState: Class = Class { name: "hkbBehaviorGraphInternalState", signature: 0x8699b6eb, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
+static hkbBehaviorGraphInternalState: Class = Class { name: "hkbBehaviorGraphInternalState", signature: 0x8699b6eb, version: 0, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "nodeInternalStateInfos", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkbNodeInternalStateInfo), names: None, ignored: false },
     F { name: "variableValueSet", kind: K::Pointer, shape: S::One, offset: l(20, 32), size: l(4, 8), class: Some(&hkbVariableValueSet), names: None, ignored: false },
 ] };
-static hkbBehaviorGraphInternalStateInfo: Class = Class { name: "hkbBehaviorGraphInternalStateInfo", signature: 0x645f898b, parent: Some(&hkReferencedObject), size: l(56, 80), fields: &[
+static hkbBehaviorGraphInternalStateInfo: Class = Class { name: "hkbBehaviorGraphInternalStateInfo", signature: 0x645f898b, version: 1, parent: Some(&hkReferencedObject), size: l(56, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
@@ -2182,7 +2182,7 @@ static hkbBehaviorGraphInternalStateInfo: Class = Class { name: "hkbBehaviorGrap
     F { name: "activeEventIds", kind: K::I16, shape: S::Array, offset: l(32, 48), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "activeVariableIds", kind: K::I16, shape: S::Array, offset: l(44, 64), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkbBehaviorGraphStringData: Class = Class { name: "hkbBehaviorGraphStringData", signature: 0xc713064e, parent: Some(&hkReferencedObject), size: l(56, 80), fields: &[
+static hkbBehaviorGraphStringData: Class = Class { name: "hkbBehaviorGraphStringData", signature: 0xc713064e, version: 1, parent: Some(&hkReferencedObject), size: l(56, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "eventNames", kind: K::String, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -2190,20 +2190,20 @@ static hkbBehaviorGraphStringData: Class = Class { name: "hkbBehaviorGraphString
     F { name: "variableNames", kind: K::String, shape: S::Array, offset: l(32, 48), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "characterPropertyNames", kind: K::String, shape: S::Array, offset: l(44, 64), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbBehaviorInfo: Class = Class { name: "hkbBehaviorInfo", signature: 0xf7645395, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkbBehaviorInfo: Class = Class { name: "hkbBehaviorInfo", signature: 0xf7645395, version: 1, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "data", kind: K::Pointer, shape: S::One, offset: l(16, 24), size: l(4, 8), class: Some(&hkbBehaviorGraphData), names: None, ignored: false },
     F { name: "idToNamePairs", kind: K::Struct, shape: S::Array, offset: l(20, 32), size: l(12, 24), class: Some(&hkbBehaviorInfoIdToNamePair), names: None, ignored: false },
 ] };
-static hkbBehaviorInfoIdToNamePair: Class = Class { name: "hkbBehaviorInfoIdToNamePair", signature: 0x35a0439a, parent: None, size: l(12, 24), fields: &[
+static hkbBehaviorInfoIdToNamePair: Class = Class { name: "hkbBehaviorInfoIdToNamePair", signature: 0x35a0439a, version: 0, parent: None, size: l(12, 24), fields: &[
     F { name: "behaviorName", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "nodeName", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "toolType", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkbBehaviorInfoIdToNamePair_ToolNodeType)), ignored: false },
     F { name: "id", kind: K::I16, shape: S::One, offset: l(10, 18), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkbBehaviorReferenceGenerator: Class = Class { name: "hkbBehaviorReferenceGenerator", signature: 0x0fcb5423, parent: Some(&hkbGenerator), size: l(48, 88), fields: &[
+static hkbBehaviorReferenceGenerator: Class = Class { name: "hkbBehaviorReferenceGenerator", signature: 0x0fcb5423, version: 0, parent: Some(&hkbGenerator), size: l(48, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2217,16 +2217,16 @@ static hkbBehaviorReferenceGenerator: Class = Class { name: "hkbBehaviorReferenc
     F { name: "behaviorName", kind: K::String, shape: S::One, offset: l(40, 72), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "behavior", kind: K::Pointer, shape: S::One, offset: l(44, 80), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbBindable: Class = Class { name: "hkbBindable", signature: 0x2c1432d7, parent: Some(&hkReferencedObject), size: l(28, 48), fields: &[
+static hkbBindable: Class = Class { name: "hkbBindable", signature: 0x2c1432d7, version: 0, parent: Some(&hkReferencedObject), size: l(28, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
     F { name: "cachedBindables", kind: K::Void, shape: S::Array, offset: l(12, 24), size: l(0, 0), class: None, names: None, ignored: true },
     F { name: "areBindablesCached", kind: K::Bool, shape: S::One, offset: l(24, 40), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbBlendCurveUtils: Class = Class { name: "hkbBlendCurveUtils", signature: 0x23041af0, parent: None, size: l(1, 1), fields: &[
+static hkbBlendCurveUtils: Class = Class { name: "hkbBlendCurveUtils", signature: 0x23041af0, version: 0, parent: None, size: l(1, 1), fields: &[
 ] };
-static hkbBlenderGenerator: Class = Class { name: "hkbBlenderGenerator", signature: 0x22df7147, parent: Some(&hkbGenerator), size: l(116, 160), fields: &[
+static hkbBlenderGenerator: Class = Class { name: "hkbBlenderGenerator", signature: 0x22df7147, version: 1, parent: Some(&hkbGenerator), size: l(116, 160), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2254,7 +2254,7 @@ static hkbBlenderGenerator: Class = Class { name: "hkbBlenderGenerator", signatu
     F { name: "initSync", kind: K::Bool, shape: S::One, offset: l(112, 156), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "doSubtractiveBlend", kind: K::Bool, shape: S::One, offset: l(113, 157), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbBlenderGeneratorChild: Class = Class { name: "hkbBlenderGeneratorChild", signature: 0xe2b384b0, parent: Some(&hkbBindable), size: l(48, 80), fields: &[
+static hkbBlenderGeneratorChild: Class = Class { name: "hkbBlenderGeneratorChild", signature: 0xe2b384b0, version: 2, parent: Some(&hkbBindable), size: l(48, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2265,11 +2265,11 @@ static hkbBlenderGeneratorChild: Class = Class { name: "hkbBlenderGeneratorChild
     F { name: "weight", kind: K::F32, shape: S::One, offset: l(40, 64), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "worldFromModelWeight", kind: K::F32, shape: S::One, offset: l(44, 68), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbBlenderGeneratorChildInternalState: Class = Class { name: "hkbBlenderGeneratorChildInternalState", signature: 0xff7327c0, parent: None, size: l(2, 2), fields: &[
+static hkbBlenderGeneratorChildInternalState: Class = Class { name: "hkbBlenderGeneratorChildInternalState", signature: 0xff7327c0, version: 0, parent: None, size: l(2, 2), fields: &[
     F { name: "isActive", kind: K::Bool, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "syncNextFrame", kind: K::Bool, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbBlenderGeneratorInternalState: Class = Class { name: "hkbBlenderGeneratorInternalState", signature: 0x84717488, parent: Some(&hkReferencedObject), size: l(48, 64), fields: &[
+static hkbBlenderGeneratorInternalState: Class = Class { name: "hkbBlenderGeneratorInternalState", signature: 0x84717488, version: 0, parent: Some(&hkReferencedObject), size: l(48, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "childrenInternalStates", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(2, 2), class: Some(&hkbBlenderGeneratorChildInternalState), names: None, ignored: false },
@@ -2281,7 +2281,7 @@ static hkbBlenderGeneratorInternalState: Class = Class { name: "hkbBlenderGenera
     F { name: "initSync", kind: K::Bool, shape: S::One, offset: l(44, 60), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "doSubtractiveBlend", kind: K::Bool, shape: S::One, offset: l(45, 61), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbBlendingTransitionEffect: Class = Class { name: "hkbBlendingTransitionEffect", signature: 0xfd8584fe, parent: Some(&hkbTransitionEffect), size: l(88, 144), fields: &[
+static hkbBlendingTransitionEffect: Class = Class { name: "hkbBlendingTransitionEffect", signature: 0xfd8584fe, version: 1, parent: Some(&hkbTransitionEffect), size: l(88, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2308,7 +2308,7 @@ static hkbBlendingTransitionEffect: Class = Class { name: "hkbBlendingTransition
     F { name: "applySelfTransition", kind: K::Bool, shape: S::One, offset: l(84, 136), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "initializeCharacterPose", kind: K::Bool, shape: S::One, offset: l(85, 137), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbBlendingTransitionEffectInternalState: Class = Class { name: "hkbBlendingTransitionEffectInternalState", signature: 0xb18c70c2, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkbBlendingTransitionEffectInternalState: Class = Class { name: "hkbBlendingTransitionEffectInternalState", signature: 0xb18c70c2, version: 0, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterPoseAtBeginningOfTransition", kind: K::QsTransform, shape: S::Array, offset: l(8, 16), size: l(48, 48), class: None, names: None, ignored: false },
@@ -2317,7 +2317,7 @@ static hkbBlendingTransitionEffectInternalState: Class = Class { name: "hkbBlend
     F { name: "applySelfTransition", kind: K::Bool, shape: S::One, offset: l(28, 40), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "initializeCharacterPose", kind: K::Bool, shape: S::One, offset: l(29, 41), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbBoneIndexArray: Class = Class { name: "hkbBoneIndexArray", signature: 0x00aa8619, parent: Some(&hkbBindable), size: l(40, 64), fields: &[
+static hkbBoneIndexArray: Class = Class { name: "hkbBoneIndexArray", signature: 0x00aa8619, version: 0, parent: Some(&hkbBindable), size: l(40, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2325,7 +2325,7 @@ static hkbBoneIndexArray: Class = Class { name: "hkbBoneIndexArray", signature: 
     F { name: "areBindablesCached", kind: K::Bool, shape: S::One, offset: l(24, 40), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "boneIndices", kind: K::I16, shape: S::Array, offset: l(28, 48), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkbBoneWeightArray: Class = Class { name: "hkbBoneWeightArray", signature: 0xcd902b77, parent: Some(&hkbBindable), size: l(40, 64), fields: &[
+static hkbBoneWeightArray: Class = Class { name: "hkbBoneWeightArray", signature: 0xcd902b77, version: 0, parent: Some(&hkbBindable), size: l(40, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2333,23 +2333,23 @@ static hkbBoneWeightArray: Class = Class { name: "hkbBoneWeightArray", signature
     F { name: "areBindablesCached", kind: K::Bool, shape: S::One, offset: l(24, 40), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "boneWeights", kind: K::F32, shape: S::Array, offset: l(28, 48), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbBoolVariableSequencedData: Class = Class { name: "hkbBoolVariableSequencedData", signature: 0x37416fce, parent: Some(&hkbSequencedData), size: l(24, 40), fields: &[
+static hkbBoolVariableSequencedData: Class = Class { name: "hkbBoolVariableSequencedData", signature: 0x37416fce, version: 0, parent: Some(&hkbSequencedData), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "samples", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(8, 8), class: Some(&hkbBoolVariableSequencedDataSample), names: None, ignored: false },
     F { name: "variableIndex", kind: K::I32, shape: S::One, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbBoolVariableSequencedDataSample: Class = Class { name: "hkbBoolVariableSequencedDataSample", signature: 0x514763dc, parent: None, size: l(8, 8), fields: &[
+static hkbBoolVariableSequencedDataSample: Class = Class { name: "hkbBoolVariableSequencedDataSample", signature: 0x514763dc, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "time", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "value", kind: K::Bool, shape: S::One, offset: l(4, 4), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbCameraShakeEventPayload: Class = Class { name: "hkbCameraShakeEventPayload", signature: 0x64136982, parent: Some(&hkbEventPayload), size: l(16, 24), fields: &[
+static hkbCameraShakeEventPayload: Class = Class { name: "hkbCameraShakeEventPayload", signature: 0x64136982, version: 0, parent: Some(&hkbEventPayload), size: l(16, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "amplitude", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "halfLife", kind: K::F32, shape: S::One, offset: l(12, 20), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbCharacter: Class = Class { name: "hkbCharacter", signature: 0x3088a5c5, parent: Some(&hkReferencedObject), size: l(88, 160), fields: &[
+static hkbCharacter: Class = Class { name: "hkbCharacter", signature: 0x3088a5c5, version: 2, parent: Some(&hkReferencedObject), size: l(88, 160), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "nearbyCharacters", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkbCharacter), names: None, ignored: false },
@@ -2372,7 +2372,7 @@ static hkbCharacter: Class = Class { name: "hkbCharacter", signature: 0x3088a5c5
     F { name: "deleteWorldFromModel", kind: K::Bool, shape: S::One, offset: l(84, 156), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "deletePoseLocal", kind: K::Bool, shape: S::One, offset: l(85, 157), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbCharacterAddedInfo: Class = Class { name: "hkbCharacterAddedInfo", signature: 0x3544e182, parent: Some(&hkReferencedObject), size: l(96, 128), fields: &[
+static hkbCharacterAddedInfo: Class = Class { name: "hkbCharacterAddedInfo", signature: 0x3544e182, version: 0, parent: Some(&hkReferencedObject), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
@@ -2383,21 +2383,21 @@ static hkbCharacterAddedInfo: Class = Class { name: "hkbCharacterAddedInfo", sig
     F { name: "worldFromModel", kind: K::QsTransform, shape: S::One, offset: l(32, 64), size: l(48, 48), class: None, names: None, ignored: false },
     F { name: "poseModelSpace", kind: K::QsTransform, shape: S::Array, offset: l(80, 112), size: l(48, 48), class: None, names: None, ignored: false },
 ] };
-static hkbCharacterControlCommand: Class = Class { name: "hkbCharacterControlCommand", signature: 0x7a195d1d, parent: Some(&hkReferencedObject), size: l(24, 32), fields: &[
+static hkbCharacterControlCommand: Class = Class { name: "hkbCharacterControlCommand", signature: 0x7a195d1d, version: 1, parent: Some(&hkReferencedObject), size: l(24, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "command", kind: K::U8, shape: S::One, offset: l(16, 24), size: l(1, 1), class: None, names: Some(E(&hkbCharacterControlCommand_CharacterControlCommand)), ignored: false },
     F { name: "padding", kind: K::I32, shape: S::One, offset: l(20, 28), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbCharacterControllerControlData: Class = Class { name: "hkbCharacterControllerControlData", signature: 0x5b6c03d9, parent: None, size: l(32, 32), fields: &[
+static hkbCharacterControllerControlData: Class = Class { name: "hkbCharacterControllerControlData", signature: 0x5b6c03d9, version: 0, parent: None, size: l(32, 32), fields: &[
     F { name: "desiredVelocity", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "verticalGain", kind: K::F32, shape: S::One, offset: l(16, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "horizontalCatchUpGain", kind: K::F32, shape: S::One, offset: l(20, 20), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "maxVerticalSeparation", kind: K::F32, shape: S::One, offset: l(24, 24), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "maxHorizontalSeparation", kind: K::F32, shape: S::One, offset: l(28, 28), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbCharacterControllerModifier: Class = Class { name: "hkbCharacterControllerModifier", signature: 0xf675d6fb, parent: Some(&hkbModifier), size: l(144, 176), fields: &[
+static hkbCharacterControllerModifier: Class = Class { name: "hkbCharacterControllerModifier", signature: 0xf675d6fb, version: 0, parent: Some(&hkbModifier), size: l(144, 176), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2422,7 +2422,7 @@ static hkbCharacterControllerModifier: Class = Class { name: "hkbCharacterContro
     F { name: "timestep", kind: K::F32, shape: S::One, offset: l(128, 160), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "isInitialVelocityAdded", kind: K::Bool, shape: S::One, offset: l(132, 164), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbCharacterControllerModifierInternalState: Class = Class { name: "hkbCharacterControllerModifierInternalState", signature: 0xf8dfec0d, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
+static hkbCharacterControllerModifierInternalState: Class = Class { name: "hkbCharacterControllerModifierInternalState", signature: 0xf8dfec0d, version: 0, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "gravity", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
@@ -2430,7 +2430,7 @@ static hkbCharacterControllerModifierInternalState: Class = Class { name: "hkbCh
     F { name: "isInitialVelocityAdded", kind: K::Bool, shape: S::One, offset: l(36, 36), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "isTouchingGround", kind: K::Bool, shape: S::One, offset: l(37, 37), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbCharacterData: Class = Class { name: "hkbCharacterData", signature: 0x300d6808, parent: Some(&hkReferencedObject), size: l(144, 176), fields: &[
+static hkbCharacterData: Class = Class { name: "hkbCharacterData", signature: 0x300d6808, version: 7, parent: Some(&hkReferencedObject), size: l(144, 176), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterControllerInfo", kind: K::Struct, shape: S::One, offset: l(8, 16), size: l(16, 24), class: Some(&hkbCharacterDataCharacterControllerInfo), names: None, ignored: false },
@@ -2448,20 +2448,20 @@ static hkbCharacterData: Class = Class { name: "hkbCharacterData", signature: 0x
     F { name: "numHands", kind: K::I16, shape: S::One, offset: l(128, 172), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "numFloatSlots", kind: K::I16, shape: S::One, offset: l(130, 174), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkbCharacterDataCharacterControllerInfo: Class = Class { name: "hkbCharacterDataCharacterControllerInfo", signature: 0xa0f415bf, parent: None, size: l(16, 24), fields: &[
+static hkbCharacterDataCharacterControllerInfo: Class = Class { name: "hkbCharacterDataCharacterControllerInfo", signature: 0xa0f415bf, version: 0, parent: None, size: l(16, 24), fields: &[
     F { name: "capsuleHeight", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "capsuleRadius", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "collisionFilterInfo", kind: K::U32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "characterControllerCinfo", kind: K::Pointer, shape: S::One, offset: l(12, 16), size: l(4, 8), class: Some(&hkpCharacterControllerCinfo), names: None, ignored: false },
 ] };
-static hkbCharacterInfo: Class = Class { name: "hkbCharacterInfo", signature: 0xd9709ff2, parent: Some(&hkReferencedObject), size: l(24, 32), fields: &[
+static hkbCharacterInfo: Class = Class { name: "hkbCharacterInfo", signature: 0xd9709ff2, version: 2, parent: Some(&hkReferencedObject), size: l(24, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "event", kind: K::U8, shape: S::One, offset: l(16, 24), size: l(1, 1), class: None, names: Some(E(&hkbCharacterInfo_Event)), ignored: false },
     F { name: "padding", kind: K::I32, shape: S::One, offset: l(20, 28), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbCharacterSetup: Class = Class { name: "hkbCharacterSetup", signature: 0xe5a2a413, parent: Some(&hkReferencedObject), size: l(48, 88), fields: &[
+static hkbCharacterSetup: Class = Class { name: "hkbCharacterSetup", signature: 0xe5a2a413, version: 2, parent: Some(&hkReferencedObject), size: l(48, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "retargetingSkeletonMappers", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkaSkeletonMapper), names: None, ignored: false },
@@ -2473,14 +2473,14 @@ static hkbCharacterSetup: Class = Class { name: "hkbCharacterSetup", signature: 
     F { name: "mirroredSkeleton", kind: K::Pointer, shape: S::One, offset: l(40, 72), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "characterPropertyIdMap", kind: K::Pointer, shape: S::One, offset: l(44, 80), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbCharacterSkinInfo: Class = Class { name: "hkbCharacterSkinInfo", signature: 0x180d900d, parent: Some(&hkReferencedObject), size: l(40, 56), fields: &[
+static hkbCharacterSkinInfo: Class = Class { name: "hkbCharacterSkinInfo", signature: 0x180d900d, version: 2, parent: Some(&hkReferencedObject), size: l(40, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "deformableSkins", kind: K::U64, shape: S::Array, offset: l(16, 24), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "rigidSkins", kind: K::U64, shape: S::Array, offset: l(28, 40), size: l(8, 8), class: None, names: None, ignored: false },
 ] };
-static hkbCharacterSteppedInfo: Class = Class { name: "hkbCharacterSteppedInfo", signature: 0x2eda84f8, parent: Some(&hkReferencedObject), size: l(112, 112), fields: &[
+static hkbCharacterSteppedInfo: Class = Class { name: "hkbCharacterSteppedInfo", signature: 0x2eda84f8, version: 2, parent: Some(&hkReferencedObject), size: l(112, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
@@ -2489,7 +2489,7 @@ static hkbCharacterSteppedInfo: Class = Class { name: "hkbCharacterSteppedInfo",
     F { name: "poseModelSpace", kind: K::QsTransform, shape: S::Array, offset: l(80, 80), size: l(48, 48), class: None, names: None, ignored: false },
     F { name: "rigidAttachmentTransforms", kind: K::QsTransform, shape: S::Array, offset: l(92, 96), size: l(48, 48), class: None, names: None, ignored: false },
 ] };
-static hkbCharacterStringData: Class = Class { name: "hkbCharacterStringData", signature: 0x655b42bc, parent: Some(&hkReferencedObject), size: l(132, 192), fields: &[
+static hkbCharacterStringData: Class = Class { name: "hkbCharacterStringData", signature: 0x655b42bc, version: 5, parent: Some(&hkReferencedObject), size: l(132, 192), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "deformableSkinNames", kind: K::String, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -2506,7 +2506,7 @@ static hkbCharacterStringData: Class = Class { name: "hkbCharacterStringData", s
     F { name: "ragdollName", kind: K::String, shape: S::One, offset: l(124, 176), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "behaviorFilename", kind: K::String, shape: S::One, offset: l(128, 184), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbClientCharacterState: Class = Class { name: "hkbClientCharacterState", signature: 0xa2624c97, parent: Some(&hkReferencedObject), size: l(208, 272), fields: &[
+static hkbClientCharacterState: Class = Class { name: "hkbClientCharacterState", signature: 0xa2624c97, version: 1, parent: Some(&hkReferencedObject), size: l(208, 272), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "deformableSkinIds", kind: K::U64, shape: S::Array, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
@@ -2529,7 +2529,7 @@ static hkbClientCharacterState: Class = Class { name: "hkbClientCharacterState",
     F { name: "poseModelSpace", kind: K::QsTransform, shape: S::Array, offset: l(176, 240), size: l(48, 48), class: None, names: None, ignored: false },
     F { name: "rigidAttachmentTransforms", kind: K::QsTransform, shape: S::Array, offset: l(188, 256), size: l(48, 48), class: None, names: None, ignored: false },
 ] };
-static hkbClipGenerator: Class = Class { name: "hkbClipGenerator", signature: 0x333b85b9, parent: Some(&hkbGenerator), size: l(208, 272), fields: &[
+static hkbClipGenerator: Class = Class { name: "hkbClipGenerator", signature: 0x333b85b9, version: 2, parent: Some(&hkbGenerator), size: l(208, 272), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2568,12 +2568,12 @@ static hkbClipGenerator: Class = Class { name: "hkbClipGenerator", signature: 0x
     F { name: "ignoreStartTime", kind: K::Bool, shape: S::One, offset: l(193, 261), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "pingPongBackward", kind: K::Bool, shape: S::One, offset: l(194, 262), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbClipGeneratorEcho: Class = Class { name: "hkbClipGeneratorEcho", signature: 0x750edf40, parent: None, size: l(16, 16), fields: &[
+static hkbClipGeneratorEcho: Class = Class { name: "hkbClipGeneratorEcho", signature: 0x750edf40, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "offsetLocalTime", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "weight", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "dwdt", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbClipGeneratorInternalState: Class = Class { name: "hkbClipGeneratorInternalState", signature: 0x26ce5bf3, parent: Some(&hkReferencedObject), size: l(112, 112), fields: &[
+static hkbClipGeneratorInternalState: Class = Class { name: "hkbClipGeneratorInternalState", signature: 0x26ce5bf3, version: 0, parent: Some(&hkReferencedObject), size: l(112, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "extractedMotion", kind: K::QsTransform, shape: S::One, offset: l(16, 16), size: l(48, 48), class: None, names: None, ignored: false },
@@ -2587,19 +2587,19 @@ static hkbClipGeneratorInternalState: Class = Class { name: "hkbClipGeneratorInt
     F { name: "ignoreStartTime", kind: K::Bool, shape: S::One, offset: l(97, 101), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "pingPongBackward", kind: K::Bool, shape: S::One, offset: l(98, 102), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbClipTrigger: Class = Class { name: "hkbClipTrigger", signature: 0x7eb45cea, parent: None, size: l(16, 32), fields: &[
+static hkbClipTrigger: Class = Class { name: "hkbClipTrigger", signature: 0x7eb45cea, version: 1, parent: None, size: l(16, 32), fields: &[
     F { name: "localTime", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "event", kind: K::Struct, shape: S::One, offset: l(4, 8), size: l(8, 16), class: Some(&hkbEventProperty), names: None, ignored: false },
     F { name: "relativeToEndOfClip", kind: K::Bool, shape: S::One, offset: l(12, 24), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "acyclic", kind: K::Bool, shape: S::One, offset: l(13, 25), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "isAnnotation", kind: K::Bool, shape: S::One, offset: l(14, 26), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbClipTriggerArray: Class = Class { name: "hkbClipTriggerArray", signature: 0x59c23a0f, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkbClipTriggerArray: Class = Class { name: "hkbClipTriggerArray", signature: 0x59c23a0f, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "triggers", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(16, 32), class: Some(&hkbClipTrigger), names: None, ignored: false },
 ] };
-static hkbCombineTransformsModifier: Class = Class { name: "hkbCombineTransformsModifier", signature: 0xfd1f0b79, parent: Some(&hkbModifier), size: l(160, 192), fields: &[
+static hkbCombineTransformsModifier: Class = Class { name: "hkbCombineTransformsModifier", signature: 0xfd1f0b79, version: 0, parent: Some(&hkbModifier), size: l(160, 192), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2622,25 +2622,25 @@ static hkbCombineTransformsModifier: Class = Class { name: "hkbCombineTransforms
     F { name: "invertRightTransform", kind: K::Bool, shape: S::One, offset: l(145, 177), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "invertResult", kind: K::Bool, shape: S::One, offset: l(146, 178), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbCombineTransformsModifierInternalState: Class = Class { name: "hkbCombineTransformsModifierInternalState", signature: 0xa92ed39f, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
+static hkbCombineTransformsModifierInternalState: Class = Class { name: "hkbCombineTransformsModifierInternalState", signature: 0xa92ed39f, version: 0, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "translationOut", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "rotationOut", kind: K::Quaternion, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkbCompiledExpressionSet: Class = Class { name: "hkbCompiledExpressionSet", signature: 0x3a7d76cc, parent: Some(&hkReferencedObject), size: l(36, 56), fields: &[
+static hkbCompiledExpressionSet: Class = Class { name: "hkbCompiledExpressionSet", signature: 0x3a7d76cc, version: 1, parent: Some(&hkReferencedObject), size: l(36, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "rpn", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(8, 8), class: Some(&hkbCompiledExpressionSetToken), names: None, ignored: false },
     F { name: "expressionToRpnIndex", kind: K::I32, shape: S::Array, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "numExpressions", kind: K::I8, shape: S::One, offset: l(32, 48), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbCompiledExpressionSetToken: Class = Class { name: "hkbCompiledExpressionSetToken", signature: 0xc6aaccc8, parent: None, size: l(8, 8), fields: &[
+static hkbCompiledExpressionSetToken: Class = Class { name: "hkbCompiledExpressionSetToken", signature: 0xc6aaccc8, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "data", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(4, 4), size: l(1, 1), class: None, names: Some(E(&hkbCompiledExpressionSetToken_TokenType)), ignored: false },
     F { name: "operator", kind: K::I8, shape: S::One, offset: l(5, 5), size: l(1, 1), class: None, names: Some(E(&hkbCompiledExpressionSetToken_Operator)), ignored: false },
 ] };
-static hkbComputeDirectionModifier: Class = Class { name: "hkbComputeDirectionModifier", signature: 0xdf358bd3, parent: Some(&hkbModifier), size: l(112, 144), fields: &[
+static hkbComputeDirectionModifier: Class = Class { name: "hkbComputeDirectionModifier", signature: 0xdf358bd3, version: 0, parent: Some(&hkbModifier), size: l(112, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2665,7 +2665,7 @@ static hkbComputeDirectionModifier: Class = Class { name: "hkbComputeDirectionMo
     F { name: "computeOnlyOnce", kind: K::Bool, shape: S::One, offset: l(96, 128), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "computedOutput", kind: K::Bool, shape: S::One, offset: l(97, 129), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbComputeDirectionModifierInternalState: Class = Class { name: "hkbComputeDirectionModifierInternalState", signature: 0x6ac054d7, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
+static hkbComputeDirectionModifierInternalState: Class = Class { name: "hkbComputeDirectionModifierInternalState", signature: 0x6ac054d7, version: 0, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "pointOut", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
@@ -2673,7 +2673,7 @@ static hkbComputeDirectionModifierInternalState: Class = Class { name: "hkbCompu
     F { name: "upAngleOut", kind: K::F32, shape: S::One, offset: l(36, 36), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "computedOutput", kind: K::Bool, shape: S::One, offset: l(40, 40), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbComputeRotationFromAxisAngleModifier: Class = Class { name: "hkbComputeRotationFromAxisAngleModifier", signature: 0x9b3f6936, parent: Some(&hkbModifier), size: l(96, 128), fields: &[
+static hkbComputeRotationFromAxisAngleModifier: Class = Class { name: "hkbComputeRotationFromAxisAngleModifier", signature: 0x9b3f6936, version: 0, parent: Some(&hkbModifier), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2690,12 +2690,12 @@ static hkbComputeRotationFromAxisAngleModifier: Class = Class { name: "hkbComput
     F { name: "axis", kind: K::Vector4, shape: S::One, offset: l(64, 96), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "angleDegrees", kind: K::F32, shape: S::One, offset: l(80, 112), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbComputeRotationFromAxisAngleModifierInternalState: Class = Class { name: "hkbComputeRotationFromAxisAngleModifierInternalState", signature: 0x71cd1eb0, parent: Some(&hkReferencedObject), size: l(32, 32), fields: &[
+static hkbComputeRotationFromAxisAngleModifierInternalState: Class = Class { name: "hkbComputeRotationFromAxisAngleModifierInternalState", signature: 0x71cd1eb0, version: 0, parent: Some(&hkReferencedObject), size: l(32, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "rotationOut", kind: K::Quaternion, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkbComputeRotationToTargetModifier: Class = Class { name: "hkbComputeRotationToTargetModifier", signature: 0x47665f1c, parent: Some(&hkbModifier), size: l(160, 192), fields: &[
+static hkbComputeRotationToTargetModifier: Class = Class { name: "hkbComputeRotationToTargetModifier", signature: 0x47665f1c, version: 0, parent: Some(&hkbModifier), size: l(160, 192), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2716,16 +2716,16 @@ static hkbComputeRotationToTargetModifier: Class = Class { name: "hkbComputeRota
     F { name: "localFacingDirection", kind: K::Vector4, shape: S::One, offset: l(128, 160), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "resultIsDelta", kind: K::Bool, shape: S::One, offset: l(144, 176), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbComputeRotationToTargetModifierInternalState: Class = Class { name: "hkbComputeRotationToTargetModifierInternalState", signature: 0x71cd1eb0, parent: Some(&hkReferencedObject), size: l(32, 32), fields: &[
+static hkbComputeRotationToTargetModifierInternalState: Class = Class { name: "hkbComputeRotationToTargetModifierInternalState", signature: 0x71cd1eb0, version: 0, parent: Some(&hkReferencedObject), size: l(32, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "rotationOut", kind: K::Quaternion, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkbCondition: Class = Class { name: "hkbCondition", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkbCondition: Class = Class { name: "hkbCondition", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkbContext: Class = Class { name: "hkbContext", signature: 0xe0c4d4a7, parent: None, size: l(40, 80), fields: &[
+static hkbContext: Class = Class { name: "hkbContext", signature: 0xe0c4d4a7, version: 1, parent: None, size: l(40, 80), fields: &[
     F { name: "character", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "behavior", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "nodeToIndexMap", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -2737,7 +2737,7 @@ static hkbContext: Class = Class { name: "hkbContext", signature: 0xe0c4d4a7, pa
     F { name: "attachmentManager", kind: K::Pointer, shape: S::One, offset: l(32, 64), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "animationCache", kind: K::Pointer, shape: S::One, offset: l(36, 72), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbDampingModifier: Class = Class { name: "hkbDampingModifier", signature: 0x9a040f03, parent: Some(&hkbModifier), size: l(160, 192), fields: &[
+static hkbDampingModifier: Class = Class { name: "hkbDampingModifier", signature: 0x9a040f03, version: 1, parent: Some(&hkbModifier), size: l(160, 192), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2764,7 +2764,7 @@ static hkbDampingModifier: Class = Class { name: "hkbDampingModifier", signature
     F { name: "errorSum", kind: K::F32, shape: S::One, offset: l(144, 176), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "previousError", kind: K::F32, shape: S::One, offset: l(148, 180), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbDampingModifierInternalState: Class = Class { name: "hkbDampingModifierInternalState", signature: 0x508d3b36, parent: Some(&hkReferencedObject), size: l(80, 80), fields: &[
+static hkbDampingModifierInternalState: Class = Class { name: "hkbDampingModifierInternalState", signature: 0x508d3b36, version: 0, parent: Some(&hkReferencedObject), size: l(80, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "dampedVector", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
@@ -2774,9 +2774,9 @@ static hkbDampingModifierInternalState: Class = Class { name: "hkbDampingModifie
     F { name: "errorSum", kind: K::F32, shape: S::One, offset: l(68, 68), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "previousError", kind: K::F32, shape: S::One, offset: l(72, 72), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbDefaultMessageLog: Class = Class { name: "hkbDefaultMessageLog", signature: 0x7bd5c66f, parent: None, size: l(1, 1), fields: &[
+static hkbDefaultMessageLog: Class = Class { name: "hkbDefaultMessageLog", signature: 0x7bd5c66f, version: 0, parent: None, size: l(1, 1), fields: &[
 ] };
-static hkbDelayedModifier: Class = Class { name: "hkbDelayedModifier", signature: 0x8e101a7a, parent: Some(&hkbModifierWrapper), size: l(64, 104), fields: &[
+static hkbDelayedModifier: Class = Class { name: "hkbDelayedModifier", signature: 0x8e101a7a, version: 0, parent: Some(&hkbModifierWrapper), size: l(64, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2795,13 +2795,13 @@ static hkbDelayedModifier: Class = Class { name: "hkbDelayedModifier", signature
     F { name: "secondsElapsed", kind: K::F32, shape: S::One, offset: l(56, 96), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "isActive", kind: K::Bool, shape: S::One, offset: l(60, 100), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbDelayedModifierInternalState: Class = Class { name: "hkbDelayedModifierInternalState", signature: 0x85fb0b80, parent: Some(&hkReferencedObject), size: l(16, 24), fields: &[
+static hkbDelayedModifierInternalState: Class = Class { name: "hkbDelayedModifierInternalState", signature: 0x85fb0b80, version: 0, parent: Some(&hkReferencedObject), size: l(16, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "secondsElapsed", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "isActive", kind: K::Bool, shape: S::One, offset: l(12, 20), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbDetectCloseToGroundModifier: Class = Class { name: "hkbDetectCloseToGroundModifier", signature: 0x981687b2, parent: Some(&hkbModifier), size: l(72, 120), fields: &[
+static hkbDetectCloseToGroundModifier: Class = Class { name: "hkbDetectCloseToGroundModifier", signature: 0x981687b2, version: 2, parent: Some(&hkbModifier), size: l(72, 120), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2822,12 +2822,12 @@ static hkbDetectCloseToGroundModifier: Class = Class { name: "hkbDetectCloseToGr
     F { name: "animBoneIndex", kind: K::I16, shape: S::One, offset: l(66, 110), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "isCloseToGround", kind: K::Bool, shape: S::One, offset: l(68, 112), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbDetectCloseToGroundModifierInternalState: Class = Class { name: "hkbDetectCloseToGroundModifierInternalState", signature: 0x7b32d942, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkbDetectCloseToGroundModifierInternalState: Class = Class { name: "hkbDetectCloseToGroundModifierInternalState", signature: 0x7b32d942, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "isCloseToGround", kind: K::Bool, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbEvaluateExpressionModifier: Class = Class { name: "hkbEvaluateExpressionModifier", signature: 0xf900f6be, parent: Some(&hkbModifier), size: l(64, 112), fields: &[
+static hkbEvaluateExpressionModifier: Class = Class { name: "hkbEvaluateExpressionModifier", signature: 0xf900f6be, version: 1, parent: Some(&hkbModifier), size: l(64, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2844,16 +2844,16 @@ static hkbEvaluateExpressionModifier: Class = Class { name: "hkbEvaluateExpressi
     F { name: "compiledExpressionSet", kind: K::Pointer, shape: S::One, offset: l(48, 88), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "internalExpressionsData", kind: K::Void, shape: S::Array, offset: l(52, 96), size: l(0, 0), class: None, names: None, ignored: true },
 ] };
-static hkbEvaluateExpressionModifierInternalExpressionData: Class = Class { name: "hkbEvaluateExpressionModifierInternalExpressionData", signature: 0xb8686f6b, parent: None, size: l(2, 2), fields: &[
+static hkbEvaluateExpressionModifierInternalExpressionData: Class = Class { name: "hkbEvaluateExpressionModifierInternalExpressionData", signature: 0xb8686f6b, version: 0, parent: None, size: l(2, 2), fields: &[
     F { name: "raisedEvent", kind: K::Bool, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "wasTrueInPreviousFrame", kind: K::Bool, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbEvaluateExpressionModifierInternalState: Class = Class { name: "hkbEvaluateExpressionModifierInternalState", signature: 0xb414d58e, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkbEvaluateExpressionModifierInternalState: Class = Class { name: "hkbEvaluateExpressionModifierInternalState", signature: 0xb414d58e, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "internalExpressionsData", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(2, 2), class: Some(&hkbEvaluateExpressionModifierInternalExpressionData), names: None, ignored: false },
 ] };
-static hkbEvaluateHandleModifier: Class = Class { name: "hkbEvaluateHandleModifier", signature: 0x79757102, parent: Some(&hkbModifier), size: l(176, 240), fields: &[
+static hkbEvaluateHandleModifier: Class = Class { name: "hkbEvaluateHandleModifier", signature: 0x79757102, version: 2, parent: Some(&hkbModifier), size: l(176, 240), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2879,16 +2879,16 @@ static hkbEvaluateHandleModifier: Class = Class { name: "hkbEvaluateHandleModifi
     F { name: "timeSinceLastModify", kind: K::F32, shape: S::One, offset: l(160, 224), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "smoothlyChangingHandles", kind: K::Bool, shape: S::One, offset: l(164, 228), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbEvent: Class = Class { name: "hkbEvent", signature: 0x3e0fd810, parent: Some(&hkbEventBase), size: l(12, 24), fields: &[
+static hkbEvent: Class = Class { name: "hkbEvent", signature: 0x3e0fd810, version: 1, parent: Some(&hkbEventBase), size: l(12, 24), fields: &[
     F { name: "id", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "payload", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkbEventPayload), names: None, ignored: false },
     F { name: "sender", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbEventBase: Class = Class { name: "hkbEventBase", signature: 0x76bddb31, parent: None, size: l(8, 16), fields: &[
+static hkbEventBase: Class = Class { name: "hkbEventBase", signature: 0x76bddb31, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "id", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "payload", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkbEventPayload), names: None, ignored: false },
 ] };
-static hkbEventDrivenModifier: Class = Class { name: "hkbEventDrivenModifier", signature: 0x7ed3f44e, parent: Some(&hkbModifierWrapper), size: l(60, 104), fields: &[
+static hkbEventDrivenModifier: Class = Class { name: "hkbEventDrivenModifier", signature: 0x7ed3f44e, version: 0, parent: Some(&hkbModifierWrapper), size: l(60, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2907,28 +2907,28 @@ static hkbEventDrivenModifier: Class = Class { name: "hkbEventDrivenModifier", s
     F { name: "activeByDefault", kind: K::Bool, shape: S::One, offset: l(56, 96), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "isActive", kind: K::Bool, shape: S::One, offset: l(57, 97), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbEventDrivenModifierInternalState: Class = Class { name: "hkbEventDrivenModifierInternalState", signature: 0xd14bf000, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkbEventDrivenModifierInternalState: Class = Class { name: "hkbEventDrivenModifierInternalState", signature: 0xd14bf000, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "isActive", kind: K::Bool, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbEventInfo: Class = Class { name: "hkbEventInfo", signature: 0x5874eed4, parent: None, size: l(4, 4), fields: &[
+static hkbEventInfo: Class = Class { name: "hkbEventInfo", signature: 0x5874eed4, version: 0, parent: None, size: l(4, 4), fields: &[
     F { name: "flags", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: Some(Fl(&hkbEventInfo_Flags)), ignored: false },
 ] };
-static hkbEventPayload: Class = Class { name: "hkbEventPayload", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkbEventPayload: Class = Class { name: "hkbEventPayload", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkbEventPayloadList: Class = Class { name: "hkbEventPayloadList", signature: 0x3d2dbd34, parent: Some(&hkbEventPayload), size: l(20, 32), fields: &[
+static hkbEventPayloadList: Class = Class { name: "hkbEventPayloadList", signature: 0x3d2dbd34, version: 0, parent: Some(&hkbEventPayload), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "payloads", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkbEventPayload), names: None, ignored: false },
 ] };
-static hkbEventProperty: Class = Class { name: "hkbEventProperty", signature: 0x0db38a15, parent: Some(&hkbEventBase), size: l(8, 16), fields: &[
+static hkbEventProperty: Class = Class { name: "hkbEventProperty", signature: 0x0db38a15, version: 1, parent: Some(&hkbEventBase), size: l(8, 16), fields: &[
     F { name: "id", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "payload", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkbEventPayload), names: None, ignored: false },
 ] };
-static hkbEventRaisedInfo: Class = Class { name: "hkbEventRaisedInfo", signature: 0x00c02da3, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkbEventRaisedInfo: Class = Class { name: "hkbEventRaisedInfo", signature: 0x00c02da3, version: 2, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
@@ -2937,26 +2937,26 @@ static hkbEventRaisedInfo: Class = Class { name: "hkbEventRaisedInfo", signature
     F { name: "senderId", kind: K::I32, shape: S::One, offset: l(24, 36), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "padding", kind: K::I32, shape: S::One, offset: l(28, 40), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbEventRangeData: Class = Class { name: "hkbEventRangeData", signature: 0x6cb92c76, parent: None, size: l(16, 32), fields: &[
+static hkbEventRangeData: Class = Class { name: "hkbEventRangeData", signature: 0x6cb92c76, version: 0, parent: None, size: l(16, 32), fields: &[
     F { name: "upperBound", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "event", kind: K::Struct, shape: S::One, offset: l(4, 8), size: l(8, 16), class: Some(&hkbEventProperty), names: None, ignored: false },
     F { name: "eventMode", kind: K::I8, shape: S::One, offset: l(12, 24), size: l(1, 1), class: None, names: Some(E(&hkbEventRangeData_EventRangeMode)), ignored: false },
 ] };
-static hkbEventRangeDataArray: Class = Class { name: "hkbEventRangeDataArray", signature: 0x330a56ee, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkbEventRangeDataArray: Class = Class { name: "hkbEventRangeDataArray", signature: 0x330a56ee, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "eventData", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(16, 32), class: Some(&hkbEventRangeData), names: None, ignored: false },
 ] };
-static hkbEventSequencedData: Class = Class { name: "hkbEventSequencedData", signature: 0x76798eb8, parent: Some(&hkbSequencedData), size: l(20, 32), fields: &[
+static hkbEventSequencedData: Class = Class { name: "hkbEventSequencedData", signature: 0x76798eb8, version: 0, parent: Some(&hkbSequencedData), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "events", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(16, 32), class: Some(&hkbEventSequencedDataSequencedEvent), names: None, ignored: false },
 ] };
-static hkbEventSequencedDataSequencedEvent: Class = Class { name: "hkbEventSequencedDataSequencedEvent", signature: 0x9139b821, parent: None, size: l(16, 32), fields: &[
+static hkbEventSequencedDataSequencedEvent: Class = Class { name: "hkbEventSequencedDataSequencedEvent", signature: 0x9139b821, version: 0, parent: None, size: l(16, 32), fields: &[
     F { name: "event", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(12, 24), class: Some(&hkbEvent), names: None, ignored: false },
     F { name: "time", kind: K::F32, shape: S::One, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbEventsFromRangeModifier: Class = Class { name: "hkbEventsFromRangeModifier", signature: 0xbc561b6e, parent: Some(&hkbModifier), size: l(68, 112), fields: &[
+static hkbEventsFromRangeModifier: Class = Class { name: "hkbEventsFromRangeModifier", signature: 0xbc561b6e, version: 0, parent: Some(&hkbModifier), size: l(68, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -2974,18 +2974,18 @@ static hkbEventsFromRangeModifier: Class = Class { name: "hkbEventsFromRangeModi
     F { name: "eventRanges", kind: K::Pointer, shape: S::One, offset: l(52, 88), size: l(4, 8), class: Some(&hkbEventRangeDataArray), names: None, ignored: false },
     F { name: "wasActiveInPreviousFrame", kind: K::Void, shape: S::Array, offset: l(56, 96), size: l(0, 0), class: None, names: None, ignored: true },
 ] };
-static hkbEventsFromRangeModifierInternalState: Class = Class { name: "hkbEventsFromRangeModifierInternalState", signature: 0xcc47b48d, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkbEventsFromRangeModifierInternalState: Class = Class { name: "hkbEventsFromRangeModifierInternalState", signature: 0xcc47b48d, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "wasActiveInPreviousFrame", kind: K::Bool, shape: S::Array, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbExpressionCondition: Class = Class { name: "hkbExpressionCondition", signature: 0x1c3c1045, parent: Some(&hkbCondition), size: l(16, 32), fields: &[
+static hkbExpressionCondition: Class = Class { name: "hkbExpressionCondition", signature: 0x1c3c1045, version: 1, parent: Some(&hkbCondition), size: l(16, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "expression", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "compiledExpressionSet", kind: K::Pointer, shape: S::One, offset: l(12, 24), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbExpressionData: Class = Class { name: "hkbExpressionData", signature: 0x6740042a, parent: None, size: l(16, 24), fields: &[
+static hkbExpressionData: Class = Class { name: "hkbExpressionData", signature: 0x6740042a, version: 0, parent: None, size: l(16, 24), fields: &[
     F { name: "expression", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "assignmentVariableIndex", kind: K::I32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "assignmentEventIndex", kind: K::I32, shape: S::One, offset: l(8, 12), size: l(4, 4), class: None, names: None, ignored: false },
@@ -2993,12 +2993,12 @@ static hkbExpressionData: Class = Class { name: "hkbExpressionData", signature: 
     F { name: "raisedEvent", kind: K::Bool, shape: S::One, offset: l(13, 17), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "wasTrueInPreviousFrame", kind: K::Bool, shape: S::One, offset: l(14, 18), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbExpressionDataArray: Class = Class { name: "hkbExpressionDataArray", signature: 0x4b9ee1a2, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkbExpressionDataArray: Class = Class { name: "hkbExpressionDataArray", signature: 0x4b9ee1a2, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "expressionsData", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(16, 24), class: Some(&hkbExpressionData), names: None, ignored: false },
 ] };
-static hkbExtractRagdollPoseModifier: Class = Class { name: "hkbExtractRagdollPoseModifier", signature: 0x804dcbab, parent: Some(&hkbModifier), size: l(52, 88), fields: &[
+static hkbExtractRagdollPoseModifier: Class = Class { name: "hkbExtractRagdollPoseModifier", signature: 0x804dcbab, version: 1, parent: Some(&hkbModifier), size: l(52, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3016,10 +3016,10 @@ static hkbExtractRagdollPoseModifier: Class = Class { name: "hkbExtractRagdollPo
     F { name: "poseMatchingBone2", kind: K::I16, shape: S::One, offset: l(48, 84), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "enableComputeWorldFromModel", kind: K::Bool, shape: S::One, offset: l(50, 86), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbFootIkControlData: Class = Class { name: "hkbFootIkControlData", signature: 0xa111b704, parent: None, size: l(48, 48), fields: &[
+static hkbFootIkControlData: Class = Class { name: "hkbFootIkControlData", signature: 0xa111b704, version: 0, parent: None, size: l(48, 48), fields: &[
     F { name: "gains", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(48, 48), class: Some(&hkbFootIkGains), names: None, ignored: false },
 ] };
-static hkbFootIkControlsModifier: Class = Class { name: "hkbFootIkControlsModifier", signature: 0xe5b6f544, parent: Some(&hkbModifier), size: l(144, 176), fields: &[
+static hkbFootIkControlsModifier: Class = Class { name: "hkbFootIkControlsModifier", signature: 0xe5b6f544, version: 1, parent: Some(&hkbModifier), size: l(144, 176), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3037,14 +3037,14 @@ static hkbFootIkControlsModifier: Class = Class { name: "hkbFootIkControlsModifi
     F { name: "errorOutTranslation", kind: K::Vector4, shape: S::One, offset: l(112, 144), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "alignWithGroundRotation", kind: K::Quaternion, shape: S::One, offset: l(128, 160), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkbFootIkControlsModifierLeg: Class = Class { name: "hkbFootIkControlsModifierLeg", signature: 0x9e17091a, parent: None, size: l(32, 48), fields: &[
+static hkbFootIkControlsModifierLeg: Class = Class { name: "hkbFootIkControlsModifierLeg", signature: 0x9e17091a, version: 0, parent: None, size: l(32, 48), fields: &[
     F { name: "groundPosition", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "ungroundedEvent", kind: K::Struct, shape: S::One, offset: l(16, 16), size: l(8, 16), class: Some(&hkbEventProperty), names: None, ignored: false },
     F { name: "verticalError", kind: K::F32, shape: S::One, offset: l(24, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "hitSomething", kind: K::Bool, shape: S::One, offset: l(28, 36), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "isPlantedMS", kind: K::Bool, shape: S::One, offset: l(29, 37), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbFootIkDriverInfo: Class = Class { name: "hkbFootIkDriverInfo", signature: 0xc6a09dbf, parent: Some(&hkReferencedObject), size: l(56, 72), fields: &[
+static hkbFootIkDriverInfo: Class = Class { name: "hkbFootIkDriverInfo", signature: 0xc6a09dbf, version: 0, parent: Some(&hkReferencedObject), size: l(56, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "legs", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(96, 96), class: Some(&hkbFootIkDriverInfoLeg), names: None, ignored: false },
@@ -3060,7 +3060,7 @@ static hkbFootIkDriverInfo: Class = Class { name: "hkbFootIkDriverInfo", signatu
     F { name: "useCharacterUpVector", kind: K::Bool, shape: S::One, offset: l(53, 65), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "isQuadrupedNarrow", kind: K::Bool, shape: S::One, offset: l(54, 66), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbFootIkDriverInfoLeg: Class = Class { name: "hkbFootIkDriverInfoLeg", signature: 0x224b18d1, parent: None, size: l(96, 96), fields: &[
+static hkbFootIkDriverInfoLeg: Class = Class { name: "hkbFootIkDriverInfoLeg", signature: 0x224b18d1, version: 0, parent: None, size: l(96, 96), fields: &[
     F { name: "prevAnkleRotLS", kind: K::Quaternion, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: true },
     F { name: "kneeAxisLS", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "footEndLS", kind: K::Vector4, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
@@ -3075,7 +3075,7 @@ static hkbFootIkDriverInfoLeg: Class = Class { name: "hkbFootIkDriverInfoLeg", s
     F { name: "kneeIndex", kind: K::I16, shape: S::One, offset: l(78, 78), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "ankleIndex", kind: K::I16, shape: S::One, offset: l(80, 80), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkbFootIkGains: Class = Class { name: "hkbFootIkGains", signature: 0xa681b7f0, parent: None, size: l(48, 48), fields: &[
+static hkbFootIkGains: Class = Class { name: "hkbFootIkGains", signature: 0xa681b7f0, version: 0, parent: None, size: l(48, 48), fields: &[
     F { name: "onOffGain", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "groundAscendingGain", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "groundDescendingGain", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
@@ -3089,7 +3089,7 @@ static hkbFootIkGains: Class = Class { name: "hkbFootIkGains", signature: 0xa681
     F { name: "maxKneeAngleDifference", kind: K::F32, shape: S::One, offset: l(40, 40), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "ankleOrientationGain", kind: K::F32, shape: S::One, offset: l(44, 44), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbFootIkModifier: Class = Class { name: "hkbFootIkModifier", signature: 0xed8966c0, parent: Some(&hkbModifier), size: l(208, 256), fields: &[
+static hkbFootIkModifier: Class = Class { name: "hkbFootIkModifier", signature: 0xed8966c0, version: 3, parent: Some(&hkbModifier), size: l(208, 256), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3125,11 +3125,11 @@ static hkbFootIkModifier: Class = Class { name: "hkbFootIkModifier", signature: 
     F { name: "isGroundPositionValid", kind: K::Bool, shape: S::One, offset: l(201, 237), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "timeStep", kind: K::F32, shape: S::One, offset: l(204, 240), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkbFootIkModifierInternalLegData: Class = Class { name: "hkbFootIkModifierInternalLegData", signature: 0xe5ca3677, parent: None, size: l(32, 32), fields: &[
+static hkbFootIkModifierInternalLegData: Class = Class { name: "hkbFootIkModifierInternalLegData", signature: 0xe5ca3677, version: 1, parent: None, size: l(32, 32), fields: &[
     F { name: "groundPosition", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "footIkSolver", kind: K::Pointer, shape: S::One, offset: l(16, 16), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbFootIkModifierLeg: Class = Class { name: "hkbFootIkModifierLeg", signature: 0x9f3e3a04, parent: None, size: l(160, 160), fields: &[
+static hkbFootIkModifierLeg: Class = Class { name: "hkbFootIkModifierLeg", signature: 0x9f3e3a04, version: 2, parent: None, size: l(160, 160), fields: &[
     F { name: "originalAnkleTransformMS", kind: K::QsTransform, shape: S::One, offset: l(0, 0), size: l(48, 48), class: None, names: None, ignored: false },
     F { name: "prevAnkleRotLS", kind: K::Quaternion, shape: S::One, offset: l(48, 48), size: l(16, 16), class: None, names: None, ignored: true },
     F { name: "kneeAxisLS", kind: K::Vector4, shape: S::One, offset: l(64, 64), size: l(16, 16), class: None, names: None, ignored: false },
@@ -3150,7 +3150,7 @@ static hkbFootIkModifierLeg: Class = Class { name: "hkbFootIkModifierLeg", signa
     F { name: "isPlantedMS", kind: K::Bool, shape: S::One, offset: l(143, 151), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "isOriginalAnkleTransformMSSet", kind: K::Bool, shape: S::One, offset: l(144, 152), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbGenerator: Class = Class { name: "hkbGenerator", signature: 0x0d68aefc, parent: Some(&hkbNode), size: l(40, 72), fields: &[
+static hkbGenerator: Class = Class { name: "hkbGenerator", signature: 0x0d68aefc, version: 0, parent: Some(&hkbNode), size: l(40, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3162,11 +3162,11 @@ static hkbGenerator: Class = Class { name: "hkbGenerator", signature: 0x0d68aefc
     F { name: "cloneState", kind: K::I8, shape: S::One, offset: l(38, 66), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "padNode", kind: K::Bool, shape: S::Fixed(1), offset: l(39, 67), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbGeneratorOutputListener: Class = Class { name: "hkbGeneratorOutputListener", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkbGeneratorOutputListener: Class = Class { name: "hkbGeneratorOutputListener", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkbGeneratorSyncInfo: Class = Class { name: "hkbGeneratorSyncInfo", signature: 0xa3c341f8, parent: None, size: l(80, 80), fields: &[
+static hkbGeneratorSyncInfo: Class = Class { name: "hkbGeneratorSyncInfo", signature: 0xa3c341f8, version: 0, parent: None, size: l(80, 80), fields: &[
     F { name: "syncPoints", kind: K::Struct, shape: S::Fixed(8), offset: l(0, 0), size: l(8, 8), class: Some(&hkbGeneratorSyncInfoSyncPoint), names: None, ignored: false },
     F { name: "baseFrequency", kind: K::F32, shape: S::One, offset: l(64, 64), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "localTime", kind: K::F32, shape: S::One, offset: l(68, 68), size: l(4, 4), class: None, names: None, ignored: false },
@@ -3176,11 +3176,11 @@ static hkbGeneratorSyncInfo: Class = Class { name: "hkbGeneratorSyncInfo", signa
     F { name: "isMirrored", kind: K::Bool, shape: S::One, offset: l(78, 78), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "isAdditive", kind: K::Bool, shape: S::One, offset: l(79, 79), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbGeneratorSyncInfoSyncPoint: Class = Class { name: "hkbGeneratorSyncInfoSyncPoint", signature: 0xb597cf92, parent: None, size: l(8, 8), fields: &[
+static hkbGeneratorSyncInfoSyncPoint: Class = Class { name: "hkbGeneratorSyncInfoSyncPoint", signature: 0xb597cf92, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "id", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "time", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbGeneratorTransitionEffect: Class = Class { name: "hkbGeneratorTransitionEffect", signature: 0x5f771b12, parent: Some(&hkbTransitionEffect), size: l(92, 144), fields: &[
+static hkbGeneratorTransitionEffect: Class = Class { name: "hkbGeneratorTransitionEffect", signature: 0x5f771b12, version: 1, parent: Some(&hkbTransitionEffect), size: l(92, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3211,7 +3211,7 @@ static hkbGeneratorTransitionEffect: Class = Class { name: "hkbGeneratorTransiti
     F { name: "updateActiveNodes", kind: K::Bool, shape: S::One, offset: l(88, 140), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "stage", kind: K::I8, shape: S::One, offset: l(89, 141), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbGeneratorTransitionEffectInternalState: Class = Class { name: "hkbGeneratorTransitionEffectInternalState", signature: 0xd6692b5d, parent: Some(&hkReferencedObject), size: l(32, 40), fields: &[
+static hkbGeneratorTransitionEffectInternalState: Class = Class { name: "hkbGeneratorTransitionEffectInternalState", signature: 0xd6692b5d, version: 0, parent: Some(&hkReferencedObject), size: l(32, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "timeInTransition", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -3225,7 +3225,7 @@ static hkbGeneratorTransitionEffectInternalState: Class = Class { name: "hkbGene
     F { name: "updateActiveNodes", kind: K::Bool, shape: S::One, offset: l(28, 36), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "stage", kind: K::I8, shape: S::One, offset: l(29, 37), size: l(1, 1), class: None, names: Some(E(&hkbGeneratorTransitionEffect_Stage)), ignored: false },
 ] };
-static hkbGetHandleOnBoneModifier: Class = Class { name: "hkbGetHandleOnBoneModifier", signature: 0x50c34a17, parent: Some(&hkbModifier), size: l(56, 104), fields: &[
+static hkbGetHandleOnBoneModifier: Class = Class { name: "hkbGetHandleOnBoneModifier", signature: 0x50c34a17, version: 0, parent: Some(&hkbModifier), size: l(56, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3243,7 +3243,7 @@ static hkbGetHandleOnBoneModifier: Class = Class { name: "hkbGetHandleOnBoneModi
     F { name: "ragdollBoneIndex", kind: K::I16, shape: S::One, offset: l(52, 96), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "animationBoneIndex", kind: K::I16, shape: S::One, offset: l(54, 98), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkbGetUpModifier: Class = Class { name: "hkbGetUpModifier", signature: 0x61cb7ac0, parent: Some(&hkbModifier), size: l(96, 128), fields: &[
+static hkbGetUpModifier: Class = Class { name: "hkbGetUpModifier", signature: 0x61cb7ac0, version: 2, parent: Some(&hkbModifier), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3266,14 +3266,14 @@ static hkbGetUpModifier: Class = Class { name: "hkbGetUpModifier", signature: 0x
     F { name: "timeStep", kind: K::F32, shape: S::One, offset: l(84, 116), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "initNextModify", kind: K::Bool, shape: S::One, offset: l(88, 120), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbGetUpModifierInternalState: Class = Class { name: "hkbGetUpModifierInternalState", signature: 0xd84cad4a, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkbGetUpModifierInternalState: Class = Class { name: "hkbGetUpModifierInternalState", signature: 0xd84cad4a, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "timeSinceBegin", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "timeStep", kind: K::F32, shape: S::One, offset: l(12, 20), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "initNextModify", kind: K::Bool, shape: S::One, offset: l(16, 24), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbGetWorldFromModelModifier: Class = Class { name: "hkbGetWorldFromModelModifier", signature: 0x873fc6f7, parent: Some(&hkbModifier), size: l(80, 112), fields: &[
+static hkbGetWorldFromModelModifier: Class = Class { name: "hkbGetWorldFromModelModifier", signature: 0x873fc6f7, version: 0, parent: Some(&hkbModifier), size: l(80, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3289,13 +3289,13 @@ static hkbGetWorldFromModelModifier: Class = Class { name: "hkbGetWorldFromModel
     F { name: "translationOut", kind: K::Vector4, shape: S::One, offset: l(48, 80), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "rotationOut", kind: K::Quaternion, shape: S::One, offset: l(64, 96), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkbGetWorldFromModelModifierInternalState: Class = Class { name: "hkbGetWorldFromModelModifierInternalState", signature: 0xa92ed39f, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
+static hkbGetWorldFromModelModifierInternalState: Class = Class { name: "hkbGetWorldFromModelModifierInternalState", signature: 0xa92ed39f, version: 0, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "translationOut", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "rotationOut", kind: K::Quaternion, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkbHandIkControlData: Class = Class { name: "hkbHandIkControlData", signature: 0xd72b8d17, parent: None, size: l(80, 96), fields: &[
+static hkbHandIkControlData: Class = Class { name: "hkbHandIkControlData", signature: 0xd72b8d17, version: 2, parent: None, size: l(80, 96), fields: &[
     F { name: "targetPosition", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "targetRotation", kind: K::Quaternion, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "targetNormal", kind: K::Vector4, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
@@ -3309,7 +3309,7 @@ static hkbHandIkControlData: Class = Class { name: "hkbHandIkControlData", signa
     F { name: "handleChangeMode", kind: K::I8, shape: S::One, offset: l(76, 80), size: l(1, 1), class: None, names: Some(E(&hkbHandIkControlData_HandleChangeMode)), ignored: false },
     F { name: "fixUp", kind: K::Bool, shape: S::One, offset: l(77, 81), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbHandIkControlsModifier: Class = Class { name: "hkbHandIkControlsModifier", signature: 0x9f0488bb, parent: Some(&hkbModifier), size: l(56, 96), fields: &[
+static hkbHandIkControlsModifier: Class = Class { name: "hkbHandIkControlsModifier", signature: 0x9f0488bb, version: 0, parent: Some(&hkbModifier), size: l(56, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3324,18 +3324,18 @@ static hkbHandIkControlsModifier: Class = Class { name: "hkbHandIkControlsModifi
     F { name: "padModifier", kind: K::Bool, shape: S::Fixed(3), offset: l(41, 73), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "hands", kind: K::Struct, shape: S::Array, offset: l(44, 80), size: l(96, 112), class: Some(&hkbHandIkControlsModifierHand), names: None, ignored: false },
 ] };
-static hkbHandIkControlsModifierHand: Class = Class { name: "hkbHandIkControlsModifierHand", signature: 0x9c72e9e3, parent: None, size: l(96, 112), fields: &[
+static hkbHandIkControlsModifierHand: Class = Class { name: "hkbHandIkControlsModifierHand", signature: 0x9c72e9e3, version: 0, parent: None, size: l(96, 112), fields: &[
     F { name: "controlData", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(80, 96), class: Some(&hkbHandIkControlData), names: None, ignored: false },
     F { name: "handIndex", kind: K::I32, shape: S::One, offset: l(80, 96), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "enable", kind: K::Bool, shape: S::One, offset: l(84, 100), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbHandIkDriverInfo: Class = Class { name: "hkbHandIkDriverInfo", signature: 0xc299090a, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
+static hkbHandIkDriverInfo: Class = Class { name: "hkbHandIkDriverInfo", signature: 0xc299090a, version: 0, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "hands", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(96, 96), class: Some(&hkbHandIkDriverInfoHand), names: None, ignored: false },
     F { name: "fadeInOutCurve", kind: K::I8, shape: S::One, offset: l(20, 32), size: l(1, 1), class: None, names: Some(E(&hkbBlendCurveUtils_BlendCurve)), ignored: false },
 ] };
-static hkbHandIkDriverInfoHand: Class = Class { name: "hkbHandIkDriverInfoHand", signature: 0x14dfe1dd, parent: None, size: l(96, 96), fields: &[
+static hkbHandIkDriverInfoHand: Class = Class { name: "hkbHandIkDriverInfoHand", signature: 0x14dfe1dd, version: 1, parent: None, size: l(96, 96), fields: &[
     F { name: "elbowAxisLS", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "backHandNormalLS", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "handOffsetLS", kind: K::Vector4, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
@@ -3351,7 +3351,7 @@ static hkbHandIkDriverInfoHand: Class = Class { name: "hkbHandIkDriverInfoHand",
     F { name: "enforceEndRotation", kind: K::Bool, shape: S::One, offset: l(83, 83), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "localFrameName", kind: K::String, shape: S::One, offset: l(84, 88), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbHandIkModifier: Class = Class { name: "hkbHandIkModifier", signature: 0xef8bc2f7, parent: Some(&hkbModifier), size: l(72, 120), fields: &[
+static hkbHandIkModifier: Class = Class { name: "hkbHandIkModifier", signature: 0xef8bc2f7, version: 0, parent: Some(&hkbModifier), size: l(72, 120), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3368,7 +3368,7 @@ static hkbHandIkModifier: Class = Class { name: "hkbHandIkModifier", signature: 
     F { name: "fadeInOutCurve", kind: K::I8, shape: S::One, offset: l(56, 96), size: l(1, 1), class: None, names: Some(E(&hkbBlendCurveUtils_BlendCurve)), ignored: false },
     F { name: "internalHandData", kind: K::Void, shape: S::Array, offset: l(60, 104), size: l(0, 0), class: None, names: None, ignored: true },
 ] };
-static hkbHandIkModifierHand: Class = Class { name: "hkbHandIkModifierHand", signature: 0x14dfe1dd, parent: None, size: l(96, 96), fields: &[
+static hkbHandIkModifierHand: Class = Class { name: "hkbHandIkModifierHand", signature: 0x14dfe1dd, version: 3, parent: None, size: l(96, 96), fields: &[
     F { name: "elbowAxisLS", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "backHandNormalLS", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "handOffsetLS", kind: K::Vector4, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
@@ -3384,7 +3384,7 @@ static hkbHandIkModifierHand: Class = Class { name: "hkbHandIkModifierHand", sig
     F { name: "enforceEndRotation", kind: K::Bool, shape: S::One, offset: l(83, 83), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "localFrameName", kind: K::String, shape: S::One, offset: l(84, 88), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbHandle: Class = Class { name: "hkbHandle", signature: 0xd8b6401c, parent: Some(&hkReferencedObject), size: l(24, 48), fields: &[
+static hkbHandle: Class = Class { name: "hkbHandle", signature: 0xd8b6401c, version: 1, parent: Some(&hkReferencedObject), size: l(24, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "frame", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkLocalFrame), names: None, ignored: false },
@@ -3392,22 +3392,22 @@ static hkbHandle: Class = Class { name: "hkbHandle", signature: 0xd8b6401c, pare
     F { name: "character", kind: K::Pointer, shape: S::One, offset: l(16, 32), size: l(4, 8), class: Some(&hkbCharacter), names: None, ignored: false },
     F { name: "animationBoneIndex", kind: K::I16, shape: S::One, offset: l(20, 40), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkbIntEventPayload: Class = Class { name: "hkbIntEventPayload", signature: 0xebbc1bd3, parent: Some(&hkbEventPayload), size: l(12, 24), fields: &[
+static hkbIntEventPayload: Class = Class { name: "hkbIntEventPayload", signature: 0xebbc1bd3, version: 0, parent: Some(&hkbEventPayload), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "data", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbIntVariableSequencedData: Class = Class { name: "hkbIntVariableSequencedData", signature: 0x7bfc518a, parent: Some(&hkbSequencedData), size: l(24, 40), fields: &[
+static hkbIntVariableSequencedData: Class = Class { name: "hkbIntVariableSequencedData", signature: 0x7bfc518a, version: 0, parent: Some(&hkbSequencedData), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "samples", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(8, 8), class: Some(&hkbIntVariableSequencedDataSample), names: None, ignored: false },
     F { name: "variableIndex", kind: K::I32, shape: S::One, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbIntVariableSequencedDataSample: Class = Class { name: "hkbIntVariableSequencedDataSample", signature: 0xbe7ac63c, parent: None, size: l(8, 8), fields: &[
+static hkbIntVariableSequencedDataSample: Class = Class { name: "hkbIntVariableSequencedDataSample", signature: 0xbe7ac63c, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "time", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "value", kind: K::I32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbKeyframeBonesModifier: Class = Class { name: "hkbKeyframeBonesModifier", signature: 0x95f66629, parent: Some(&hkbModifier), size: l(60, 104), fields: &[
+static hkbKeyframeBonesModifier: Class = Class { name: "hkbKeyframeBonesModifier", signature: 0x95f66629, version: 3, parent: Some(&hkbModifier), size: l(60, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3423,19 +3423,19 @@ static hkbKeyframeBonesModifier: Class = Class { name: "hkbKeyframeBonesModifier
     F { name: "keyframeInfo", kind: K::Struct, shape: S::Array, offset: l(44, 80), size: l(48, 48), class: Some(&hkbKeyframeBonesModifierKeyframeInfo), names: None, ignored: false },
     F { name: "keyframedBonesList", kind: K::Pointer, shape: S::One, offset: l(56, 96), size: l(4, 8), class: Some(&hkbBoneIndexArray), names: None, ignored: false },
 ] };
-static hkbKeyframeBonesModifierKeyframeInfo: Class = Class { name: "hkbKeyframeBonesModifierKeyframeInfo", signature: 0x72deb7a6, parent: None, size: l(48, 48), fields: &[
+static hkbKeyframeBonesModifierKeyframeInfo: Class = Class { name: "hkbKeyframeBonesModifierKeyframeInfo", signature: 0x72deb7a6, version: 0, parent: None, size: l(48, 48), fields: &[
     F { name: "keyframedPosition", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "keyframedRotation", kind: K::Quaternion, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "boneIndex", kind: K::I16, shape: S::One, offset: l(32, 32), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "isValid", kind: K::Bool, shape: S::One, offset: l(34, 34), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbLinkedSymbolInfo: Class = Class { name: "hkbLinkedSymbolInfo", signature: 0x6a5094e3, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkbLinkedSymbolInfo: Class = Class { name: "hkbLinkedSymbolInfo", signature: 0x6a5094e3, version: 0, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "eventNames", kind: K::String, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "variableNames", kind: K::String, shape: S::Array, offset: l(20, 32), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbLookAtModifier: Class = Class { name: "hkbLookAtModifier", signature: 0x3d28e066, parent: Some(&hkbModifier), size: l(208, 240), fields: &[
+static hkbLookAtModifier: Class = Class { name: "hkbLookAtModifier", signature: 0x3d28e066, version: 3, parent: Some(&hkbModifier), size: l(208, 240), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3469,14 +3469,14 @@ static hkbLookAtModifier: Class = Class { name: "hkbLookAtModifier", signature: 
     F { name: "lookAtLastTargetWS", kind: K::Vector4, shape: S::One, offset: l(176, 208), size: l(16, 16), class: None, names: None, ignored: true },
     F { name: "lookAtWeight", kind: K::F32, shape: S::One, offset: l(192, 224), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkbLookAtModifierInternalState: Class = Class { name: "hkbLookAtModifierInternalState", signature: 0xa14caba6, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
+static hkbLookAtModifierInternalState: Class = Class { name: "hkbLookAtModifierInternalState", signature: 0xa14caba6, version: 0, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "lookAtLastTargetWS", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "lookAtWeight", kind: K::F32, shape: S::One, offset: l(32, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "isTargetInsideLimitCone", kind: K::Bool, shape: S::One, offset: l(36, 36), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbManualSelectorGenerator: Class = Class { name: "hkbManualSelectorGenerator", signature: 0xd932fab8, parent: Some(&hkbGenerator), size: l(56, 96), fields: &[
+static hkbManualSelectorGenerator: Class = Class { name: "hkbManualSelectorGenerator", signature: 0xd932fab8, version: 0, parent: Some(&hkbGenerator), size: l(56, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3491,16 +3491,16 @@ static hkbManualSelectorGenerator: Class = Class { name: "hkbManualSelectorGener
     F { name: "selectedGeneratorIndex", kind: K::I8, shape: S::One, offset: l(52, 88), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "currentGeneratorIndex", kind: K::I8, shape: S::One, offset: l(53, 89), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbManualSelectorGeneratorInternalState: Class = Class { name: "hkbManualSelectorGeneratorInternalState", signature: 0x492c6137, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkbManualSelectorGeneratorInternalState: Class = Class { name: "hkbManualSelectorGeneratorInternalState", signature: 0x492c6137, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "currentGeneratorIndex", kind: K::I8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbMessageLog: Class = Class { name: "hkbMessageLog", signature: 0x26a196c5, parent: None, size: l(8, 16), fields: &[
+static hkbMessageLog: Class = Class { name: "hkbMessageLog", signature: 0x26a196c5, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "messages", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "maxMessages", kind: K::I32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkbMirrorModifier: Class = Class { name: "hkbMirrorModifier", signature: 0xa9a271ea, parent: Some(&hkbModifier), size: l(48, 88), fields: &[
+static hkbMirrorModifier: Class = Class { name: "hkbMirrorModifier", signature: 0xa9a271ea, version: 0, parent: Some(&hkbModifier), size: l(48, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3515,13 +3515,13 @@ static hkbMirrorModifier: Class = Class { name: "hkbMirrorModifier", signature: 
     F { name: "padModifier", kind: K::Bool, shape: S::Fixed(3), offset: l(41, 73), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "isAdditive", kind: K::Bool, shape: S::One, offset: l(44, 80), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbMirroredSkeletonInfo: Class = Class { name: "hkbMirroredSkeletonInfo", signature: 0xc6c2da4f, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
+static hkbMirroredSkeletonInfo: Class = Class { name: "hkbMirroredSkeletonInfo", signature: 0xc6c2da4f, version: 0, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "mirrorAxis", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "bonePairMap", kind: K::I16, shape: S::Array, offset: l(32, 32), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkbModifier: Class = Class { name: "hkbModifier", signature: 0x96ec5ced, parent: Some(&hkbNode), size: l(44, 80), fields: &[
+static hkbModifier: Class = Class { name: "hkbModifier", signature: 0x96ec5ced, version: 0, parent: Some(&hkbNode), size: l(44, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3535,7 +3535,7 @@ static hkbModifier: Class = Class { name: "hkbModifier", signature: 0x96ec5ced, 
     F { name: "enable", kind: K::Bool, shape: S::One, offset: l(40, 72), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "padModifier", kind: K::Bool, shape: S::Fixed(3), offset: l(41, 73), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbModifierGenerator: Class = Class { name: "hkbModifierGenerator", signature: 0x1f81fae6, parent: Some(&hkbGenerator), size: l(48, 88), fields: &[
+static hkbModifierGenerator: Class = Class { name: "hkbModifierGenerator", signature: 0x1f81fae6, version: 0, parent: Some(&hkbGenerator), size: l(48, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3549,7 +3549,7 @@ static hkbModifierGenerator: Class = Class { name: "hkbModifierGenerator", signa
     F { name: "modifier", kind: K::Pointer, shape: S::One, offset: l(40, 72), size: l(4, 8), class: Some(&hkbModifier), names: None, ignored: false },
     F { name: "generator", kind: K::Pointer, shape: S::One, offset: l(44, 80), size: l(4, 8), class: Some(&hkbGenerator), names: None, ignored: false },
 ] };
-static hkbModifierList: Class = Class { name: "hkbModifierList", signature: 0xa4180ca1, parent: Some(&hkbModifier), size: l(56, 96), fields: &[
+static hkbModifierList: Class = Class { name: "hkbModifierList", signature: 0xa4180ca1, version: 0, parent: Some(&hkbModifier), size: l(56, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3564,7 +3564,7 @@ static hkbModifierList: Class = Class { name: "hkbModifierList", signature: 0xa4
     F { name: "padModifier", kind: K::Bool, shape: S::Fixed(3), offset: l(41, 73), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "modifiers", kind: K::Pointer, shape: S::Array, offset: l(44, 80), size: l(4, 8), class: Some(&hkbModifier), names: None, ignored: false },
 ] };
-static hkbModifierWrapper: Class = Class { name: "hkbModifierWrapper", signature: 0x3697e044, parent: Some(&hkbModifier), size: l(48, 88), fields: &[
+static hkbModifierWrapper: Class = Class { name: "hkbModifierWrapper", signature: 0x3697e044, version: 0, parent: Some(&hkbModifier), size: l(48, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3579,7 +3579,7 @@ static hkbModifierWrapper: Class = Class { name: "hkbModifierWrapper", signature
     F { name: "padModifier", kind: K::Bool, shape: S::Fixed(3), offset: l(41, 73), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "modifier", kind: K::Pointer, shape: S::One, offset: l(44, 80), size: l(4, 8), class: Some(&hkbModifier), names: None, ignored: false },
 ] };
-static hkbMoveCharacterModifier: Class = Class { name: "hkbMoveCharacterModifier", signature: 0x8f7492a0, parent: Some(&hkbModifier), size: l(80, 112), fields: &[
+static hkbMoveCharacterModifier: Class = Class { name: "hkbMoveCharacterModifier", signature: 0x8f7492a0, version: 0, parent: Some(&hkbModifier), size: l(80, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3595,35 +3595,35 @@ static hkbMoveCharacterModifier: Class = Class { name: "hkbMoveCharacterModifier
     F { name: "offsetPerSecondMS", kind: K::Vector4, shape: S::One, offset: l(48, 80), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "timeSinceLastModify", kind: K::F32, shape: S::One, offset: l(64, 96), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkbMoveCharacterModifierInternalState: Class = Class { name: "hkbMoveCharacterModifierInternalState", signature: 0x28f67ba0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkbMoveCharacterModifierInternalState: Class = Class { name: "hkbMoveCharacterModifierInternalState", signature: 0x28f67ba0, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "timeSinceLastModify", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbNamedEventPayload: Class = Class { name: "hkbNamedEventPayload", signature: 0x65bdd3a0, parent: Some(&hkbEventPayload), size: l(12, 24), fields: &[
+static hkbNamedEventPayload: Class = Class { name: "hkbNamedEventPayload", signature: 0x65bdd3a0, version: 0, parent: Some(&hkbEventPayload), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "name", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbNamedIntEventPayload: Class = Class { name: "hkbNamedIntEventPayload", signature: 0x3c99bda4, parent: Some(&hkbNamedEventPayload), size: l(16, 32), fields: &[
+static hkbNamedIntEventPayload: Class = Class { name: "hkbNamedIntEventPayload", signature: 0x3c99bda4, version: 0, parent: Some(&hkbNamedEventPayload), size: l(16, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "name", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "data", kind: K::I32, shape: S::One, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbNamedRealEventPayload: Class = Class { name: "hkbNamedRealEventPayload", signature: 0x9c99fd70, parent: Some(&hkbNamedEventPayload), size: l(16, 32), fields: &[
+static hkbNamedRealEventPayload: Class = Class { name: "hkbNamedRealEventPayload", signature: 0x9c99fd70, version: 0, parent: Some(&hkbNamedEventPayload), size: l(16, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "name", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "data", kind: K::F32, shape: S::One, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbNamedStringEventPayload: Class = Class { name: "hkbNamedStringEventPayload", signature: 0x6caa9113, parent: Some(&hkbNamedEventPayload), size: l(16, 32), fields: &[
+static hkbNamedStringEventPayload: Class = Class { name: "hkbNamedStringEventPayload", signature: 0x6caa9113, version: 0, parent: Some(&hkbNamedEventPayload), size: l(16, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "name", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "data", kind: K::String, shape: S::One, offset: l(12, 24), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbNode: Class = Class { name: "hkbNode", signature: 0x6d26f61d, parent: Some(&hkbBindable), size: l(40, 72), fields: &[
+static hkbNode: Class = Class { name: "hkbNode", signature: 0x6d26f61d, version: 1, parent: Some(&hkbBindable), size: l(40, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3635,7 +3635,7 @@ static hkbNode: Class = Class { name: "hkbNode", signature: 0x6d26f61d, parent: 
     F { name: "cloneState", kind: K::I8, shape: S::One, offset: l(38, 66), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "padNode", kind: K::Bool, shape: S::Fixed(1), offset: l(39, 67), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbNodeInternalStateInfo: Class = Class { name: "hkbNodeInternalStateInfo", signature: 0x7db9971d, parent: Some(&hkReferencedObject), size: l(100, 120), fields: &[
+static hkbNodeInternalStateInfo: Class = Class { name: "hkbNodeInternalStateInfo", signature: 0x7db9971d, version: 0, parent: Some(&hkReferencedObject), size: l(100, 120), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "syncInfo", kind: K::Struct, shape: S::One, offset: l(8, 16), size: l(80, 80), class: Some(&hkbGeneratorSyncInfo), names: None, ignored: false },
@@ -3644,7 +3644,7 @@ static hkbNodeInternalStateInfo: Class = Class { name: "hkbNodeInternalStateInfo
     F { name: "nodeId", kind: K::I16, shape: S::One, offset: l(96, 112), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "hasActivateBeenCalled", kind: K::Bool, shape: S::One, offset: l(98, 114), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbParticleSystemEventPayload: Class = Class { name: "hkbParticleSystemEventPayload", signature: 0x9df46cd6, parent: Some(&hkbEventPayload), size: l(64, 80), fields: &[
+static hkbParticleSystemEventPayload: Class = Class { name: "hkbParticleSystemEventPayload", signature: 0x9df46cd6, version: 0, parent: Some(&hkbEventPayload), size: l(64, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkbParticleSystemEventPayload_SystemType)), ignored: false },
@@ -3654,7 +3654,7 @@ static hkbParticleSystemEventPayload: Class = Class { name: "hkbParticleSystemEv
     F { name: "numParticles", kind: K::I32, shape: S::One, offset: l(48, 64), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "speed", kind: K::F32, shape: S::One, offset: l(52, 68), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbPoseMatchingGenerator: Class = Class { name: "hkbPoseMatchingGenerator", signature: 0x29e271b4, parent: Some(&hkbBlenderGenerator), size: l(208, 240), fields: &[
+static hkbPoseMatchingGenerator: Class = Class { name: "hkbPoseMatchingGenerator", signature: 0x29e271b4, version: 2, parent: Some(&hkbBlenderGenerator), size: l(208, 240), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3700,7 +3700,7 @@ static hkbPoseMatchingGenerator: Class = Class { name: "hkbPoseMatchingGenerator
     F { name: "resetCurrentMatchLocalTime", kind: K::Bool, shape: S::One, offset: l(196, 228), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "poseMatchingUtility", kind: K::Pointer, shape: S::One, offset: l(200, 232), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbPoseMatchingGeneratorInternalState: Class = Class { name: "hkbPoseMatchingGeneratorInternalState", signature: 0x552d9dd4, parent: Some(&hkReferencedObject), size: l(28, 40), fields: &[
+static hkbPoseMatchingGeneratorInternalState: Class = Class { name: "hkbPoseMatchingGeneratorInternalState", signature: 0x552d9dd4, version: 0, parent: Some(&hkReferencedObject), size: l(28, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "currentMatch", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -3709,14 +3709,14 @@ static hkbPoseMatchingGeneratorInternalState: Class = Class { name: "hkbPoseMatc
     F { name: "error", kind: K::F32, shape: S::One, offset: l(20, 28), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "resetCurrentMatchLocalTime", kind: K::Bool, shape: S::One, offset: l(24, 32), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbPoweredRagdollControlData: Class = Class { name: "hkbPoweredRagdollControlData", signature: 0x0f5ba21b, parent: None, size: l(32, 32), fields: &[
+static hkbPoweredRagdollControlData: Class = Class { name: "hkbPoweredRagdollControlData", signature: 0x0f5ba21b, version: 3, parent: None, size: l(32, 32), fields: &[
     F { name: "maxForce", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "tau", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "damping", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "proportionalRecoveryVelocity", kind: K::F32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "constantRecoveryVelocity", kind: K::F32, shape: S::One, offset: l(16, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbPoweredRagdollControlsModifier: Class = Class { name: "hkbPoweredRagdollControlsModifier", signature: 0x7cb54065, parent: Some(&hkbModifier), size: l(96, 144), fields: &[
+static hkbPoweredRagdollControlsModifier: Class = Class { name: "hkbPoweredRagdollControlsModifier", signature: 0x7cb54065, version: 5, parent: Some(&hkbModifier), size: l(96, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3734,14 +3734,14 @@ static hkbPoweredRagdollControlsModifier: Class = Class { name: "hkbPoweredRagdo
     F { name: "worldFromModelModeData", kind: K::Struct, shape: S::One, offset: l(84, 120), size: l(8, 8), class: Some(&hkbWorldFromModelModeData), names: None, ignored: false },
     F { name: "boneWeights", kind: K::Pointer, shape: S::One, offset: l(92, 128), size: l(4, 8), class: Some(&hkbBoneWeightArray), names: None, ignored: false },
 ] };
-static hkbProjectData: Class = Class { name: "hkbProjectData", signature: 0x13a39ba7, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
+static hkbProjectData: Class = Class { name: "hkbProjectData", signature: 0x13a39ba7, version: 2, parent: Some(&hkReferencedObject), size: l(48, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "worldUpWS", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "stringData", kind: K::Pointer, shape: S::One, offset: l(32, 32), size: l(4, 8), class: Some(&hkbProjectStringData), names: None, ignored: false },
     F { name: "defaultEventMode", kind: K::I8, shape: S::One, offset: l(36, 40), size: l(1, 1), class: None, names: Some(E(&hkbTransitionEffect_EventMode)), ignored: false },
 ] };
-static hkbProjectStringData: Class = Class { name: "hkbProjectStringData", signature: 0x076ad60a, parent: Some(&hkReferencedObject), size: l(76, 120), fields: &[
+static hkbProjectStringData: Class = Class { name: "hkbProjectStringData", signature: 0x076ad60a, version: 1, parent: Some(&hkReferencedObject), size: l(76, 120), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "animationFilenames", kind: K::String, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -3754,7 +3754,7 @@ static hkbProjectStringData: Class = Class { name: "hkbProjectStringData", signa
     F { name: "fullPathToSource", kind: K::String, shape: S::One, offset: l(68, 104), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "rootPath", kind: K::String, shape: S::One, offset: l(72, 112), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbProxyModifier: Class = Class { name: "hkbProxyModifier", signature: 0x8a41554f, parent: Some(&hkbModifier), size: l(256, 288), fields: &[
+static hkbProxyModifier: Class = Class { name: "hkbProxyModifier", signature: 0x8a41554f, version: 1, parent: Some(&hkbModifier), size: l(256, 288), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3797,7 +3797,7 @@ static hkbProxyModifier: Class = Class { name: "hkbProxyModifier", signature: 0x
     F { name: "timestep", kind: K::F32, shape: S::One, offset: l(244, 276), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "previousFrameFollowWorldFromModel", kind: K::Bool, shape: S::One, offset: l(248, 280), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbProxyModifierProxyInfo: Class = Class { name: "hkbProxyModifierProxyInfo", signature: 0x39de637e, parent: None, size: l(80, 80), fields: &[
+static hkbProxyModifierProxyInfo: Class = Class { name: "hkbProxyModifierProxyInfo", signature: 0x39de637e, version: 0, parent: None, size: l(80, 80), fields: &[
     F { name: "dynamicFriction", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "staticFriction", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "keepContactTolerance", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
@@ -3813,29 +3813,29 @@ static hkbProxyModifierProxyInfo: Class = Class { name: "hkbProxyModifierProxyIn
     F { name: "maxCastIterations", kind: K::I32, shape: S::One, offset: l(64, 64), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "refreshManifoldInCheckSupport", kind: K::Bool, shape: S::One, offset: l(68, 68), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbRaiseEventCommand: Class = Class { name: "hkbRaiseEventCommand", signature: 0xa0a7bf9c, parent: Some(&hkReferencedObject), size: l(24, 32), fields: &[
+static hkbRaiseEventCommand: Class = Class { name: "hkbRaiseEventCommand", signature: 0xa0a7bf9c, version: 0, parent: Some(&hkReferencedObject), size: l(24, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "global", kind: K::Bool, shape: S::One, offset: l(16, 24), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "externalId", kind: K::I32, shape: S::One, offset: l(20, 28), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbRealEventPayload: Class = Class { name: "hkbRealEventPayload", signature: 0x9416affd, parent: Some(&hkbEventPayload), size: l(12, 24), fields: &[
+static hkbRealEventPayload: Class = Class { name: "hkbRealEventPayload", signature: 0x9416affd, version: 0, parent: Some(&hkbEventPayload), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "data", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbRealVariableSequencedData: Class = Class { name: "hkbRealVariableSequencedData", signature: 0xe2862d02, parent: Some(&hkbSequencedData), size: l(24, 40), fields: &[
+static hkbRealVariableSequencedData: Class = Class { name: "hkbRealVariableSequencedData", signature: 0xe2862d02, version: 0, parent: Some(&hkbSequencedData), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "samples", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(8, 8), class: Some(&hkbRealVariableSequencedDataSample), names: None, ignored: false },
     F { name: "variableIndex", kind: K::I32, shape: S::One, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbRealVariableSequencedDataSample: Class = Class { name: "hkbRealVariableSequencedDataSample", signature: 0xbb708bbd, parent: None, size: l(8, 8), fields: &[
+static hkbRealVariableSequencedDataSample: Class = Class { name: "hkbRealVariableSequencedDataSample", signature: 0xbb708bbd, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "time", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "value", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbReferencePoseGenerator: Class = Class { name: "hkbReferencePoseGenerator", signature: 0x26a5675a, parent: Some(&hkbGenerator), size: l(44, 80), fields: &[
+static hkbReferencePoseGenerator: Class = Class { name: "hkbReferencePoseGenerator", signature: 0x26a5675a, version: 0, parent: Some(&hkbGenerator), size: l(44, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3848,7 +3848,7 @@ static hkbReferencePoseGenerator: Class = Class { name: "hkbReferencePoseGenerat
     F { name: "padNode", kind: K::Bool, shape: S::Fixed(1), offset: l(39, 67), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "skeleton", kind: K::Pointer, shape: S::One, offset: l(40, 72), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbRegisteredGenerator: Class = Class { name: "hkbRegisteredGenerator", signature: 0x58b1d082, parent: Some(&hkbBindable), size: l(64, 96), fields: &[
+static hkbRegisteredGenerator: Class = Class { name: "hkbRegisteredGenerator", signature: 0x58b1d082, version: 1, parent: Some(&hkbBindable), size: l(64, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3858,11 +3858,11 @@ static hkbRegisteredGenerator: Class = Class { name: "hkbRegisteredGenerator", s
     F { name: "relativePosition", kind: K::Vector4, shape: S::One, offset: l(32, 64), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "relativeDirection", kind: K::Vector4, shape: S::One, offset: l(48, 80), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkbRigidBodyRagdollControlData: Class = Class { name: "hkbRigidBodyRagdollControlData", signature: 0x1e0bc068, parent: None, size: l(64, 64), fields: &[
+static hkbRigidBodyRagdollControlData: Class = Class { name: "hkbRigidBodyRagdollControlData", signature: 0x1e0bc068, version: 1, parent: None, size: l(64, 64), fields: &[
     F { name: "keyFrameHierarchyControlData", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(48, 48), class: Some(&hkaKeyFrameHierarchyUtilityControlData), names: None, ignored: false },
     F { name: "durationToBlend", kind: K::F32, shape: S::One, offset: l(48, 48), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbRigidBodyRagdollControlsModifier: Class = Class { name: "hkbRigidBodyRagdollControlsModifier", signature: 0xaa87d1eb, parent: Some(&hkbModifier), size: l(128, 160), fields: &[
+static hkbRigidBodyRagdollControlsModifier: Class = Class { name: "hkbRigidBodyRagdollControlsModifier", signature: 0xaa87d1eb, version: 3, parent: Some(&hkbModifier), size: l(128, 160), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3878,11 +3878,11 @@ static hkbRigidBodyRagdollControlsModifier: Class = Class { name: "hkbRigidBodyR
     F { name: "controlData", kind: K::Struct, shape: S::One, offset: l(48, 80), size: l(64, 64), class: Some(&hkbRigidBodyRagdollControlData), names: None, ignored: false },
     F { name: "bones", kind: K::Pointer, shape: S::One, offset: l(112, 144), size: l(4, 8), class: Some(&hkbBoneIndexArray), names: None, ignored: false },
 ] };
-static hkbRoleAttribute: Class = Class { name: "hkbRoleAttribute", signature: 0x3eb2e082, parent: None, size: l(4, 4), fields: &[
+static hkbRoleAttribute: Class = Class { name: "hkbRoleAttribute", signature: 0x3eb2e082, version: 0, parent: None, size: l(4, 4), fields: &[
     F { name: "role", kind: K::I16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkbRoleAttribute_Role)), ignored: false },
     F { name: "flags", kind: K::I16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: Some(Fl(&hkbRoleAttribute_RoleFlags)), ignored: false },
 ] };
-static hkbRotateCharacterModifier: Class = Class { name: "hkbRotateCharacterModifier", signature: 0x877ebc0b, parent: Some(&hkbModifier), size: l(96, 128), fields: &[
+static hkbRotateCharacterModifier: Class = Class { name: "hkbRotateCharacterModifier", signature: 0x877ebc0b, version: 1, parent: Some(&hkbModifier), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3900,12 +3900,12 @@ static hkbRotateCharacterModifier: Class = Class { name: "hkbRotateCharacterModi
     F { name: "axisOfRotation", kind: K::Vector4, shape: S::One, offset: l(64, 96), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "angle", kind: K::F32, shape: S::One, offset: l(80, 112), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkbRotateCharacterModifierInternalState: Class = Class { name: "hkbRotateCharacterModifierInternalState", signature: 0xdc40bf4a, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkbRotateCharacterModifierInternalState: Class = Class { name: "hkbRotateCharacterModifierInternalState", signature: 0xdc40bf4a, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "angle", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbSenseHandleModifier: Class = Class { name: "hkbSenseHandleModifier", signature: 0x2a064d99, parent: Some(&hkbModifier), size: l(160, 224), fields: &[
+static hkbSenseHandleModifier: Class = Class { name: "hkbSenseHandleModifier", signature: 0x2a064d99, version: 2, parent: Some(&hkbModifier), size: l(160, 224), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3938,13 +3938,13 @@ static hkbSenseHandleModifier: Class = Class { name: "hkbSenseHandleModifier", s
     F { name: "timeSinceLastModify", kind: K::F32, shape: S::One, offset: l(148, 216), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "rangeIndexForEventToSendNextUpdate", kind: K::I32, shape: S::One, offset: l(152, 220), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkbSenseHandleModifierRange: Class = Class { name: "hkbSenseHandleModifierRange", signature: 0xfb56b692, parent: None, size: l(20, 32), fields: &[
+static hkbSenseHandleModifierRange: Class = Class { name: "hkbSenseHandleModifierRange", signature: 0xfb56b692, version: 0, parent: None, size: l(20, 32), fields: &[
     F { name: "event", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(8, 16), class: Some(&hkbEventProperty), names: None, ignored: false },
     F { name: "minDistance", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "maxDistance", kind: K::F32, shape: S::One, offset: l(12, 20), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "ignoreHandle", kind: K::Bool, shape: S::One, offset: l(16, 24), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbSequence: Class = Class { name: "hkbSequence", signature: 0x43182ca3, parent: Some(&hkbModifier), size: l(168, 248), fields: &[
+static hkbSequence: Class = Class { name: "hkbSequence", signature: 0x43182ca3, version: 0, parent: Some(&hkbModifier), size: l(168, 248), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -3973,7 +3973,7 @@ static hkbSequence: Class = Class { name: "hkbSequence", signature: 0x43182ca3, 
     F { name: "time", kind: K::F32, shape: S::One, offset: l(160, 240), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "isEnabled", kind: K::Bool, shape: S::One, offset: l(164, 244), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbSequenceInternalState: Class = Class { name: "hkbSequenceInternalState", signature: 0x419b9a05, parent: Some(&hkReferencedObject), size: l(64, 88), fields: &[
+static hkbSequenceInternalState: Class = Class { name: "hkbSequenceInternalState", signature: 0x419b9a05, version: 0, parent: Some(&hkReferencedObject), size: l(64, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "nextSampleEvents", kind: K::I32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -3983,17 +3983,17 @@ static hkbSequenceInternalState: Class = Class { name: "hkbSequenceInternalState
     F { name: "time", kind: K::F32, shape: S::One, offset: l(56, 80), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "isEnabled", kind: K::Bool, shape: S::One, offset: l(60, 84), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbSequenceStringData: Class = Class { name: "hkbSequenceStringData", signature: 0x6a5094e3, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkbSequenceStringData: Class = Class { name: "hkbSequenceStringData", signature: 0x6a5094e3, version: 0, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "eventNames", kind: K::String, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "variableNames", kind: K::String, shape: S::Array, offset: l(20, 32), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbSequencedData: Class = Class { name: "hkbSequencedData", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkbSequencedData: Class = Class { name: "hkbSequencedData", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkbSetBehaviorCommand: Class = Class { name: "hkbSetBehaviorCommand", signature: 0xe18b74b9, parent: Some(&hkReferencedObject), size: l(48, 72), fields: &[
+static hkbSetBehaviorCommand: Class = Class { name: "hkbSetBehaviorCommand", signature: 0xe18b74b9, version: 1, parent: Some(&hkReferencedObject), size: l(48, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
@@ -4004,14 +4004,14 @@ static hkbSetBehaviorCommand: Class = Class { name: "hkbSetBehaviorCommand", sig
     F { name: "randomizeSimulation", kind: K::Bool, shape: S::One, offset: l(40, 60), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "padding", kind: K::I32, shape: S::One, offset: l(44, 64), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbSetLocalTimeOfClipGeneratorCommand: Class = Class { name: "hkbSetLocalTimeOfClipGeneratorCommand", signature: 0xfab12b45, parent: Some(&hkReferencedObject), size: l(24, 32), fields: &[
+static hkbSetLocalTimeOfClipGeneratorCommand: Class = Class { name: "hkbSetLocalTimeOfClipGeneratorCommand", signature: 0xfab12b45, version: 0, parent: Some(&hkReferencedObject), size: l(24, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "localTime", kind: K::F32, shape: S::One, offset: l(16, 24), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "nodeId", kind: K::I16, shape: S::One, offset: l(20, 28), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkbSetNodePropertyCommand: Class = Class { name: "hkbSetNodePropertyCommand", signature: 0xc5160b64, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkbSetNodePropertyCommand: Class = Class { name: "hkbSetNodePropertyCommand", signature: 0xc5160b64, version: 1, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "characterId", kind: K::U64, shape: S::One, offset: l(8, 16), size: l(8, 8), class: None, names: None, ignored: false },
@@ -4020,7 +4020,7 @@ static hkbSetNodePropertyCommand: Class = Class { name: "hkbSetNodePropertyComma
     F { name: "propertyValue", kind: K::Struct, shape: S::One, offset: l(24, 40), size: l(4, 4), class: Some(&hkbVariableValue), names: None, ignored: false },
     F { name: "padding", kind: K::I32, shape: S::One, offset: l(28, 44), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbSetWordVariableCommand: Class = Class { name: "hkbSetWordVariableCommand", signature: 0xf3ae5fca, parent: Some(&hkReferencedObject), size: l(64, 64), fields: &[
+static hkbSetWordVariableCommand: Class = Class { name: "hkbSetWordVariableCommand", signature: 0xf3ae5fca, version: 0, parent: Some(&hkReferencedObject), size: l(64, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "quadValue", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
@@ -4030,7 +4030,7 @@ static hkbSetWordVariableCommand: Class = Class { name: "hkbSetWordVariableComma
     F { name: "type", kind: K::U8, shape: S::One, offset: l(48, 48), size: l(1, 1), class: None, names: Some(E(&hkbVariableInfo_VariableType)), ignored: false },
     F { name: "global", kind: K::Bool, shape: S::One, offset: l(49, 49), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbSetWorldFromModelModifier: Class = Class { name: "hkbSetWorldFromModelModifier", signature: 0xafcfa211, parent: Some(&hkbModifier), size: l(96, 128), fields: &[
+static hkbSetWorldFromModelModifier: Class = Class { name: "hkbSetWorldFromModelModifier", signature: 0xafcfa211, version: 0, parent: Some(&hkbModifier), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -4048,25 +4048,25 @@ static hkbSetWorldFromModelModifier: Class = Class { name: "hkbSetWorldFromModel
     F { name: "setTranslation", kind: K::Bool, shape: S::One, offset: l(80, 112), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "setRotation", kind: K::Bool, shape: S::One, offset: l(81, 113), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbSimulationControlCommand: Class = Class { name: "hkbSimulationControlCommand", signature: 0x2a241367, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkbSimulationControlCommand: Class = Class { name: "hkbSimulationControlCommand", signature: 0x2a241367, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "command", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkbSimulationControlCommand_SimulationControlCommand)), ignored: false },
 ] };
-static hkbSimulationStateInfo: Class = Class { name: "hkbSimulationStateInfo", signature: 0xa40822b4, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkbSimulationStateInfo: Class = Class { name: "hkbSimulationStateInfo", signature: 0xa40822b4, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "simulationState", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkbWorldEnums_SimulationState)), ignored: false },
 ] };
-static hkbStateChooser: Class = Class { name: "hkbStateChooser", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkbStateChooser: Class = Class { name: "hkbStateChooser", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkbStateListener: Class = Class { name: "hkbStateListener", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkbStateListener: Class = Class { name: "hkbStateListener", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkbStateMachine: Class = Class { name: "hkbStateMachine", signature: 0x816c1dcb, parent: Some(&hkbGenerator), size: l(180, 264), fields: &[
+static hkbStateMachine: Class = Class { name: "hkbStateMachine", signature: 0x816c1dcb, version: 4, parent: Some(&hkbGenerator), size: l(180, 264), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -4106,7 +4106,7 @@ static hkbStateMachine: Class = Class { name: "hkbStateMachine", signature: 0x81
     F { name: "echoNextUpdate", kind: K::Bool, shape: S::One, offset: l(177, 257), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "sCurrentStateIndexAndEntered", kind: K::U16, shape: S::One, offset: l(178, 258), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkbStateMachineActiveTransitionInfo: Class = Class { name: "hkbStateMachineActiveTransitionInfo", signature: 0xbb90d54f, parent: None, size: l(32, 40), fields: &[
+static hkbStateMachineActiveTransitionInfo: Class = Class { name: "hkbStateMachineActiveTransitionInfo", signature: 0xbb90d54f, version: 1, parent: None, size: l(32, 40), fields: &[
     F { name: "transitionEffect", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "transitionEffectInternalStateInfo", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkbNodeInternalStateInfo), names: None, ignored: false },
     F { name: "transitionInfoReference", kind: K::Struct, shape: S::One, offset: l(8, 16), size: l(6, 6), class: Some(&hkbStateMachineTransitionInfoReference), names: None, ignored: false },
@@ -4115,18 +4115,18 @@ static hkbStateMachineActiveTransitionInfo: Class = Class { name: "hkbStateMachi
     F { name: "toStateId", kind: K::I32, shape: S::One, offset: l(24, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "isReturnToPreviousState", kind: K::Bool, shape: S::One, offset: l(28, 36), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbStateMachineDelayedTransitionInfo: Class = Class { name: "hkbStateMachineDelayedTransitionInfo", signature: 0x026d5499, parent: None, size: l(24, 24), fields: &[
+static hkbStateMachineDelayedTransitionInfo: Class = Class { name: "hkbStateMachineDelayedTransitionInfo", signature: 0x026d5499, version: 1, parent: None, size: l(24, 24), fields: &[
     F { name: "delayedTransition", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(16, 16), class: Some(&hkbStateMachineProspectiveTransitionInfo), names: None, ignored: false },
     F { name: "timeDelayed", kind: K::F32, shape: S::One, offset: l(16, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "isDelayedTransitionReturnToPreviousState", kind: K::Bool, shape: S::One, offset: l(20, 20), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "wasInAbutRangeLastFrame", kind: K::Bool, shape: S::One, offset: l(21, 21), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbStateMachineEventPropertyArray: Class = Class { name: "hkbStateMachineEventPropertyArray", signature: 0xb07b4388, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkbStateMachineEventPropertyArray: Class = Class { name: "hkbStateMachineEventPropertyArray", signature: 0xb07b4388, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "events", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(8, 16), class: Some(&hkbEventProperty), names: None, ignored: false },
 ] };
-static hkbStateMachineInternalState: Class = Class { name: "hkbStateMachineInternalState", signature: 0xbd1a7502, parent: Some(&hkReferencedObject), size: l(80, 104), fields: &[
+static hkbStateMachineInternalState: Class = Class { name: "hkbStateMachineInternalState", signature: 0xbd1a7502, version: 0, parent: Some(&hkReferencedObject), size: l(80, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "activeTransitions", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(32, 40), class: Some(&hkbStateMachineActiveTransitionInfo), names: None, ignored: false },
@@ -4141,16 +4141,16 @@ static hkbStateMachineInternalState: Class = Class { name: "hkbStateMachineInter
     F { name: "stateOrTransitionChanged", kind: K::Bool, shape: S::One, offset: l(76, 100), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "echoNextUpdate", kind: K::Bool, shape: S::One, offset: l(77, 101), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbStateMachineNestedStateMachineData: Class = Class { name: "hkbStateMachineNestedStateMachineData", signature: 0x7358f5da, parent: None, size: l(8, 16), fields: &[
+static hkbStateMachineNestedStateMachineData: Class = Class { name: "hkbStateMachineNestedStateMachineData", signature: 0x7358f5da, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "nestedStateMachine", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "eventIdMap", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkbStateMachineProspectiveTransitionInfo: Class = Class { name: "hkbStateMachineProspectiveTransitionInfo", signature: 0x3ab09a2e, parent: None, size: l(16, 16), fields: &[
+static hkbStateMachineProspectiveTransitionInfo: Class = Class { name: "hkbStateMachineProspectiveTransitionInfo", signature: 0x3ab09a2e, version: 2, parent: None, size: l(16, 16), fields: &[
     F { name: "transitionInfoReference", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(6, 6), class: Some(&hkbStateMachineTransitionInfoReference), names: None, ignored: false },
     F { name: "transitionInfoReferenceForTE", kind: K::Struct, shape: S::One, offset: l(6, 6), size: l(6, 6), class: Some(&hkbStateMachineTransitionInfoReference), names: None, ignored: false },
     F { name: "toStateId", kind: K::I32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbStateMachineStateInfo: Class = Class { name: "hkbStateMachineStateInfo", signature: 0x0ed7f9d0, parent: Some(&hkbBindable), size: l(72, 120), fields: &[
+static hkbStateMachineStateInfo: Class = Class { name: "hkbStateMachineStateInfo", signature: 0x0ed7f9d0, version: 4, parent: Some(&hkbBindable), size: l(72, 120), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -4166,13 +4166,13 @@ static hkbStateMachineStateInfo: Class = Class { name: "hkbStateMachineStateInfo
     F { name: "probability", kind: K::F32, shape: S::One, offset: l(64, 108), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "enable", kind: K::Bool, shape: S::One, offset: l(68, 112), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbStateMachineTimeInterval: Class = Class { name: "hkbStateMachineTimeInterval", signature: 0x60a881e5, parent: None, size: l(16, 16), fields: &[
+static hkbStateMachineTimeInterval: Class = Class { name: "hkbStateMachineTimeInterval", signature: 0x60a881e5, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "enterEventId", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "exitEventId", kind: K::I32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "enterTime", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "exitTime", kind: K::F32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbStateMachineTransitionInfo: Class = Class { name: "hkbStateMachineTransitionInfo", signature: 0xcdec8025, parent: None, size: l(60, 72), fields: &[
+static hkbStateMachineTransitionInfo: Class = Class { name: "hkbStateMachineTransitionInfo", signature: 0xcdec8025, version: 1, parent: None, size: l(60, 72), fields: &[
     F { name: "triggerInterval", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(16, 16), class: Some(&hkbStateMachineTimeInterval), names: None, ignored: false },
     F { name: "initiateInterval", kind: K::Struct, shape: S::One, offset: l(16, 16), size: l(16, 16), class: Some(&hkbStateMachineTimeInterval), names: None, ignored: false },
     F { name: "transition", kind: K::Pointer, shape: S::One, offset: l(32, 32), size: l(4, 8), class: Some(&hkbTransitionEffect), names: None, ignored: false },
@@ -4184,34 +4184,34 @@ static hkbStateMachineTransitionInfo: Class = Class { name: "hkbStateMachineTran
     F { name: "priority", kind: K::I16, shape: S::One, offset: l(56, 64), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "flags", kind: K::I16, shape: S::One, offset: l(58, 66), size: l(2, 2), class: None, names: Some(Fl(&hkbStateMachineTransitionInfo_TransitionFlags)), ignored: false },
 ] };
-static hkbStateMachineTransitionInfoArray: Class = Class { name: "hkbStateMachineTransitionInfoArray", signature: 0xe397b11e, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkbStateMachineTransitionInfoArray: Class = Class { name: "hkbStateMachineTransitionInfoArray", signature: 0xe397b11e, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "transitions", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(60, 72), class: Some(&hkbStateMachineTransitionInfo), names: None, ignored: false },
 ] };
-static hkbStateMachineTransitionInfoReference: Class = Class { name: "hkbStateMachineTransitionInfoReference", signature: 0x9810c2d0, parent: None, size: l(6, 6), fields: &[
+static hkbStateMachineTransitionInfoReference: Class = Class { name: "hkbStateMachineTransitionInfoReference", signature: 0x9810c2d0, version: 1, parent: None, size: l(6, 6), fields: &[
     F { name: "fromStateIndex", kind: K::I16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "transitionIndex", kind: K::I16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "stateMachineId", kind: K::I16, shape: S::One, offset: l(4, 4), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkbStringCondition: Class = Class { name: "hkbStringCondition", signature: 0x5ab50487, parent: Some(&hkbCondition), size: l(12, 24), fields: &[
+static hkbStringCondition: Class = Class { name: "hkbStringCondition", signature: 0x5ab50487, version: 0, parent: Some(&hkbCondition), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "conditionString", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbStringEventPayload: Class = Class { name: "hkbStringEventPayload", signature: 0xed04256a, parent: Some(&hkbEventPayload), size: l(12, 24), fields: &[
+static hkbStringEventPayload: Class = Class { name: "hkbStringEventPayload", signature: 0xed04256a, version: 0, parent: Some(&hkbEventPayload), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "data", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbTestStateChooser: Class = Class { name: "hkbTestStateChooser", signature: 0xc0fcc436, parent: Some(&hkbStateChooser), size: l(20, 32), fields: &[
+static hkbTestStateChooser: Class = Class { name: "hkbTestStateChooser", signature: 0xc0fcc436, version: 0, parent: Some(&hkbStateChooser), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "int", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "real", kind: K::F32, shape: S::One, offset: l(12, 20), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "string", kind: K::String, shape: S::One, offset: l(16, 24), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkbTimerModifier: Class = Class { name: "hkbTimerModifier", signature: 0x338b4879, parent: Some(&hkbModifier), size: l(60, 112), fields: &[
+static hkbTimerModifier: Class = Class { name: "hkbTimerModifier", signature: 0x338b4879, version: 1, parent: Some(&hkbModifier), size: l(60, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -4228,12 +4228,12 @@ static hkbTimerModifier: Class = Class { name: "hkbTimerModifier", signature: 0x
     F { name: "alarmEvent", kind: K::Struct, shape: S::One, offset: l(48, 88), size: l(8, 16), class: Some(&hkbEventProperty), names: None, ignored: false },
     F { name: "secondsElapsed", kind: K::F32, shape: S::One, offset: l(56, 104), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkbTimerModifierInternalState: Class = Class { name: "hkbTimerModifierInternalState", signature: 0x83ec2d42, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkbTimerModifierInternalState: Class = Class { name: "hkbTimerModifierInternalState", signature: 0x83ec2d42, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "secondsElapsed", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbTransformVectorModifier: Class = Class { name: "hkbTransformVectorModifier", signature: 0xf93e0e24, parent: Some(&hkbModifier), size: l(128, 160), fields: &[
+static hkbTransformVectorModifier: Class = Class { name: "hkbTransformVectorModifier", signature: 0xf93e0e24, version: 0, parent: Some(&hkbModifier), size: l(128, 160), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -4255,12 +4255,12 @@ static hkbTransformVectorModifier: Class = Class { name: "hkbTransformVectorModi
     F { name: "computeOnActivate", kind: K::Bool, shape: S::One, offset: l(114, 146), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "computeOnModify", kind: K::Bool, shape: S::One, offset: l(115, 147), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkbTransformVectorModifierInternalState: Class = Class { name: "hkbTransformVectorModifierInternalState", signature: 0x5ca91c99, parent: Some(&hkReferencedObject), size: l(32, 32), fields: &[
+static hkbTransformVectorModifierInternalState: Class = Class { name: "hkbTransformVectorModifierInternalState", signature: 0x5ca91c99, version: 0, parent: Some(&hkReferencedObject), size: l(32, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "vectorOut", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkbTransitionEffect: Class = Class { name: "hkbTransitionEffect", signature: 0x945da157, parent: Some(&hkbGenerator), size: l(44, 80), fields: &[
+static hkbTransitionEffect: Class = Class { name: "hkbTransitionEffect", signature: 0x945da157, version: 0, parent: Some(&hkbGenerator), size: l(44, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -4275,7 +4275,7 @@ static hkbTransitionEffect: Class = Class { name: "hkbTransitionEffect", signatu
     F { name: "eventMode", kind: K::I8, shape: S::One, offset: l(41, 73), size: l(1, 1), class: None, names: Some(E(&hkbTransitionEffect_EventMode)), ignored: false },
     F { name: "defaultEventMode", kind: K::I8, shape: S::One, offset: l(42, 74), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbTwistModifier: Class = Class { name: "hkbTwistModifier", signature: 0xb6b76b32, parent: Some(&hkbModifier), size: l(112, 144), fields: &[
+static hkbTwistModifier: Class = Class { name: "hkbTwistModifier", signature: 0xb6b76b32, version: 1, parent: Some(&hkbModifier), size: l(112, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variableBindingSet", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkbVariableBindingSet), names: None, ignored: false },
@@ -4298,14 +4298,14 @@ static hkbTwistModifier: Class = Class { name: "hkbTwistModifier", signature: 0x
     F { name: "boneChainIndices", kind: K::Void, shape: S::Array, offset: l(76, 112), size: l(0, 0), class: None, names: None, ignored: true },
     F { name: "parentBoneIndices", kind: K::Void, shape: S::Array, offset: l(88, 128), size: l(0, 0), class: None, names: None, ignored: true },
 ] };
-static hkbVariableBindingSet: Class = Class { name: "hkbVariableBindingSet", signature: 0x338ad4ff, parent: Some(&hkReferencedObject), size: l(28, 40), fields: &[
+static hkbVariableBindingSet: Class = Class { name: "hkbVariableBindingSet", signature: 0x338ad4ff, version: 2, parent: Some(&hkReferencedObject), size: l(28, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "bindings", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(32, 40), class: Some(&hkbVariableBindingSetBinding), names: None, ignored: false },
     F { name: "indexOfBindingToEnable", kind: K::I32, shape: S::One, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "hasOutputBinding", kind: K::Bool, shape: S::One, offset: l(24, 36), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbVariableBindingSetBinding: Class = Class { name: "hkbVariableBindingSetBinding", signature: 0x4d592f72, parent: None, size: l(32, 40), fields: &[
+static hkbVariableBindingSetBinding: Class = Class { name: "hkbVariableBindingSetBinding", signature: 0x4d592f72, version: 1, parent: None, size: l(32, 40), fields: &[
     F { name: "memberPath", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "memberClass", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "offsetInObjectPlusOne", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: true },
@@ -4318,33 +4318,33 @@ static hkbVariableBindingSetBinding: Class = Class { name: "hkbVariableBindingSe
     F { name: "variableType", kind: K::I8, shape: S::One, offset: l(27, 35), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "flags", kind: K::I8, shape: S::One, offset: l(28, 36), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkbVariableInfo: Class = Class { name: "hkbVariableInfo", signature: 0x9e746ba2, parent: None, size: l(6, 6), fields: &[
+static hkbVariableInfo: Class = Class { name: "hkbVariableInfo", signature: 0x9e746ba2, version: 1, parent: None, size: l(6, 6), fields: &[
     F { name: "role", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(4, 4), class: Some(&hkbRoleAttribute), names: None, ignored: false },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(4, 4), size: l(1, 1), class: None, names: Some(E(&hkbVariableInfo_VariableType)), ignored: false },
 ] };
-static hkbVariableValue: Class = Class { name: "hkbVariableValue", signature: 0x0b99bd6a, parent: None, size: l(4, 4), fields: &[
+static hkbVariableValue: Class = Class { name: "hkbVariableValue", signature: 0x0b99bd6a, version: 0, parent: None, size: l(4, 4), fields: &[
     F { name: "value", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkbVariableValueSet: Class = Class { name: "hkbVariableValueSet", signature: 0x27812d8d, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
+static hkbVariableValueSet: Class = Class { name: "hkbVariableValueSet", signature: 0x27812d8d, version: 0, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "wordVariableValues", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: Some(&hkbVariableValue), names: None, ignored: false },
     F { name: "quadVariableValues", kind: K::Vector4, shape: S::Array, offset: l(20, 32), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "variantVariableValues", kind: K::Pointer, shape: S::Array, offset: l(32, 48), size: l(4, 8), class: Some(&hkReferencedObject), names: None, ignored: false },
 ] };
-static hkbWorldEnums: Class = Class { name: "hkbWorldEnums", signature: 0x25640b46, parent: None, size: l(1, 1), fields: &[
+static hkbWorldEnums: Class = Class { name: "hkbWorldEnums", signature: 0x25640b46, version: 0, parent: None, size: l(1, 1), fields: &[
 ] };
-static hkbWorldFromModelModeData: Class = Class { name: "hkbWorldFromModelModeData", signature: 0xa3af8783, parent: None, size: l(8, 8), fields: &[
+static hkbWorldFromModelModeData: Class = Class { name: "hkbWorldFromModelModeData", signature: 0xa3af8783, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "poseMatchingBone0", kind: K::I16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "poseMatchingBone1", kind: K::I16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "poseMatchingBone2", kind: K::I16, shape: S::One, offset: l(4, 4), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "mode", kind: K::I8, shape: S::One, offset: l(6, 6), size: l(1, 1), class: None, names: Some(E(&hkbWorldFromModelModeData_WorldFromModelMode)), ignored: false },
 ] };
-static hkp2dAngConstraintAtom: Class = Class { name: "hkp2dAngConstraintAtom", signature: 0xdcdb8b8b, parent: Some(&hkpConstraintAtom), size: l(4, 4), fields: &[
+static hkp2dAngConstraintAtom: Class = Class { name: "hkp2dAngConstraintAtom", signature: 0xdcdb8b8b, version: 0, parent: Some(&hkpConstraintAtom), size: l(4, 4), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "freeRotationAxis", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpAabbPhantom: Class = Class { name: "hkpAabbPhantom", signature: 0x2c5189dd, parent: Some(&hkpPhantom), size: l(224, 304), fields: &[
+static hkpAabbPhantom: Class = Class { name: "hkpAabbPhantom", signature: 0x2c5189dd, version: 0, parent: Some(&hkpPhantom), size: l(224, 304), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -4360,7 +4360,7 @@ static hkpAabbPhantom: Class = Class { name: "hkpAabbPhantom", signature: 0x2c51
     F { name: "overlappingCollidables", kind: K::Pointer, shape: S::Array, offset: l(208, 272), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "orderDirty", kind: K::Bool, shape: S::One, offset: l(220, 288), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkpAction: Class = Class { name: "hkpAction", signature: 0xbdf70a51, parent: Some(&hkReferencedObject), size: l(24, 48), fields: &[
+static hkpAction: Class = Class { name: "hkpAction", signature: 0xbdf70a51, version: 0, parent: Some(&hkReferencedObject), size: l(24, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -4368,26 +4368,26 @@ static hkpAction: Class = Class { name: "hkpAction", signature: 0xbdf70a51, pare
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(16, 32), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(20, 40), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkpAgent1nSector: Class = Class { name: "hkpAgent1nSector", signature: 0x0626e55a, parent: None, size: l(512, 512), fields: &[
+static hkpAgent1nSector: Class = Class { name: "hkpAgent1nSector", signature: 0x0626e55a, version: 0, parent: None, size: l(512, 512), fields: &[
     F { name: "bytesAllocated", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "pad0", kind: K::U32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "pad1", kind: K::U32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "pad2", kind: K::U32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "data", kind: K::U8, shape: S::Fixed(496), offset: l(16, 16), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpAngConstraintAtom: Class = Class { name: "hkpAngConstraintAtom", signature: 0x35bb3cd0, parent: Some(&hkpConstraintAtom), size: l(4, 4), fields: &[
+static hkpAngConstraintAtom: Class = Class { name: "hkpAngConstraintAtom", signature: 0x35bb3cd0, version: 0, parent: Some(&hkpConstraintAtom), size: l(4, 4), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "firstConstrainedAxis", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "numConstrainedAxes", kind: K::U8, shape: S::One, offset: l(3, 3), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpAngFrictionConstraintAtom: Class = Class { name: "hkpAngFrictionConstraintAtom", signature: 0xf313aa80, parent: Some(&hkpConstraintAtom), size: l(12, 12), fields: &[
+static hkpAngFrictionConstraintAtom: Class = Class { name: "hkpAngFrictionConstraintAtom", signature: 0xf313aa80, version: 0, parent: Some(&hkpConstraintAtom), size: l(12, 12), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "isEnabled", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "firstFrictionAxis", kind: K::U8, shape: S::One, offset: l(3, 3), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "numFrictionAxes", kind: K::U8, shape: S::One, offset: l(4, 4), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "maxFrictionTorque", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpAngLimitConstraintAtom: Class = Class { name: "hkpAngLimitConstraintAtom", signature: 0x09be0d9d, parent: Some(&hkpConstraintAtom), size: l(16, 16), fields: &[
+static hkpAngLimitConstraintAtom: Class = Class { name: "hkpAngLimitConstraintAtom", signature: 0x09be0d9d, version: 0, parent: Some(&hkpConstraintAtom), size: l(16, 16), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "isEnabled", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "limitAxis", kind: K::U8, shape: S::One, offset: l(3, 3), size: l(1, 1), class: None, names: None, ignored: false },
@@ -4395,7 +4395,7 @@ static hkpAngLimitConstraintAtom: Class = Class { name: "hkpAngLimitConstraintAt
     F { name: "maxAngle", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "angularLimitsTauFactor", kind: K::F32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpAngMotorConstraintAtom: Class = Class { name: "hkpAngMotorConstraintAtom", signature: 0x81f087ff, parent: Some(&hkpConstraintAtom), size: l(20, 24), fields: &[
+static hkpAngMotorConstraintAtom: Class = Class { name: "hkpAngMotorConstraintAtom", signature: 0x81f087ff, version: 0, parent: Some(&hkpConstraintAtom), size: l(20, 24), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "isEnabled", kind: K::Bool, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "motorAxis", kind: K::U8, shape: S::One, offset: l(3, 3), size: l(1, 1), class: None, names: None, ignored: false },
@@ -4405,7 +4405,7 @@ static hkpAngMotorConstraintAtom: Class = Class { name: "hkpAngMotorConstraintAt
     F { name: "targetAngle", kind: K::F32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "motor", kind: K::Pointer, shape: S::One, offset: l(16, 16), size: l(4, 8), class: Some(&hkpConstraintMotor), names: None, ignored: false },
 ] };
-static hkpAngularDashpotAction: Class = Class { name: "hkpAngularDashpotAction", signature: 0x35f4c487, parent: Some(&hkpBinaryAction), size: l(64, 96), fields: &[
+static hkpAngularDashpotAction: Class = Class { name: "hkpAngularDashpotAction", signature: 0x35f4c487, version: 0, parent: Some(&hkpBinaryAction), size: l(64, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -4418,7 +4418,7 @@ static hkpAngularDashpotAction: Class = Class { name: "hkpAngularDashpotAction",
     F { name: "strength", kind: K::F32, shape: S::One, offset: l(48, 80), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "damping", kind: K::F32, shape: S::One, offset: l(52, 84), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpArrayAction: Class = Class { name: "hkpArrayAction", signature: 0x674bcd2d, parent: Some(&hkpAction), size: l(36, 64), fields: &[
+static hkpArrayAction: Class = Class { name: "hkpArrayAction", signature: 0x674bcd2d, version: 0, parent: Some(&hkpAction), size: l(36, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -4427,18 +4427,18 @@ static hkpArrayAction: Class = Class { name: "hkpArrayAction", signature: 0x674b
     F { name: "name", kind: K::String, shape: S::One, offset: l(20, 40), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "entities", kind: K::Pointer, shape: S::Array, offset: l(24, 48), size: l(4, 8), class: Some(&hkpEntity), names: None, ignored: false },
 ] };
-static hkpBallAndSocketConstraintData: Class = Class { name: "hkpBallAndSocketConstraintData", signature: 0x5a6954d9, parent: Some(&hkpConstraintData), size: l(96, 112), fields: &[
+static hkpBallAndSocketConstraintData: Class = Class { name: "hkpBallAndSocketConstraintData", signature: 0x5a6954d9, version: 0, parent: Some(&hkpConstraintData), size: l(96, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(80, 80), class: Some(&hkpBallAndSocketConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpBallAndSocketConstraintDataAtoms: Class = Class { name: "hkpBallAndSocketConstraintDataAtoms", signature: 0xc73dcaf9, parent: None, size: l(80, 80), fields: &[
+static hkpBallAndSocketConstraintDataAtoms: Class = Class { name: "hkpBallAndSocketConstraintDataAtoms", signature: 0xc73dcaf9, version: 1, parent: None, size: l(80, 80), fields: &[
     F { name: "pivots", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(48, 48), class: Some(&hkpSetLocalTranslationsConstraintAtom), names: None, ignored: false },
     F { name: "setupStabilization", kind: K::Struct, shape: S::One, offset: l(48, 48), size: l(16, 16), class: Some(&hkpSetupStabilizationAtom), names: None, ignored: false },
     F { name: "ballSocket", kind: K::Struct, shape: S::One, offset: l(64, 64), size: l(16, 16), class: Some(&hkpBallSocketConstraintAtom), names: None, ignored: false },
 ] };
-static hkpBallGun: Class = Class { name: "hkpBallGun", signature: 0x57b06d35, parent: Some(&hkpFirstPersonGun), size: l(96, 112), fields: &[
+static hkpBallGun: Class = Class { name: "hkpBallGun", signature: 0x57b06d35, version: 0, parent: Some(&hkpFirstPersonGun), size: l(96, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: true },
@@ -4453,7 +4453,7 @@ static hkpBallGun: Class = Class { name: "hkpBallGun", signature: 0x57b06d35, pa
     F { name: "bulletOffsetFromCenter", kind: K::Vector4, shape: S::One, offset: l(64, 80), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "addedBodies", kind: K::Pointer, shape: S::One, offset: l(80, 96), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkpBallSocketChainData: Class = Class { name: "hkpBallSocketChainData", signature: 0x102aae9c, parent: Some(&hkpConstraintChainData), size: l(52, 80), fields: &[
+static hkpBallSocketChainData: Class = Class { name: "hkpBallSocketChainData", signature: 0x102aae9c, version: 0, parent: Some(&hkpConstraintChainData), size: l(52, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4464,11 +4464,11 @@ static hkpBallSocketChainData: Class = Class { name: "hkpBallSocketChainData", s
     F { name: "cfm", kind: K::F32, shape: S::One, offset: l(44, 72), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "maxErrorDistance", kind: K::F32, shape: S::One, offset: l(48, 76), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpBallSocketChainDataConstraintInfo: Class = Class { name: "hkpBallSocketChainDataConstraintInfo", signature: 0xc9cbedf2, parent: None, size: l(32, 32), fields: &[
+static hkpBallSocketChainDataConstraintInfo: Class = Class { name: "hkpBallSocketChainDataConstraintInfo", signature: 0xc9cbedf2, version: 0, parent: None, size: l(32, 32), fields: &[
     F { name: "pivotInA", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "pivotInB", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpBallSocketConstraintAtom: Class = Class { name: "hkpBallSocketConstraintAtom", signature: 0xe70e4dfa, parent: Some(&hkpConstraintAtom), size: l(16, 16), fields: &[
+static hkpBallSocketConstraintAtom: Class = Class { name: "hkpBallSocketConstraintAtom", signature: 0xe70e4dfa, version: 3, parent: Some(&hkpConstraintAtom), size: l(16, 16), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "solvingMethod", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: Some(E(&hkpConstraintAtom_SolvingMethod)), ignored: false },
     F { name: "bodiesToNotify", kind: K::U8, shape: S::One, offset: l(3, 3), size: l(1, 1), class: None, names: None, ignored: false },
@@ -4476,7 +4476,7 @@ static hkpBallSocketConstraintAtom: Class = Class { name: "hkpBallSocketConstrai
     F { name: "maxImpulse", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "inertiaStabilizationFactor", kind: K::F32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpBinaryAction: Class = Class { name: "hkpBinaryAction", signature: 0xc00f3403, parent: Some(&hkpAction), size: l(32, 64), fields: &[
+static hkpBinaryAction: Class = Class { name: "hkpBinaryAction", signature: 0xc00f3403, version: 0, parent: Some(&hkpAction), size: l(32, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -4486,7 +4486,7 @@ static hkpBinaryAction: Class = Class { name: "hkpBinaryAction", signature: 0xc0
     F { name: "entityA", kind: K::Pointer, shape: S::One, offset: l(24, 48), size: l(4, 8), class: Some(&hkpEntity), names: None, ignored: false },
     F { name: "entityB", kind: K::Pointer, shape: S::One, offset: l(28, 56), size: l(4, 8), class: Some(&hkpEntity), names: None, ignored: false },
 ] };
-static hkpBoxMotion: Class = Class { name: "hkpBoxMotion", signature: 0xbafa2bb7, parent: Some(&hkpMotion), size: l(288, 320), fields: &[
+static hkpBoxMotion: Class = Class { name: "hkpBoxMotion", signature: 0xbafa2bb7, version: 0, parent: Some(&hkpMotion), size: l(288, 320), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpMotion_MotionType)), ignored: false },
@@ -4502,7 +4502,7 @@ static hkpBoxMotion: Class = Class { name: "hkpBoxMotion", signature: 0xbafa2bb7
     F { name: "savedQualityTypeIndex", kind: K::U16, shape: S::One, offset: l(284, 304), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "gravityFactor", kind: K::Half, shape: S::One, offset: l(286, 306), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpBoxShape: Class = Class { name: "hkpBoxShape", signature: 0x3444d2d5, parent: Some(&hkpConvexShape), size: l(48, 64), fields: &[
+static hkpBoxShape: Class = Class { name: "hkpBoxShape", signature: 0x3444d2d5, version: 0, parent: Some(&hkpConvexShape), size: l(48, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4510,11 +4510,11 @@ static hkpBoxShape: Class = Class { name: "hkpBoxShape", signature: 0x3444d2d5, 
     F { name: "radius", kind: K::F32, shape: S::One, offset: l(16, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "halfExtents", kind: K::Vector4, shape: S::One, offset: l(32, 48), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpBreakableBody: Class = Class { name: "hkpBreakableBody", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpBreakableBody: Class = Class { name: "hkpBreakableBody", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpBreakableConstraintData: Class = Class { name: "hkpBreakableConstraintData", signature: 0x7d6310c8, parent: Some(&hkpConstraintData), size: l(40, 72), fields: &[
+static hkpBreakableConstraintData: Class = Class { name: "hkpBreakableConstraintData", signature: 0x7d6310c8, version: 0, parent: Some(&hkpConstraintData), size: l(40, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4526,18 +4526,18 @@ static hkpBreakableConstraintData: Class = Class { name: "hkpBreakableConstraint
     F { name: "removeWhenBroken", kind: K::Bool, shape: S::One, offset: l(36, 64), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "revertBackVelocityOnBreak", kind: K::Bool, shape: S::One, offset: l(37, 65), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpBridgeAtoms: Class = Class { name: "hkpBridgeAtoms", signature: 0xde152a4d, parent: None, size: l(12, 24), fields: &[
+static hkpBridgeAtoms: Class = Class { name: "hkpBridgeAtoms", signature: 0xde152a4d, version: 0, parent: None, size: l(12, 24), fields: &[
     F { name: "bridgeAtom", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(12, 24), class: Some(&hkpBridgeConstraintAtom), names: None, ignored: false },
 ] };
-static hkpBridgeConstraintAtom: Class = Class { name: "hkpBridgeConstraintAtom", signature: 0x87a4f31b, parent: Some(&hkpConstraintAtom), size: l(12, 24), fields: &[
+static hkpBridgeConstraintAtom: Class = Class { name: "hkpBridgeConstraintAtom", signature: 0x87a4f31b, version: 0, parent: Some(&hkpConstraintAtom), size: l(12, 24), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "buildJacobianFunc", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "constraintData", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkpConstraintData), names: None, ignored: false },
 ] };
-static hkpBroadPhaseHandle: Class = Class { name: "hkpBroadPhaseHandle", signature: 0x940569dc, parent: None, size: l(4, 4), fields: &[
+static hkpBroadPhaseHandle: Class = Class { name: "hkpBroadPhaseHandle", signature: 0x940569dc, version: 0, parent: None, size: l(4, 4), fields: &[
     F { name: "id", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpBvShape: Class = Class { name: "hkpBvShape", signature: 0x286eb64c, parent: Some(&hkpShape), size: l(28, 56), fields: &[
+static hkpBvShape: Class = Class { name: "hkpBvShape", signature: 0x286eb64c, version: 0, parent: Some(&hkpShape), size: l(28, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4545,14 +4545,14 @@ static hkpBvShape: Class = Class { name: "hkpBvShape", signature: 0x286eb64c, pa
     F { name: "boundingVolumeShape", kind: K::Pointer, shape: S::One, offset: l(16, 32), size: l(4, 8), class: Some(&hkpShape), names: None, ignored: false },
     F { name: "childShape", kind: K::Struct, shape: S::One, offset: l(20, 40), size: l(8, 16), class: Some(&hkpSingleShapeContainer), names: None, ignored: false },
 ] };
-static hkpBvTreeShape: Class = Class { name: "hkpBvTreeShape", signature: 0xa823d623, parent: Some(&hkpShape), size: l(20, 40), fields: &[
+static hkpBvTreeShape: Class = Class { name: "hkpBvTreeShape", signature: 0xa823d623, version: 0, parent: Some(&hkpShape), size: l(20, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U32, shape: S::One, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "bvTreeType", kind: K::U8, shape: S::One, offset: l(16, 32), size: l(1, 1), class: None, names: Some(E(&hkpBvTreeShape_BvTreeType)), ignored: false },
 ] };
-static hkpCachingShapePhantom: Class = Class { name: "hkpCachingShapePhantom", signature: 0xcf227f58, parent: Some(&hkpShapePhantom), size: l(368, 448), fields: &[
+static hkpCachingShapePhantom: Class = Class { name: "hkpCachingShapePhantom", signature: 0xcf227f58, version: 0, parent: Some(&hkpShapePhantom), size: l(368, 448), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -4568,7 +4568,7 @@ static hkpCachingShapePhantom: Class = Class { name: "hkpCachingShapePhantom", s
     F { name: "collisionDetails", kind: K::Void, shape: S::Array, offset: l(352, 416), size: l(0, 0), class: None, names: None, ignored: true },
     F { name: "orderDirty", kind: K::Bool, shape: S::One, offset: l(364, 432), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkpCallbackConstraintMotor: Class = Class { name: "hkpCallbackConstraintMotor", signature: 0xafcd79ad, parent: Some(&hkpLimitedForceConstraintMotor), size: l(40, 72), fields: &[
+static hkpCallbackConstraintMotor: Class = Class { name: "hkpCallbackConstraintMotor", signature: 0xafcd79ad, version: 0, parent: Some(&hkpLimitedForceConstraintMotor), size: l(40, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpConstraintMotor_MotorType)), ignored: false },
@@ -4580,7 +4580,7 @@ static hkpCallbackConstraintMotor: Class = Class { name: "hkpCallbackConstraintM
     F { name: "userData1", kind: K::Ulong, shape: S::One, offset: l(32, 56), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "userData2", kind: K::Ulong, shape: S::One, offset: l(36, 64), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkpCapsuleShape: Class = Class { name: "hkpCapsuleShape", signature: 0xdd0b1fd3, parent: Some(&hkpConvexShape), size: l(64, 80), fields: &[
+static hkpCapsuleShape: Class = Class { name: "hkpCapsuleShape", signature: 0xdd0b1fd3, version: 0, parent: Some(&hkpConvexShape), size: l(64, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4589,13 +4589,13 @@ static hkpCapsuleShape: Class = Class { name: "hkpCapsuleShape", signature: 0xdd
     F { name: "vertexA", kind: K::Vector4, shape: S::One, offset: l(32, 48), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "vertexB", kind: K::Vector4, shape: S::One, offset: l(48, 64), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpCdBody: Class = Class { name: "hkpCdBody", signature: 0x54a4b841, parent: None, size: l(16, 32), fields: &[
+static hkpCdBody: Class = Class { name: "hkpCdBody", signature: 0x54a4b841, version: 1, parent: None, size: l(16, 32), fields: &[
     F { name: "shape", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkpShape), names: None, ignored: false },
     F { name: "shapeKey", kind: K::U32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "motion", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "parent", kind: K::Pointer, shape: S::One, offset: l(12, 24), size: l(4, 8), class: Some(&hkpCdBody), names: None, ignored: true },
 ] };
-static hkpCenterOfMassChangerModifierConstraintAtom: Class = Class { name: "hkpCenterOfMassChangerModifierConstraintAtom", signature: 0x1d7dbdd2, parent: Some(&hkpModifierConstraintAtom), size: l(64, 80), fields: &[
+static hkpCenterOfMassChangerModifierConstraintAtom: Class = Class { name: "hkpCenterOfMassChangerModifierConstraintAtom", signature: 0x1d7dbdd2, version: 0, parent: Some(&hkpModifierConstraintAtom), size: l(64, 80), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "modifierAtomSize", kind: K::U16, shape: S::One, offset: l(16, 16), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "childSize", kind: K::U16, shape: S::One, offset: l(18, 18), size: l(2, 2), class: None, names: None, ignored: false },
@@ -4604,11 +4604,11 @@ static hkpCenterOfMassChangerModifierConstraintAtom: Class = Class { name: "hkpC
     F { name: "displacementA", kind: K::Vector4, shape: S::One, offset: l(32, 48), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "displacementB", kind: K::Vector4, shape: S::One, offset: l(48, 64), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpCharacterControllerCinfo: Class = Class { name: "hkpCharacterControllerCinfo", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpCharacterControllerCinfo: Class = Class { name: "hkpCharacterControllerCinfo", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpCharacterMotion: Class = Class { name: "hkpCharacterMotion", signature: 0xbafa2bb7, parent: Some(&hkpMotion), size: l(288, 320), fields: &[
+static hkpCharacterMotion: Class = Class { name: "hkpCharacterMotion", signature: 0xbafa2bb7, version: 0, parent: Some(&hkpMotion), size: l(288, 320), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpMotion_MotionType)), ignored: false },
@@ -4624,7 +4624,7 @@ static hkpCharacterMotion: Class = Class { name: "hkpCharacterMotion", signature
     F { name: "savedQualityTypeIndex", kind: K::U16, shape: S::One, offset: l(284, 304), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "gravityFactor", kind: K::Half, shape: S::One, offset: l(286, 306), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpCharacterProxyCinfo: Class = Class { name: "hkpCharacterProxyCinfo", signature: 0x586d97b2, parent: Some(&hkpCharacterControllerCinfo), size: l(144, 144), fields: &[
+static hkpCharacterProxyCinfo: Class = Class { name: "hkpCharacterProxyCinfo", signature: 0x586d97b2, version: 1, parent: Some(&hkpCharacterControllerCinfo), size: l(144, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "position", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
@@ -4647,7 +4647,7 @@ static hkpCharacterProxyCinfo: Class = Class { name: "hkpCharacterProxyCinfo", s
     F { name: "maxCastIterations", kind: K::I32, shape: S::One, offset: l(124, 128), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "refreshManifoldInCheckSupport", kind: K::Bool, shape: S::One, offset: l(128, 132), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpCharacterRigidBodyCinfo: Class = Class { name: "hkpCharacterRigidBodyCinfo", signature: 0x0892f441, parent: Some(&hkpCharacterControllerCinfo), size: l(112, 128), fields: &[
+static hkpCharacterRigidBodyCinfo: Class = Class { name: "hkpCharacterRigidBodyCinfo", signature: 0x0892f441, version: 0, parent: Some(&hkpCharacterControllerCinfo), size: l(112, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "collisionFilterInfo", kind: K::U32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -4667,7 +4667,7 @@ static hkpCharacterRigidBodyCinfo: Class = Class { name: "hkpCharacterRigidBodyC
     F { name: "hardSupportDistance", kind: K::F32, shape: S::One, offset: l(100, 116), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "vdbColor", kind: K::I32, shape: S::One, offset: l(104, 120), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpCogWheelConstraintAtom: Class = Class { name: "hkpCogWheelConstraintAtom", signature: 0xf2b1f399, parent: Some(&hkpConstraintAtom), size: l(16, 16), fields: &[
+static hkpCogWheelConstraintAtom: Class = Class { name: "hkpCogWheelConstraintAtom", signature: 0xf2b1f399, version: 0, parent: Some(&hkpConstraintAtom), size: l(16, 16), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "cogWheelRadiusA", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "cogWheelRadiusB", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
@@ -4676,17 +4676,17 @@ static hkpCogWheelConstraintAtom: Class = Class { name: "hkpCogWheelConstraintAt
     F { name: "memOffsetToPrevAngle", kind: K::I8, shape: S::One, offset: l(14, 14), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "memOffsetToRevolutionCounter", kind: K::I8, shape: S::One, offset: l(15, 15), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpCogWheelConstraintData: Class = Class { name: "hkpCogWheelConstraintData", signature: 0x7f0e53fc, parent: Some(&hkpConstraintData), size: l(176, 192), fields: &[
+static hkpCogWheelConstraintData: Class = Class { name: "hkpCogWheelConstraintData", signature: 0x7f0e53fc, version: 0, parent: Some(&hkpConstraintData), size: l(176, 192), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(160, 160), class: Some(&hkpCogWheelConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpCogWheelConstraintDataAtoms: Class = Class { name: "hkpCogWheelConstraintDataAtoms", signature: 0xf855ba44, parent: None, size: l(160, 160), fields: &[
+static hkpCogWheelConstraintDataAtoms: Class = Class { name: "hkpCogWheelConstraintDataAtoms", signature: 0xf855ba44, version: 0, parent: None, size: l(160, 160), fields: &[
     F { name: "transforms", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(144, 144), class: Some(&hkpSetLocalTransformsConstraintAtom), names: None, ignored: false },
     F { name: "cogWheels", kind: K::Struct, shape: S::One, offset: l(144, 144), size: l(16, 16), class: Some(&hkpCogWheelConstraintAtom), names: None, ignored: false },
 ] };
-static hkpCollidable: Class = Class { name: "hkpCollidable", signature: 0x9a0e42a5, parent: Some(&hkpCdBody), size: l(80, 112), fields: &[
+static hkpCollidable: Class = Class { name: "hkpCollidable", signature: 0x9a0e42a5, version: 0, parent: Some(&hkpCdBody), size: l(80, 112), fields: &[
     F { name: "shape", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkpShape), names: None, ignored: false },
     F { name: "shapeKey", kind: K::U32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "motion", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -4698,7 +4698,7 @@ static hkpCollidable: Class = Class { name: "hkpCollidable", signature: 0x9a0e42
     F { name: "boundingVolumeData", kind: K::Struct, shape: S::One, offset: l(32, 48), size: l(44, 56), class: Some(&hkpCollidableBoundingVolumeData), names: None, ignored: true },
     F { name: "allowedPenetrationDepth", kind: K::F32, shape: S::One, offset: l(76, 104), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpCollidableBoundingVolumeData: Class = Class { name: "hkpCollidableBoundingVolumeData", signature: 0xb5f0e6b1, parent: None, size: l(44, 56), fields: &[
+static hkpCollidableBoundingVolumeData: Class = Class { name: "hkpCollidableBoundingVolumeData", signature: 0xb5f0e6b1, version: 0, parent: None, size: l(44, 56), fields: &[
     F { name: "min", kind: K::U32, shape: S::Fixed(3), offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "expansionMin", kind: K::U8, shape: S::Fixed(3), offset: l(12, 12), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "expansionShift", kind: K::U8, shape: S::One, offset: l(15, 15), size: l(1, 1), class: None, names: None, ignored: false },
@@ -4710,16 +4710,16 @@ static hkpCollidableBoundingVolumeData: Class = Class { name: "hkpCollidableBoun
     F { name: "childShapeAabbs", kind: K::Pointer, shape: S::One, offset: l(36, 40), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "childShapeKeys", kind: K::Pointer, shape: S::One, offset: l(40, 48), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkpCollidableCollidableFilter: Class = Class { name: "hkpCollidableCollidableFilter", signature: 0xe0708a00, parent: None, size: l(4, 8), fields: &[
+static hkpCollidableCollidableFilter: Class = Class { name: "hkpCollidableCollidableFilter", signature: 0xe0708a00, version: 0, parent: None, size: l(4, 8), fields: &[
 ] };
-static hkpCollisionFilter: Class = Class { name: "hkpCollisionFilter", signature: 0x60960336, parent: Some(&hkReferencedObject), size: l(48, 72), fields: &[
+static hkpCollisionFilter: Class = Class { name: "hkpCollisionFilter", signature: 0x60960336, version: 0, parent: Some(&hkReferencedObject), size: l(48, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "prepad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 48), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U32, shape: S::One, offset: l(32, 56), size: l(4, 4), class: None, names: Some(E(&hkpCollisionFilter_hkpFilterType)), ignored: false },
     F { name: "postpad", kind: K::U32, shape: S::Fixed(3), offset: l(36, 60), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpCollisionFilterList: Class = Class { name: "hkpCollisionFilterList", signature: 0x2603bf04, parent: Some(&hkpCollisionFilter), size: l(60, 88), fields: &[
+static hkpCollisionFilterList: Class = Class { name: "hkpCollisionFilterList", signature: 0x2603bf04, version: 0, parent: Some(&hkpCollisionFilter), size: l(60, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "prepad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 48), size: l(4, 4), class: None, names: None, ignored: false },
@@ -4727,7 +4727,7 @@ static hkpCollisionFilterList: Class = Class { name: "hkpCollisionFilterList", s
     F { name: "postpad", kind: K::U32, shape: S::Fixed(3), offset: l(36, 60), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "collisionFilters", kind: K::Pointer, shape: S::Array, offset: l(48, 72), size: l(4, 8), class: Some(&hkpCollisionFilter), names: None, ignored: false },
 ] };
-static hkpCompressedMeshShape: Class = Class { name: "hkpCompressedMeshShape", signature: 0xa62d5e6e, parent: Some(&hkpShapeCollection), size: l(224, 304), fields: &[
+static hkpCompressedMeshShape: Class = Class { name: "hkpCompressedMeshShape", signature: 0xa62d5e6e, version: 9, parent: Some(&hkpShapeCollection), size: l(224, 304), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4757,7 +4757,7 @@ static hkpCompressedMeshShape: Class = Class { name: "hkpCompressedMeshShape", s
     F { name: "numMaterials", kind: K::U16, shape: S::One, offset: l(202, 258), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "namedMaterials", kind: K::Struct, shape: S::Array, offset: l(204, 264), size: l(8, 16), class: Some(&hkpNamedMeshMaterial), names: None, ignored: false },
 ] };
-static hkpCompressedMeshShapeBigTriangle: Class = Class { name: "hkpCompressedMeshShapeBigTriangle", signature: 0xcbfc95a4, parent: None, size: l(16, 16), fields: &[
+static hkpCompressedMeshShapeBigTriangle: Class = Class { name: "hkpCompressedMeshShapeBigTriangle", signature: 0xcbfc95a4, version: 2, parent: None, size: l(16, 16), fields: &[
     F { name: "a", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "b", kind: K::U16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "c", kind: K::U16, shape: S::One, offset: l(4, 4), size: l(2, 2), class: None, names: None, ignored: false },
@@ -4765,7 +4765,7 @@ static hkpCompressedMeshShapeBigTriangle: Class = Class { name: "hkpCompressedMe
     F { name: "weldingInfo", kind: K::U16, shape: S::One, offset: l(12, 12), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "transformIndex", kind: K::U16, shape: S::One, offset: l(14, 14), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpCompressedMeshShapeChunk: Class = Class { name: "hkpCompressedMeshShapeChunk", signature: 0x5d0d67bd, parent: None, size: l(80, 96), fields: &[
+static hkpCompressedMeshShapeChunk: Class = Class { name: "hkpCompressedMeshShapeChunk", signature: 0x5d0d67bd, version: 4, parent: None, size: l(80, 96), fields: &[
     F { name: "offset", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "vertices", kind: K::U16, shape: S::Array, offset: l(16, 16), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "indices", kind: K::U16, shape: S::Array, offset: l(28, 32), size: l(2, 2), class: None, names: None, ignored: false },
@@ -4775,7 +4775,7 @@ static hkpCompressedMeshShapeChunk: Class = Class { name: "hkpCompressedMeshShap
     F { name: "reference", kind: K::U16, shape: S::One, offset: l(68, 84), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "transformIndex", kind: K::U16, shape: S::One, offset: l(70, 86), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpCompressedMeshShapeConvexPiece: Class = Class { name: "hkpCompressedMeshShapeConvexPiece", signature: 0x385bb842, parent: None, size: l(64, 80), fields: &[
+static hkpCompressedMeshShapeConvexPiece: Class = Class { name: "hkpCompressedMeshShapeConvexPiece", signature: 0x385bb842, version: 3, parent: None, size: l(64, 80), fields: &[
     F { name: "offset", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "vertices", kind: K::U16, shape: S::Array, offset: l(16, 16), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "faceVertices", kind: K::U8, shape: S::Array, offset: l(28, 32), size: l(1, 1), class: None, names: None, ignored: false },
@@ -4783,7 +4783,7 @@ static hkpCompressedMeshShapeConvexPiece: Class = Class { name: "hkpCompressedMe
     F { name: "reference", kind: K::U16, shape: S::One, offset: l(52, 64), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "transformIndex", kind: K::U16, shape: S::One, offset: l(54, 66), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpCompressedSampledHeightFieldShape: Class = Class { name: "hkpCompressedSampledHeightFieldShape", signature: 0x97b6e143, parent: Some(&hkpSampledHeightFieldShape), size: l(128, 144), fields: &[
+static hkpCompressedSampledHeightFieldShape: Class = Class { name: "hkpCompressedSampledHeightFieldShape", signature: 0x97b6e143, version: 0, parent: Some(&hkpSampledHeightFieldShape), size: l(128, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4802,7 +4802,7 @@ static hkpCompressedSampledHeightFieldShape: Class = Class { name: "hkpCompresse
     F { name: "offset", kind: K::F32, shape: S::One, offset: l(112, 132), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "scale", kind: K::F32, shape: S::One, offset: l(116, 136), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpConeLimitConstraintAtom: Class = Class { name: "hkpConeLimitConstraintAtom", signature: 0xf19443c8, parent: Some(&hkpConstraintAtom), size: l(20, 20), fields: &[
+static hkpConeLimitConstraintAtom: Class = Class { name: "hkpConeLimitConstraintAtom", signature: 0xf19443c8, version: 0, parent: Some(&hkpConstraintAtom), size: l(20, 20), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "isEnabled", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "twistAxisInA", kind: K::U8, shape: S::One, offset: l(3, 3), size: l(1, 1), class: None, names: None, ignored: false },
@@ -4813,7 +4813,7 @@ static hkpConeLimitConstraintAtom: Class = Class { name: "hkpConeLimitConstraint
     F { name: "maxAngle", kind: K::F32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "angularLimitsTauFactor", kind: K::F32, shape: S::One, offset: l(16, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpConstrainedSystemFilter: Class = Class { name: "hkpConstrainedSystemFilter", signature: 0x20a447fe, parent: Some(&hkpCollisionFilter), size: l(56, 88), fields: &[
+static hkpConstrainedSystemFilter: Class = Class { name: "hkpConstrainedSystemFilter", signature: 0x20a447fe, version: 0, parent: Some(&hkpCollisionFilter), size: l(56, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "prepad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 48), size: l(4, 4), class: None, names: None, ignored: false },
@@ -4821,15 +4821,15 @@ static hkpConstrainedSystemFilter: Class = Class { name: "hkpConstrainedSystemFi
     F { name: "postpad", kind: K::U32, shape: S::Fixed(3), offset: l(36, 60), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "otherFilter", kind: K::Pointer, shape: S::One, offset: l(52, 80), size: l(4, 8), class: Some(&hkpCollisionFilter), names: None, ignored: false },
 ] };
-static hkpConstraintAtom: Class = Class { name: "hkpConstraintAtom", signature: 0x59d67ef6, parent: None, size: l(2, 2), fields: &[
+static hkpConstraintAtom: Class = Class { name: "hkpConstraintAtom", signature: 0x59d67ef6, version: 0, parent: None, size: l(2, 2), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
 ] };
-static hkpConstraintChainData: Class = Class { name: "hkpConstraintChainData", signature: 0x5facc7ff, parent: Some(&hkpConstraintData), size: l(12, 24), fields: &[
+static hkpConstraintChainData: Class = Class { name: "hkpConstraintChainData", signature: 0x5facc7ff, version: 0, parent: Some(&hkpConstraintData), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkpConstraintChainInstance: Class = Class { name: "hkpConstraintChainInstance", signature: 0x7a490753, parent: Some(&hkpConstraintInstance), size: l(72, 136), fields: &[
+static hkpConstraintChainInstance: Class = Class { name: "hkpConstraintChainInstance", signature: 0x7a490753, version: 0, parent: Some(&hkpConstraintInstance), size: l(72, 136), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "owner", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -4847,7 +4847,7 @@ static hkpConstraintChainInstance: Class = Class { name: "hkpConstraintChainInst
     F { name: "chainedEntities", kind: K::Pointer, shape: S::Array, offset: l(56, 112), size: l(4, 8), class: Some(&hkpEntity), names: None, ignored: false },
     F { name: "action", kind: K::Pointer, shape: S::One, offset: l(68, 128), size: l(4, 8), class: Some(&hkpConstraintChainInstanceAction), names: None, ignored: false },
 ] };
-static hkpConstraintChainInstanceAction: Class = Class { name: "hkpConstraintChainInstanceAction", signature: 0xc3971189, parent: Some(&hkpAction), size: l(28, 56), fields: &[
+static hkpConstraintChainInstanceAction: Class = Class { name: "hkpConstraintChainInstanceAction", signature: 0xc3971189, version: 0, parent: Some(&hkpAction), size: l(28, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -4856,7 +4856,7 @@ static hkpConstraintChainInstanceAction: Class = Class { name: "hkpConstraintCha
     F { name: "name", kind: K::String, shape: S::One, offset: l(20, 40), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "constraintInstance", kind: K::Pointer, shape: S::One, offset: l(24, 48), size: l(4, 8), class: Some(&hkpConstraintChainInstance), names: None, ignored: false },
 ] };
-static hkpConstraintCollisionFilter: Class = Class { name: "hkpConstraintCollisionFilter", signature: 0xc3b577b1, parent: Some(&hkpPairCollisionFilter), size: l(68, 104), fields: &[
+static hkpConstraintCollisionFilter: Class = Class { name: "hkpConstraintCollisionFilter", signature: 0xc3b577b1, version: 0, parent: Some(&hkpPairCollisionFilter), size: l(68, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "prepad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 48), size: l(4, 4), class: None, names: None, ignored: false },
@@ -4865,12 +4865,12 @@ static hkpConstraintCollisionFilter: Class = Class { name: "hkpConstraintCollisi
     F { name: "disabledPairs", kind: K::Struct, shape: S::One, offset: l(48, 72), size: l(12, 16), class: Some(&hkpPairCollisionFilterMapPairFilterKeyOverrideType), names: None, ignored: true },
     F { name: "childFilter", kind: K::Pointer, shape: S::One, offset: l(60, 88), size: l(4, 8), class: Some(&hkpCollisionFilter), names: None, ignored: false },
 ] };
-static hkpConstraintData: Class = Class { name: "hkpConstraintData", signature: 0x80559a4e, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkpConstraintData: Class = Class { name: "hkpConstraintData", signature: 0x80559a4e, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkpConstraintInstance: Class = Class { name: "hkpConstraintInstance", signature: 0x034eba5f, parent: Some(&hkReferencedObject), size: l(56, 112), fields: &[
+static hkpConstraintInstance: Class = Class { name: "hkpConstraintInstance", signature: 0x034eba5f, version: 1, parent: Some(&hkReferencedObject), size: l(56, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "owner", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -4886,21 +4886,21 @@ static hkpConstraintInstance: Class = Class { name: "hkpConstraintInstance", sig
     F { name: "internal", kind: K::Pointer, shape: S::One, offset: l(48, 96), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "uid", kind: K::U32, shape: S::One, offset: l(52, 104), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpConstraintInstanceSmallArraySerializeOverrideType: Class = Class { name: "hkpConstraintInstanceSmallArraySerializeOverrideType", signature: 0xee3c2aec, parent: None, size: l(8, 16), fields: &[
+static hkpConstraintInstanceSmallArraySerializeOverrideType: Class = Class { name: "hkpConstraintInstanceSmallArraySerializeOverrideType", signature: 0xee3c2aec, version: 1, parent: None, size: l(8, 16), fields: &[
     F { name: "data", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "size", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "capacityAndFlags", kind: K::U16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpConstraintMotor: Class = Class { name: "hkpConstraintMotor", signature: 0x6a44c317, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkpConstraintMotor: Class = Class { name: "hkpConstraintMotor", signature: 0x6a44c317, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpConstraintMotor_MotorType)), ignored: false },
 ] };
-static hkpConvexListFilter: Class = Class { name: "hkpConvexListFilter", signature: 0x81d074a4, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpConvexListFilter: Class = Class { name: "hkpConvexListFilter", signature: 0x81d074a4, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpConvexListShape: Class = Class { name: "hkpConvexListShape", signature: 0x450b26e8, parent: Some(&hkpConvexShape), size: l(80, 128), fields: &[
+static hkpConvexListShape: Class = Class { name: "hkpConvexListShape", signature: 0x450b26e8, version: 0, parent: Some(&hkpConvexShape), size: l(80, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4912,7 +4912,7 @@ static hkpConvexListShape: Class = Class { name: "hkpConvexListShape", signature
     F { name: "useCachedAabb", kind: K::Bool, shape: S::One, offset: l(64, 96), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "childShapes", kind: K::Pointer, shape: S::Array, offset: l(68, 104), size: l(4, 8), class: Some(&hkpConvexShape), names: None, ignored: false },
 ] };
-static hkpConvexPieceMeshShape: Class = Class { name: "hkpConvexPieceMeshShape", signature: 0x38fd3d97, parent: Some(&hkpShapeCollection), size: l(36, 72), fields: &[
+static hkpConvexPieceMeshShape: Class = Class { name: "hkpConvexPieceMeshShape", signature: 0x38fd3d97, version: 0, parent: Some(&hkpShapeCollection), size: l(36, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4923,21 +4923,21 @@ static hkpConvexPieceMeshShape: Class = Class { name: "hkpConvexPieceMeshShape",
     F { name: "displayMesh", kind: K::Pointer, shape: S::One, offset: l(28, 56), size: l(4, 8), class: Some(&hkpShapeCollection), names: None, ignored: false },
     F { name: "radius", kind: K::F32, shape: S::One, offset: l(32, 64), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpConvexPieceStreamData: Class = Class { name: "hkpConvexPieceStreamData", signature: 0xa5bd1d6e, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
+static hkpConvexPieceStreamData: Class = Class { name: "hkpConvexPieceStreamData", signature: 0xa5bd1d6e, version: 0, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "convexPieceStream", kind: K::U32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "convexPieceOffsets", kind: K::U32, shape: S::Array, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "convexPieceSingleTriangles", kind: K::U32, shape: S::Array, offset: l(32, 48), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpConvexShape: Class = Class { name: "hkpConvexShape", signature: 0xf8f74f85, parent: Some(&hkpSphereRepShape), size: l(20, 40), fields: &[
+static hkpConvexShape: Class = Class { name: "hkpConvexShape", signature: 0xf8f74f85, version: 0, parent: Some(&hkpSphereRepShape), size: l(20, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U32, shape: S::One, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "radius", kind: K::F32, shape: S::One, offset: l(16, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpConvexTransformShape: Class = Class { name: "hkpConvexTransformShape", signature: 0xae3e5017, parent: Some(&hkpConvexTransformShapeBase), size: l(96, 128), fields: &[
+static hkpConvexTransformShape: Class = Class { name: "hkpConvexTransformShape", signature: 0xae3e5017, version: 0, parent: Some(&hkpConvexTransformShapeBase), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4947,7 +4947,7 @@ static hkpConvexTransformShape: Class = Class { name: "hkpConvexTransformShape",
     F { name: "childShapeSize", kind: K::I32, shape: S::One, offset: l(28, 56), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "transform", kind: K::Transform, shape: S::One, offset: l(32, 64), size: l(64, 64), class: None, names: None, ignored: false },
 ] };
-static hkpConvexTransformShapeBase: Class = Class { name: "hkpConvexTransformShapeBase", signature: 0x0fbd72f9, parent: Some(&hkpConvexShape), size: l(32, 64), fields: &[
+static hkpConvexTransformShapeBase: Class = Class { name: "hkpConvexTransformShapeBase", signature: 0x0fbd72f9, version: 0, parent: Some(&hkpConvexShape), size: l(32, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4956,7 +4956,7 @@ static hkpConvexTransformShapeBase: Class = Class { name: "hkpConvexTransformSha
     F { name: "childShape", kind: K::Struct, shape: S::One, offset: l(20, 40), size: l(8, 16), class: Some(&hkpSingleShapeContainer), names: None, ignored: false },
     F { name: "childShapeSize", kind: K::I32, shape: S::One, offset: l(28, 56), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpConvexTranslateShape: Class = Class { name: "hkpConvexTranslateShape", signature: 0x5ba0a5f7, parent: Some(&hkpConvexTransformShapeBase), size: l(48, 80), fields: &[
+static hkpConvexTranslateShape: Class = Class { name: "hkpConvexTranslateShape", signature: 0x5ba0a5f7, version: 0, parent: Some(&hkpConvexTransformShapeBase), size: l(48, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4966,13 +4966,13 @@ static hkpConvexTranslateShape: Class = Class { name: "hkpConvexTranslateShape",
     F { name: "childShapeSize", kind: K::I32, shape: S::One, offset: l(28, 56), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "translation", kind: K::Vector4, shape: S::One, offset: l(32, 64), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpConvexVerticesConnectivity: Class = Class { name: "hkpConvexVerticesConnectivity", signature: 0x63d38e9c, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkpConvexVerticesConnectivity: Class = Class { name: "hkpConvexVerticesConnectivity", signature: 0x63d38e9c, version: 0, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "vertexIndices", kind: K::U16, shape: S::Array, offset: l(8, 16), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "numVerticesPerFace", kind: K::U8, shape: S::Array, offset: l(20, 32), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpConvexVerticesShape: Class = Class { name: "hkpConvexVerticesShape", signature: 0x28726ad8, parent: Some(&hkpConvexShape), size: l(112, 144), fields: &[
+static hkpConvexVerticesShape: Class = Class { name: "hkpConvexVerticesShape", signature: 0x28726ad8, version: 3, parent: Some(&hkpConvexShape), size: l(112, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -4987,12 +4987,12 @@ static hkpConvexVerticesShape: Class = Class { name: "hkpConvexVerticesShape", s
     F { name: "planeEquations", kind: K::Vector4, shape: S::Array, offset: l(88, 120), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "connectivity", kind: K::Pointer, shape: S::One, offset: l(100, 136), size: l(4, 8), class: Some(&hkpConvexVerticesConnectivity), names: None, ignored: false },
 ] };
-static hkpConvexVerticesShapeFourVectors: Class = Class { name: "hkpConvexVerticesShapeFourVectors", signature: 0x3d80c5bf, parent: None, size: l(48, 48), fields: &[
+static hkpConvexVerticesShapeFourVectors: Class = Class { name: "hkpConvexVerticesShapeFourVectors", signature: 0x3d80c5bf, version: 0, parent: None, size: l(48, 48), fields: &[
     F { name: "x", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "y", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "z", kind: K::Vector4, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpCylinderShape: Class = Class { name: "hkpCylinderShape", signature: 0x3e463c3a, parent: Some(&hkpConvexShape), size: l(96, 112), fields: &[
+static hkpCylinderShape: Class = Class { name: "hkpCylinderShape", signature: 0x3e463c3a, version: 0, parent: Some(&hkpConvexShape), size: l(96, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5005,7 +5005,7 @@ static hkpCylinderShape: Class = Class { name: "hkpCylinderShape", signature: 0x
     F { name: "perpendicular1", kind: K::Vector4, shape: S::One, offset: l(64, 80), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "perpendicular2", kind: K::Vector4, shape: S::One, offset: l(80, 96), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpDashpotAction: Class = Class { name: "hkpDashpotAction", signature: 0x50746c6e, parent: Some(&hkpBinaryAction), size: l(96, 128), fields: &[
+static hkpDashpotAction: Class = Class { name: "hkpDashpotAction", signature: 0x50746c6e, version: 0, parent: Some(&hkpBinaryAction), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -5019,16 +5019,16 @@ static hkpDashpotAction: Class = Class { name: "hkpDashpotAction", signature: 0x
     F { name: "damping", kind: K::F32, shape: S::One, offset: l(68, 100), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "impulse", kind: K::Vector4, shape: S::One, offset: l(80, 112), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpDefaultConvexListFilter: Class = Class { name: "hkpDefaultConvexListFilter", signature: 0xb69c1c02, parent: Some(&hkpConvexListFilter), size: l(8, 16), fields: &[
+static hkpDefaultConvexListFilter: Class = Class { name: "hkpDefaultConvexListFilter", signature: 0xb69c1c02, version: 0, parent: Some(&hkpConvexListFilter), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpDefaultWorldMemoryWatchDog: Class = Class { name: "hkpDefaultWorldMemoryWatchDog", signature: 0x77d6b19f, parent: Some(&hkWorldMemoryAvailableWatchDog), size: l(12, 24), fields: &[
+static hkpDefaultWorldMemoryWatchDog: Class = Class { name: "hkpDefaultWorldMemoryWatchDog", signature: 0x77d6b19f, version: 1, parent: Some(&hkWorldMemoryAvailableWatchDog), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "freeHeapMemoryRequested", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpDisableEntityCollisionFilter: Class = Class { name: "hkpDisableEntityCollisionFilter", signature: 0xfac3351c, parent: Some(&hkpCollisionFilter), size: l(64, 96), fields: &[
+static hkpDisableEntityCollisionFilter: Class = Class { name: "hkpDisableEntityCollisionFilter", signature: 0xfac3351c, version: 0, parent: Some(&hkpCollisionFilter), size: l(64, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "prepad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 48), size: l(4, 4), class: None, names: None, ignored: false },
@@ -5036,26 +5036,26 @@ static hkpDisableEntityCollisionFilter: Class = Class { name: "hkpDisableEntityC
     F { name: "postpad", kind: K::U32, shape: S::Fixed(3), offset: l(36, 60), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "disabledEntities", kind: K::Pointer, shape: S::Array, offset: l(52, 80), size: l(4, 8), class: Some(&hkpEntity), names: None, ignored: false },
 ] };
-static hkpDisplayBindingData: Class = Class { name: "hkpDisplayBindingData", signature: 0xdc46c906, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkpDisplayBindingData: Class = Class { name: "hkpDisplayBindingData", signature: 0xdc46c906, version: 1, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "rigidBodyBindings", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpDisplayBindingDataRigidBody), names: None, ignored: false },
     F { name: "physicsSystemBindings", kind: K::Pointer, shape: S::Array, offset: l(20, 32), size: l(4, 8), class: Some(&hkpDisplayBindingDataPhysicsSystem), names: None, ignored: false },
 ] };
-static hkpDisplayBindingDataPhysicsSystem: Class = Class { name: "hkpDisplayBindingDataPhysicsSystem", signature: 0xc8ae86a7, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
+static hkpDisplayBindingDataPhysicsSystem: Class = Class { name: "hkpDisplayBindingDataPhysicsSystem", signature: 0xc8ae86a7, version: 1, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "bindings", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpDisplayBindingDataRigidBody), names: None, ignored: false },
     F { name: "system", kind: K::Pointer, shape: S::One, offset: l(20, 32), size: l(4, 8), class: Some(&hkpPhysicsSystem), names: None, ignored: false },
 ] };
-static hkpDisplayBindingDataRigidBody: Class = Class { name: "hkpDisplayBindingDataRigidBody", signature: 0xfe16e2a3, parent: Some(&hkReferencedObject), size: l(80, 96), fields: &[
+static hkpDisplayBindingDataRigidBody: Class = Class { name: "hkpDisplayBindingDataRigidBody", signature: 0xfe16e2a3, version: 2, parent: Some(&hkReferencedObject), size: l(80, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "rigidBody", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkpRigidBody), names: None, ignored: false },
     F { name: "displayObjectPtr", kind: K::Pointer, shape: S::One, offset: l(12, 24), size: l(4, 8), class: Some(&hkReferencedObject), names: None, ignored: false },
     F { name: "rigidBodyFromDisplayObjectTransform", kind: K::Matrix4, shape: S::One, offset: l(16, 32), size: l(64, 64), class: None, names: None, ignored: false },
 ] };
-static hkpEntity: Class = Class { name: "hkpEntity", signature: 0xa03c774b, parent: Some(&hkpWorldObject), size: l(544, 720), fields: &[
+static hkpEntity: Class = Class { name: "hkpEntity", signature: 0xa03c774b, version: 3, parent: Some(&hkpWorldObject), size: l(544, 720), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -5088,22 +5088,22 @@ static hkpEntity: Class = Class { name: "hkpEntity", signature: 0xa03c774b, pare
     F { name: "extendedListeners", kind: K::Pointer, shape: S::One, offset: l(532, 696), size: l(4, 8), class: Some(&hkpEntityExtendedListeners), names: None, ignored: true },
     F { name: "npData", kind: K::U32, shape: S::One, offset: l(536, 704), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpEntityExtendedListeners: Class = Class { name: "hkpEntityExtendedListeners", signature: 0xf557023c, parent: None, size: l(16, 32), fields: &[
+static hkpEntityExtendedListeners: Class = Class { name: "hkpEntityExtendedListeners", signature: 0xf557023c, version: 0, parent: None, size: l(16, 32), fields: &[
     F { name: "activationListeners", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(8, 16), class: Some(&hkpEntitySmallArraySerializeOverrideType), names: None, ignored: true },
     F { name: "entityListeners", kind: K::Struct, shape: S::One, offset: l(8, 16), size: l(8, 16), class: Some(&hkpEntitySmallArraySerializeOverrideType), names: None, ignored: true },
 ] };
-static hkpEntitySmallArraySerializeOverrideType: Class = Class { name: "hkpEntitySmallArraySerializeOverrideType", signature: 0xee3c2aec, parent: None, size: l(8, 16), fields: &[
+static hkpEntitySmallArraySerializeOverrideType: Class = Class { name: "hkpEntitySmallArraySerializeOverrideType", signature: 0xee3c2aec, version: 1, parent: None, size: l(8, 16), fields: &[
     F { name: "data", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "size", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "capacityAndFlags", kind: K::U16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpEntitySpuCollisionCallback: Class = Class { name: "hkpEntitySpuCollisionCallback", signature: 0x81147f05, parent: None, size: l(8, 16), fields: &[
+static hkpEntitySpuCollisionCallback: Class = Class { name: "hkpEntitySpuCollisionCallback", signature: 0x81147f05, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "util", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "capacity", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "eventFilter", kind: K::U8, shape: S::One, offset: l(6, 10), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "userFilter", kind: K::U8, shape: S::One, offset: l(7, 11), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpExtendedMeshShape: Class = Class { name: "hkpExtendedMeshShape", signature: 0x177114a2, parent: Some(&hkpShapeCollection), size: l(240, 336), fields: &[
+static hkpExtendedMeshShape: Class = Class { name: "hkpExtendedMeshShape", signature: 0x177114a2, version: 3, parent: Some(&hkpShapeCollection), size: l(240, 336), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5124,7 +5124,7 @@ static hkpExtendedMeshShape: Class = Class { name: "hkpExtendedMeshShape", signa
     F { name: "triangleRadius", kind: K::F32, shape: S::One, offset: l(232, 316), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "padding", kind: K::I32, shape: S::One, offset: l(236, 320), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpExtendedMeshShapeShapesSubpart: Class = Class { name: "hkpExtendedMeshShapeShapesSubpart", signature: 0xf204b155, parent: Some(&hkpExtendedMeshShapeSubpart), size: l(64, 96), fields: &[
+static hkpExtendedMeshShapeShapesSubpart: Class = Class { name: "hkpExtendedMeshShapeShapesSubpart", signature: 0xf204b155, version: 1, parent: Some(&hkpExtendedMeshShapeSubpart), size: l(64, 96), fields: &[
     F { name: "type", kind: K::I8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: Some(E(&hkpExtendedMeshShape_SubpartType)), ignored: false },
     F { name: "materialIndexStridingType", kind: K::I8, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: Some(E(&hkpExtendedMeshShape_MaterialIndexStridingType)), ignored: false },
     F { name: "materialStriding", kind: K::I16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: true },
@@ -5137,7 +5137,7 @@ static hkpExtendedMeshShapeShapesSubpart: Class = Class { name: "hkpExtendedMesh
     F { name: "rotation", kind: K::Quaternion, shape: S::One, offset: l(32, 64), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "translation", kind: K::Vector4, shape: S::One, offset: l(48, 80), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpExtendedMeshShapeSubpart: Class = Class { name: "hkpExtendedMeshShapeSubpart", signature: 0xf4608207, parent: None, size: l(20, 40), fields: &[
+static hkpExtendedMeshShapeSubpart: Class = Class { name: "hkpExtendedMeshShapeSubpart", signature: 0xf4608207, version: 2, parent: None, size: l(20, 40), fields: &[
     F { name: "type", kind: K::I8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: Some(E(&hkpExtendedMeshShape_SubpartType)), ignored: false },
     F { name: "materialIndexStridingType", kind: K::I8, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: Some(E(&hkpExtendedMeshShape_MaterialIndexStridingType)), ignored: false },
     F { name: "materialStriding", kind: K::I16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: true },
@@ -5147,7 +5147,7 @@ static hkpExtendedMeshShapeSubpart: Class = Class { name: "hkpExtendedMeshShapeS
     F { name: "materialBase", kind: K::Pointer, shape: S::One, offset: l(12, 24), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(16, 32), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkpExtendedMeshShapeTrianglesSubpart: Class = Class { name: "hkpExtendedMeshShapeTrianglesSubpart", signature: 0x44c32df6, parent: Some(&hkpExtendedMeshShapeSubpart), size: l(112, 160), fields: &[
+static hkpExtendedMeshShapeTrianglesSubpart: Class = Class { name: "hkpExtendedMeshShapeTrianglesSubpart", signature: 0x44c32df6, version: 3, parent: Some(&hkpExtendedMeshShapeSubpart), size: l(112, 160), fields: &[
     F { name: "type", kind: K::I8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: Some(E(&hkpExtendedMeshShape_SubpartType)), ignored: false },
     F { name: "materialIndexStridingType", kind: K::I8, shape: S::One, offset: l(1, 1), size: l(1, 1), class: None, names: Some(E(&hkpExtendedMeshShape_MaterialIndexStridingType)), ignored: false },
     F { name: "materialStriding", kind: K::I16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: true },
@@ -5168,7 +5168,7 @@ static hkpExtendedMeshShapeTrianglesSubpart: Class = Class { name: "hkpExtendedM
     F { name: "extrusion", kind: K::Vector4, shape: S::One, offset: l(48, 96), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "transform", kind: K::QsTransform, shape: S::One, offset: l(64, 112), size: l(48, 48), class: None, names: None, ignored: false },
 ] };
-static hkpFastMeshShape: Class = Class { name: "hkpFastMeshShape", signature: 0x3d3da311, parent: Some(&hkpMeshShape), size: l(96, 128), fields: &[
+static hkpFastMeshShape: Class = Class { name: "hkpFastMeshShape", signature: 0x3d3da311, version: 0, parent: Some(&hkpMeshShape), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5183,7 +5183,7 @@ static hkpFastMeshShape: Class = Class { name: "hkpFastMeshShape", signature: 0x
     F { name: "radius", kind: K::F32, shape: S::One, offset: l(80, 108), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "pad", kind: K::I32, shape: S::Fixed(3), offset: l(84, 112), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpFirstPersonGun: Class = Class { name: "hkpFirstPersonGun", signature: 0x852ab70b, parent: Some(&hkReferencedObject), size: l(32, 56), fields: &[
+static hkpFirstPersonGun: Class = Class { name: "hkpFirstPersonGun", signature: 0x852ab70b, version: 0, parent: Some(&hkReferencedObject), size: l(32, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: true },
@@ -5191,7 +5191,7 @@ static hkpFirstPersonGun: Class = Class { name: "hkpFirstPersonGun", signature: 
     F { name: "keyboardKey", kind: K::U8, shape: S::One, offset: l(16, 32), size: l(1, 1), class: None, names: Some(E(&hkpFirstPersonGun_KeyboardKey)), ignored: false },
     F { name: "listeners", kind: K::Pointer, shape: S::Array, offset: l(20, 40), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkpFixedRigidMotion: Class = Class { name: "hkpFixedRigidMotion", signature: 0x64abf85c, parent: Some(&hkpKeyframedRigidMotion), size: l(288, 320), fields: &[
+static hkpFixedRigidMotion: Class = Class { name: "hkpFixedRigidMotion", signature: 0x64abf85c, version: 0, parent: Some(&hkpKeyframedRigidMotion), size: l(288, 320), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpMotion_MotionType)), ignored: false },
@@ -5207,27 +5207,27 @@ static hkpFixedRigidMotion: Class = Class { name: "hkpFixedRigidMotion", signatu
     F { name: "savedQualityTypeIndex", kind: K::U16, shape: S::One, offset: l(284, 304), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "gravityFactor", kind: K::Half, shape: S::One, offset: l(286, 306), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpGenericConstraintData: Class = Class { name: "hkpGenericConstraintData", signature: 0xfa824640, parent: Some(&hkpConstraintData), size: l(88, 128), fields: &[
+static hkpGenericConstraintData: Class = Class { name: "hkpGenericConstraintData", signature: 0xfa824640, version: 0, parent: Some(&hkpConstraintData), size: l(88, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(12, 24), size: l(12, 24), class: Some(&hkpBridgeAtoms), names: None, ignored: false },
     F { name: "scheme", kind: K::Struct, shape: S::One, offset: l(24, 48), size: l(64, 80), class: Some(&hkpGenericConstraintDataScheme), names: None, ignored: false },
 ] };
-static hkpGenericConstraintDataScheme: Class = Class { name: "hkpGenericConstraintDataScheme", signature: 0x11fd6f6c, parent: None, size: l(64, 80), fields: &[
+static hkpGenericConstraintDataScheme: Class = Class { name: "hkpGenericConstraintDataScheme", signature: 0x11fd6f6c, version: 0, parent: None, size: l(64, 80), fields: &[
     F { name: "info", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(16, 16), class: Some(&hkpGenericConstraintDataSchemeConstraintInfo), names: None, ignored: true },
     F { name: "data", kind: K::Vector4, shape: S::Array, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "commands", kind: K::I32, shape: S::Array, offset: l(28, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "modifiers", kind: K::Pointer, shape: S::Array, offset: l(40, 48), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "motors", kind: K::Pointer, shape: S::Array, offset: l(52, 64), size: l(4, 8), class: Some(&hkpConstraintMotor), names: None, ignored: false },
 ] };
-static hkpGenericConstraintDataSchemeConstraintInfo: Class = Class { name: "hkpGenericConstraintDataSchemeConstraintInfo", signature: 0xd6421f19, parent: None, size: l(16, 16), fields: &[
+static hkpGenericConstraintDataSchemeConstraintInfo: Class = Class { name: "hkpGenericConstraintDataSchemeConstraintInfo", signature: 0xd6421f19, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "maxSizeOfSchema", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "sizeOfSchemas", kind: K::I32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "numSolverResults", kind: K::I32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "numSolverElemTemps", kind: K::I32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpGravityGun: Class = Class { name: "hkpGravityGun", signature: 0x5e2754cd, parent: Some(&hkpFirstPersonGun), size: l(96, 128), fields: &[
+static hkpGravityGun: Class = Class { name: "hkpGravityGun", signature: 0x5e2754cd, version: 0, parent: Some(&hkpFirstPersonGun), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: true },
@@ -5243,7 +5243,7 @@ static hkpGravityGun: Class = Class { name: "hkpGravityGun", signature: 0x5e2754
     F { name: "capturedObjectPosition", kind: K::Vector4, shape: S::One, offset: l(64, 96), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "capturedObjectsOffset", kind: K::Vector4, shape: S::One, offset: l(80, 112), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpGroupCollisionFilter: Class = Class { name: "hkpGroupCollisionFilter", signature: 0x5cc01561, parent: Some(&hkpCollisionFilter), size: l(180, 208), fields: &[
+static hkpGroupCollisionFilter: Class = Class { name: "hkpGroupCollisionFilter", signature: 0x5cc01561, version: 0, parent: Some(&hkpCollisionFilter), size: l(180, 208), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "prepad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 48), size: l(4, 4), class: None, names: None, ignored: false },
@@ -5252,7 +5252,7 @@ static hkpGroupCollisionFilter: Class = Class { name: "hkpGroupCollisionFilter",
     F { name: "noGroupCollisionEnabled", kind: K::Bool, shape: S::One, offset: l(48, 72), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "collisionGroups", kind: K::U32, shape: S::Fixed(32), offset: l(52, 76), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpGroupFilter: Class = Class { name: "hkpGroupFilter", signature: 0x65ee88e4, parent: Some(&hkpCollisionFilter), size: l(256, 272), fields: &[
+static hkpGroupFilter: Class = Class { name: "hkpGroupFilter", signature: 0x65ee88e4, version: 0, parent: Some(&hkpCollisionFilter), size: l(256, 272), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "prepad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 48), size: l(4, 4), class: None, names: None, ignored: false },
@@ -5262,43 +5262,43 @@ static hkpGroupFilter: Class = Class { name: "hkpGroupFilter", signature: 0x65ee
     F { name: "collisionLookupTable", kind: K::U32, shape: S::Fixed(32), offset: l(52, 76), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "pad256", kind: K::Vector4, shape: S::Fixed(4), offset: l(192, 208), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpHeightFieldShape: Class = Class { name: "hkpHeightFieldShape", signature: 0xe7eca7eb, parent: Some(&hkpShape), size: l(16, 32), fields: &[
+static hkpHeightFieldShape: Class = Class { name: "hkpHeightFieldShape", signature: 0xe7eca7eb, version: 0, parent: Some(&hkpShape), size: l(16, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U32, shape: S::One, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpHingeConstraintData: Class = Class { name: "hkpHingeConstraintData", signature: 0x9590f046, parent: Some(&hkpConstraintData), size: l(208, 224), fields: &[
+static hkpHingeConstraintData: Class = Class { name: "hkpHingeConstraintData", signature: 0x9590f046, version: 0, parent: Some(&hkpConstraintData), size: l(208, 224), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(192, 192), class: Some(&hkpHingeConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpHingeConstraintDataAtoms: Class = Class { name: "hkpHingeConstraintDataAtoms", signature: 0x6958371c, parent: None, size: l(192, 192), fields: &[
+static hkpHingeConstraintDataAtoms: Class = Class { name: "hkpHingeConstraintDataAtoms", signature: 0x6958371c, version: 1, parent: None, size: l(192, 192), fields: &[
     F { name: "transforms", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(144, 144), class: Some(&hkpSetLocalTransformsConstraintAtom), names: None, ignored: false },
     F { name: "setupStabilization", kind: K::Struct, shape: S::One, offset: l(144, 144), size: l(16, 16), class: Some(&hkpSetupStabilizationAtom), names: None, ignored: false },
     F { name: "2dAng", kind: K::Struct, shape: S::One, offset: l(160, 160), size: l(4, 4), class: Some(&hkp2dAngConstraintAtom), names: None, ignored: false },
     F { name: "ballSocket", kind: K::Struct, shape: S::One, offset: l(164, 164), size: l(16, 16), class: Some(&hkpBallSocketConstraintAtom), names: None, ignored: false },
 ] };
-static hkpHingeLimitsData: Class = Class { name: "hkpHingeLimitsData", signature: 0xbd46760a, parent: Some(&hkpConstraintData), size: l(160, 176), fields: &[
+static hkpHingeLimitsData: Class = Class { name: "hkpHingeLimitsData", signature: 0xbd46760a, version: 0, parent: Some(&hkpConstraintData), size: l(160, 176), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(144, 144), class: Some(&hkpHingeLimitsDataAtoms), names: None, ignored: false },
 ] };
-static hkpHingeLimitsDataAtoms: Class = Class { name: "hkpHingeLimitsDataAtoms", signature: 0x555876ff, parent: None, size: l(144, 144), fields: &[
+static hkpHingeLimitsDataAtoms: Class = Class { name: "hkpHingeLimitsDataAtoms", signature: 0x555876ff, version: 0, parent: None, size: l(144, 144), fields: &[
     F { name: "rotations", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(112, 112), class: Some(&hkpSetLocalRotationsConstraintAtom), names: None, ignored: false },
     F { name: "angLimit", kind: K::Struct, shape: S::One, offset: l(112, 112), size: l(16, 16), class: Some(&hkpAngLimitConstraintAtom), names: None, ignored: false },
     F { name: "2dAng", kind: K::Struct, shape: S::One, offset: l(128, 128), size: l(4, 4), class: Some(&hkp2dAngConstraintAtom), names: None, ignored: false },
 ] };
-static hkpIgnoreModifierConstraintAtom: Class = Class { name: "hkpIgnoreModifierConstraintAtom", signature: 0x5c6aa14d, parent: Some(&hkpModifierConstraintAtom), size: l(32, 48), fields: &[
+static hkpIgnoreModifierConstraintAtom: Class = Class { name: "hkpIgnoreModifierConstraintAtom", signature: 0x5c6aa14d, version: 0, parent: Some(&hkpModifierConstraintAtom), size: l(32, 48), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "modifierAtomSize", kind: K::U16, shape: S::One, offset: l(16, 16), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "childSize", kind: K::U16, shape: S::One, offset: l(18, 18), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "child", kind: K::Pointer, shape: S::One, offset: l(20, 24), size: l(4, 8), class: Some(&hkpConstraintAtom), names: None, ignored: false },
     F { name: "pad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpKeyframedRigidMotion: Class = Class { name: "hkpKeyframedRigidMotion", signature: 0xbafa2bb7, parent: Some(&hkpMotion), size: l(288, 320), fields: &[
+static hkpKeyframedRigidMotion: Class = Class { name: "hkpKeyframedRigidMotion", signature: 0xbafa2bb7, version: 0, parent: Some(&hkpMotion), size: l(288, 320), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpMotion_MotionType)), ignored: false },
@@ -5314,20 +5314,20 @@ static hkpKeyframedRigidMotion: Class = Class { name: "hkpKeyframedRigidMotion",
     F { name: "savedQualityTypeIndex", kind: K::U16, shape: S::One, offset: l(284, 304), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "gravityFactor", kind: K::Half, shape: S::One, offset: l(286, 306), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpLimitedForceConstraintMotor: Class = Class { name: "hkpLimitedForceConstraintMotor", signature: 0x3377b0b0, parent: Some(&hkpConstraintMotor), size: l(20, 32), fields: &[
+static hkpLimitedForceConstraintMotor: Class = Class { name: "hkpLimitedForceConstraintMotor", signature: 0x3377b0b0, version: 0, parent: Some(&hkpConstraintMotor), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpConstraintMotor_MotorType)), ignored: false },
     F { name: "minForce", kind: K::F32, shape: S::One, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "maxForce", kind: K::F32, shape: S::One, offset: l(16, 28), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpLimitedHingeConstraintData: Class = Class { name: "hkpLimitedHingeConstraintData", signature: 0x7c15bb6b, parent: Some(&hkpConstraintData), size: l(256, 272), fields: &[
+static hkpLimitedHingeConstraintData: Class = Class { name: "hkpLimitedHingeConstraintData", signature: 0x7c15bb6b, version: 0, parent: Some(&hkpConstraintData), size: l(256, 272), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(240, 240), class: Some(&hkpLimitedHingeConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpLimitedHingeConstraintDataAtoms: Class = Class { name: "hkpLimitedHingeConstraintDataAtoms", signature: 0x54c7715b, parent: None, size: l(240, 240), fields: &[
+static hkpLimitedHingeConstraintDataAtoms: Class = Class { name: "hkpLimitedHingeConstraintDataAtoms", signature: 0x54c7715b, version: 1, parent: None, size: l(240, 240), fields: &[
     F { name: "transforms", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(144, 144), class: Some(&hkpSetLocalTransformsConstraintAtom), names: None, ignored: false },
     F { name: "setupStabilization", kind: K::Struct, shape: S::One, offset: l(144, 144), size: l(16, 16), class: Some(&hkpSetupStabilizationAtom), names: None, ignored: false },
     F { name: "angMotor", kind: K::Struct, shape: S::One, offset: l(160, 160), size: l(20, 24), class: Some(&hkpAngMotorConstraintAtom), names: None, ignored: false },
@@ -5336,23 +5336,23 @@ static hkpLimitedHingeConstraintDataAtoms: Class = Class { name: "hkpLimitedHing
     F { name: "2dAng", kind: K::Struct, shape: S::One, offset: l(208, 212), size: l(4, 4), class: Some(&hkp2dAngConstraintAtom), names: None, ignored: false },
     F { name: "ballSocket", kind: K::Struct, shape: S::One, offset: l(212, 216), size: l(16, 16), class: Some(&hkpBallSocketConstraintAtom), names: None, ignored: false },
 ] };
-static hkpLinConstraintAtom: Class = Class { name: "hkpLinConstraintAtom", signature: 0x7b6b0210, parent: Some(&hkpConstraintAtom), size: l(4, 4), fields: &[
+static hkpLinConstraintAtom: Class = Class { name: "hkpLinConstraintAtom", signature: 0x7b6b0210, version: 0, parent: Some(&hkpConstraintAtom), size: l(4, 4), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "axisIndex", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpLinFrictionConstraintAtom: Class = Class { name: "hkpLinFrictionConstraintAtom", signature: 0x3e94ef7c, parent: Some(&hkpConstraintAtom), size: l(8, 8), fields: &[
+static hkpLinFrictionConstraintAtom: Class = Class { name: "hkpLinFrictionConstraintAtom", signature: 0x3e94ef7c, version: 0, parent: Some(&hkpConstraintAtom), size: l(8, 8), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "isEnabled", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "frictionAxis", kind: K::U8, shape: S::One, offset: l(3, 3), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "maxFrictionForce", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpLinLimitConstraintAtom: Class = Class { name: "hkpLinLimitConstraintAtom", signature: 0xa44d1b07, parent: Some(&hkpConstraintAtom), size: l(12, 12), fields: &[
+static hkpLinLimitConstraintAtom: Class = Class { name: "hkpLinLimitConstraintAtom", signature: 0xa44d1b07, version: 0, parent: Some(&hkpConstraintAtom), size: l(12, 12), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "axisIndex", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "min", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "max", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpLinMotorConstraintAtom: Class = Class { name: "hkpLinMotorConstraintAtom", signature: 0x10312464, parent: Some(&hkpConstraintAtom), size: l(16, 24), fields: &[
+static hkpLinMotorConstraintAtom: Class = Class { name: "hkpLinMotorConstraintAtom", signature: 0x10312464, version: 0, parent: Some(&hkpConstraintAtom), size: l(16, 24), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "isEnabled", kind: K::Bool, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "motorAxis", kind: K::U8, shape: S::One, offset: l(3, 3), size: l(1, 1), class: None, names: None, ignored: false },
@@ -5361,13 +5361,13 @@ static hkpLinMotorConstraintAtom: Class = Class { name: "hkpLinMotorConstraintAt
     F { name: "targetPosition", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "motor", kind: K::Pointer, shape: S::One, offset: l(12, 16), size: l(4, 8), class: Some(&hkpConstraintMotor), names: None, ignored: false },
 ] };
-static hkpLinSoftConstraintAtom: Class = Class { name: "hkpLinSoftConstraintAtom", signature: 0x52b27d69, parent: Some(&hkpConstraintAtom), size: l(12, 12), fields: &[
+static hkpLinSoftConstraintAtom: Class = Class { name: "hkpLinSoftConstraintAtom", signature: 0x52b27d69, version: 0, parent: Some(&hkpConstraintAtom), size: l(12, 12), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "axisIndex", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "tau", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "damping", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpLinearParametricCurve: Class = Class { name: "hkpLinearParametricCurve", signature: 0xd7b3be03, parent: Some(&hkpParametricCurve), size: l(64, 80), fields: &[
+static hkpLinearParametricCurve: Class = Class { name: "hkpLinearParametricCurve", signature: 0xd7b3be03, version: 0, parent: Some(&hkpParametricCurve), size: l(64, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "smoothingFactor", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -5376,7 +5376,7 @@ static hkpLinearParametricCurve: Class = Class { name: "hkpLinearParametricCurve
     F { name: "points", kind: K::Vector4, shape: S::Array, offset: l(32, 48), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "distance", kind: K::F32, shape: S::Array, offset: l(44, 64), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpLinkedCollidable: Class = Class { name: "hkpLinkedCollidable", signature: 0xe1a81497, parent: Some(&hkpCollidable), size: l(92, 128), fields: &[
+static hkpLinkedCollidable: Class = Class { name: "hkpLinkedCollidable", signature: 0xe1a81497, version: 0, parent: Some(&hkpCollidable), size: l(92, 128), fields: &[
     F { name: "shape", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkpShape), names: None, ignored: false },
     F { name: "shapeKey", kind: K::U32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "motion", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -5389,7 +5389,7 @@ static hkpLinkedCollidable: Class = Class { name: "hkpLinkedCollidable", signatu
     F { name: "allowedPenetrationDepth", kind: K::F32, shape: S::One, offset: l(76, 104), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "collisionEntries", kind: K::Void, shape: S::Array, offset: l(80, 112), size: l(0, 0), class: None, names: None, ignored: true },
 ] };
-static hkpListShape: Class = Class { name: "hkpListShape", signature: 0xa1937cbd, parent: Some(&hkpShapeCollection), size: l(112, 144), fields: &[
+static hkpListShape: Class = Class { name: "hkpListShape", signature: 0xa1937cbd, version: 0, parent: Some(&hkpShapeCollection), size: l(112, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5403,13 +5403,13 @@ static hkpListShape: Class = Class { name: "hkpListShape", signature: 0xa1937cbd
     F { name: "aabbCenter", kind: K::Vector4, shape: S::One, offset: l(64, 96), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "enabledChildren", kind: K::U32, shape: S::Fixed(8), offset: l(80, 112), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpListShapeChildInfo: Class = Class { name: "hkpListShapeChildInfo", signature: 0x80df0f90, parent: None, size: l(16, 32), fields: &[
+static hkpListShapeChildInfo: Class = Class { name: "hkpListShapeChildInfo", signature: 0x80df0f90, version: 0, parent: None, size: l(16, 32), fields: &[
     F { name: "shape", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkpShape), names: None, ignored: false },
     F { name: "collisionFilterInfo", kind: K::U32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "shapeSize", kind: K::I32, shape: S::One, offset: l(8, 12), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "numChildShapes", kind: K::I32, shape: S::One, offset: l(12, 16), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpMalleableConstraintData: Class = Class { name: "hkpMalleableConstraintData", signature: 0x6748b2cf, parent: Some(&hkpConstraintData), size: l(32, 64), fields: &[
+static hkpMalleableConstraintData: Class = Class { name: "hkpMalleableConstraintData", signature: 0x6748b2cf, version: 0, parent: Some(&hkpConstraintData), size: l(32, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5417,7 +5417,7 @@ static hkpMalleableConstraintData: Class = Class { name: "hkpMalleableConstraint
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(12, 24), class: Some(&hkpBridgeAtoms), names: None, ignored: false },
     F { name: "strength", kind: K::F32, shape: S::One, offset: l(28, 56), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpMassChangerModifierConstraintAtom: Class = Class { name: "hkpMassChangerModifierConstraintAtom", signature: 0xb6b28240, parent: Some(&hkpModifierConstraintAtom), size: l(64, 80), fields: &[
+static hkpMassChangerModifierConstraintAtom: Class = Class { name: "hkpMassChangerModifierConstraintAtom", signature: 0xb6b28240, version: 1, parent: Some(&hkpModifierConstraintAtom), size: l(64, 80), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "modifierAtomSize", kind: K::U16, shape: S::One, offset: l(16, 16), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "childSize", kind: K::U16, shape: S::One, offset: l(18, 18), size: l(2, 2), class: None, names: None, ignored: false },
@@ -5426,19 +5426,19 @@ static hkpMassChangerModifierConstraintAtom: Class = Class { name: "hkpMassChang
     F { name: "factorA", kind: K::Vector4, shape: S::One, offset: l(32, 48), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "factorB", kind: K::Vector4, shape: S::One, offset: l(48, 64), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpMassProperties: Class = Class { name: "hkpMassProperties", signature: 0x68a56834, parent: None, size: l(80, 80), fields: &[
+static hkpMassProperties: Class = Class { name: "hkpMassProperties", signature: 0x68a56834, version: 0, parent: None, size: l(80, 80), fields: &[
     F { name: "volume", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "mass", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "centerOfMass", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "inertiaTensor", kind: K::Matrix3, shape: S::One, offset: l(32, 32), size: l(48, 48), class: None, names: None, ignored: false },
 ] };
-static hkpMaterial: Class = Class { name: "hkpMaterial", signature: 0x33be6570, parent: None, size: l(12, 12), fields: &[
+static hkpMaterial: Class = Class { name: "hkpMaterial", signature: 0x33be6570, version: 2, parent: None, size: l(12, 12), fields: &[
     F { name: "responseType", kind: K::I8, shape: S::One, offset: l(0, 0), size: l(1, 1), class: None, names: Some(E(&hkpMaterial_ResponseType)), ignored: false },
     F { name: "rollingFrictionMultiplier", kind: K::Half, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "friction", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "restitution", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpMaxSizeMotion: Class = Class { name: "hkpMaxSizeMotion", signature: 0x64abf85c, parent: Some(&hkpKeyframedRigidMotion), size: l(288, 320), fields: &[
+static hkpMaxSizeMotion: Class = Class { name: "hkpMaxSizeMotion", signature: 0x64abf85c, version: 0, parent: Some(&hkpKeyframedRigidMotion), size: l(288, 320), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpMotion_MotionType)), ignored: false },
@@ -5454,10 +5454,10 @@ static hkpMaxSizeMotion: Class = Class { name: "hkpMaxSizeMotion", signature: 0x
     F { name: "savedQualityTypeIndex", kind: K::U16, shape: S::One, offset: l(284, 304), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "gravityFactor", kind: K::Half, shape: S::One, offset: l(286, 306), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpMeshMaterial: Class = Class { name: "hkpMeshMaterial", signature: 0x886cde0c, parent: None, size: l(4, 4), fields: &[
+static hkpMeshMaterial: Class = Class { name: "hkpMeshMaterial", signature: 0x886cde0c, version: 0, parent: None, size: l(4, 4), fields: &[
     F { name: "filterInfo", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpMeshShape: Class = Class { name: "hkpMeshShape", signature: 0x3bf12c0f, parent: Some(&hkpShapeCollection), size: l(96, 128), fields: &[
+static hkpMeshShape: Class = Class { name: "hkpMeshShape", signature: 0x3bf12c0f, version: 0, parent: Some(&hkpShapeCollection), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5472,7 +5472,7 @@ static hkpMeshShape: Class = Class { name: "hkpMeshShape", signature: 0x3bf12c0f
     F { name: "radius", kind: K::F32, shape: S::One, offset: l(80, 108), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "pad", kind: K::I32, shape: S::Fixed(3), offset: l(84, 112), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpMeshShapeSubpart: Class = Class { name: "hkpMeshShapeSubpart", signature: 0x27336e5d, parent: None, size: l(56, 80), fields: &[
+static hkpMeshShapeSubpart: Class = Class { name: "hkpMeshShapeSubpart", signature: 0x27336e5d, version: 0, parent: None, size: l(56, 80), fields: &[
     F { name: "vertexBase", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "vertexStriding", kind: K::I32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "numVertices", kind: K::I32, shape: S::One, offset: l(8, 12), size: l(4, 4), class: None, names: None, ignored: false },
@@ -5489,14 +5489,14 @@ static hkpMeshShapeSubpart: Class = Class { name: "hkpMeshShapeSubpart", signatu
     F { name: "numMaterials", kind: K::I32, shape: S::One, offset: l(48, 68), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "triangleOffset", kind: K::I32, shape: S::One, offset: l(52, 72), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpModifierConstraintAtom: Class = Class { name: "hkpModifierConstraintAtom", signature: 0xb13fef1f, parent: Some(&hkpConstraintAtom), size: l(32, 48), fields: &[
+static hkpModifierConstraintAtom: Class = Class { name: "hkpModifierConstraintAtom", signature: 0xb13fef1f, version: 0, parent: Some(&hkpConstraintAtom), size: l(32, 48), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "modifierAtomSize", kind: K::U16, shape: S::One, offset: l(16, 16), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "childSize", kind: K::U16, shape: S::One, offset: l(18, 18), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "child", kind: K::Pointer, shape: S::One, offset: l(20, 24), size: l(4, 8), class: Some(&hkpConstraintAtom), names: None, ignored: false },
     F { name: "pad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpMoppBvTreeShape: Class = Class { name: "hkpMoppBvTreeShape", signature: 0x90b29d39, parent: Some(&hkMoppBvTreeShapeBase), size: l(64, 112), fields: &[
+static hkpMoppBvTreeShape: Class = Class { name: "hkpMoppBvTreeShape", signature: 0x90b29d39, version: 0, parent: Some(&hkMoppBvTreeShapeBase), size: l(64, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5509,21 +5509,21 @@ static hkpMoppBvTreeShape: Class = Class { name: "hkpMoppBvTreeShape", signature
     F { name: "child", kind: K::Struct, shape: S::One, offset: l(48, 80), size: l(8, 16), class: Some(&hkpSingleShapeContainer), names: None, ignored: false },
     F { name: "childSize", kind: K::I32, shape: S::One, offset: l(56, 96), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpMoppCode: Class = Class { name: "hkpMoppCode", signature: 0x924c2661, parent: Some(&hkReferencedObject), size: l(48, 64), fields: &[
+static hkpMoppCode: Class = Class { name: "hkpMoppCode", signature: 0x924c2661, version: 0, parent: Some(&hkReferencedObject), size: l(48, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "info", kind: K::Struct, shape: S::One, offset: l(16, 16), size: l(16, 16), class: Some(&hkpMoppCodeCodeInfo), names: None, ignored: false },
     F { name: "data", kind: K::U8, shape: S::Array, offset: l(32, 32), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "buildType", kind: K::I8, shape: S::One, offset: l(44, 48), size: l(1, 1), class: None, names: Some(E(&hkpMoppCode_BuildType)), ignored: false },
 ] };
-static hkpMoppCodeCodeInfo: Class = Class { name: "hkpMoppCodeCodeInfo", signature: 0xd8fdbb08, parent: None, size: l(16, 16), fields: &[
+static hkpMoppCodeCodeInfo: Class = Class { name: "hkpMoppCodeCodeInfo", signature: 0xd8fdbb08, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "offset", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpMoppCodeReindexedTerminal: Class = Class { name: "hkpMoppCodeReindexedTerminal", signature: 0x6ed8ac06, parent: None, size: l(8, 8), fields: &[
+static hkpMoppCodeReindexedTerminal: Class = Class { name: "hkpMoppCodeReindexedTerminal", signature: 0x6ed8ac06, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "origShapeKey", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "reindexedShapeKey", kind: K::U32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpMotion: Class = Class { name: "hkpMotion", signature: 0x98aadb4f, parent: Some(&hkReferencedObject), size: l(288, 320), fields: &[
+static hkpMotion: Class = Class { name: "hkpMotion", signature: 0x98aadb4f, version: 3, parent: Some(&hkReferencedObject), size: l(288, 320), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpMotion_MotionType)), ignored: false },
@@ -5539,7 +5539,7 @@ static hkpMotion: Class = Class { name: "hkpMotion", signature: 0x98aadb4f, pare
     F { name: "savedQualityTypeIndex", kind: K::U16, shape: S::One, offset: l(284, 304), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "gravityFactor", kind: K::Half, shape: S::One, offset: l(286, 306), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpMotorAction: Class = Class { name: "hkpMotorAction", signature: 0x8ff131d9, parent: Some(&hkpUnaryAction), size: l(64, 96), fields: &[
+static hkpMotorAction: Class = Class { name: "hkpMotorAction", signature: 0x8ff131d9, version: 0, parent: Some(&hkpUnaryAction), size: l(64, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -5552,7 +5552,7 @@ static hkpMotorAction: Class = Class { name: "hkpMotorAction", signature: 0x8ff1
     F { name: "gain", kind: K::F32, shape: S::One, offset: l(52, 84), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "active", kind: K::Bool, shape: S::One, offset: l(56, 88), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpMountedBallGun: Class = Class { name: "hkpMountedBallGun", signature: 0x6791ffce, parent: Some(&hkpBallGun), size: l(112, 128), fields: &[
+static hkpMountedBallGun: Class = Class { name: "hkpMountedBallGun", signature: 0x6791ffce, version: 0, parent: Some(&hkpBallGun), size: l(112, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: true },
@@ -5568,7 +5568,7 @@ static hkpMountedBallGun: Class = Class { name: "hkpMountedBallGun", signature: 
     F { name: "addedBodies", kind: K::Pointer, shape: S::One, offset: l(80, 96), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "position", kind: K::Vector4, shape: S::One, offset: l(96, 112), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpMouseSpringAction: Class = Class { name: "hkpMouseSpringAction", signature: 0x6e087fd6, parent: Some(&hkpUnaryAction), size: l(96, 144), fields: &[
+static hkpMouseSpringAction: Class = Class { name: "hkpMouseSpringAction", signature: 0x6e087fd6, version: 0, parent: Some(&hkpUnaryAction), size: l(96, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -5585,7 +5585,7 @@ static hkpMouseSpringAction: Class = Class { name: "hkpMouseSpringAction", signa
     F { name: "shapeKey", kind: K::U32, shape: S::One, offset: l(80, 112), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "applyCallbacks", kind: K::Pointer, shape: S::Array, offset: l(84, 120), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkpMovingSurfaceModifierConstraintAtom: Class = Class { name: "hkpMovingSurfaceModifierConstraintAtom", signature: 0x79ab517d, parent: Some(&hkpModifierConstraintAtom), size: l(48, 64), fields: &[
+static hkpMovingSurfaceModifierConstraintAtom: Class = Class { name: "hkpMovingSurfaceModifierConstraintAtom", signature: 0x79ab517d, version: 0, parent: Some(&hkpModifierConstraintAtom), size: l(48, 64), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "modifierAtomSize", kind: K::U16, shape: S::One, offset: l(16, 16), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "childSize", kind: K::U16, shape: S::One, offset: l(18, 18), size: l(2, 2), class: None, names: None, ignored: false },
@@ -5593,7 +5593,7 @@ static hkpMovingSurfaceModifierConstraintAtom: Class = Class { name: "hkpMovingS
     F { name: "pad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "velocity", kind: K::Vector4, shape: S::One, offset: l(32, 48), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpMultiRayShape: Class = Class { name: "hkpMultiRayShape", signature: 0xea2e7ec9, parent: Some(&hkpShape), size: l(32, 56), fields: &[
+static hkpMultiRayShape: Class = Class { name: "hkpMultiRayShape", signature: 0xea2e7ec9, version: 0, parent: Some(&hkpShape), size: l(32, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5601,11 +5601,11 @@ static hkpMultiRayShape: Class = Class { name: "hkpMultiRayShape", signature: 0x
     F { name: "rays", kind: K::Struct, shape: S::Array, offset: l(16, 32), size: l(32, 32), class: Some(&hkpMultiRayShapeRay), names: None, ignored: false },
     F { name: "rayPenetrationDistance", kind: K::F32, shape: S::One, offset: l(28, 48), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpMultiRayShapeRay: Class = Class { name: "hkpMultiRayShapeRay", signature: 0xffdc0b65, parent: None, size: l(32, 32), fields: &[
+static hkpMultiRayShapeRay: Class = Class { name: "hkpMultiRayShapeRay", signature: 0xffdc0b65, version: 0, parent: None, size: l(32, 32), fields: &[
     F { name: "start", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "end", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpMultiSphereShape: Class = Class { name: "hkpMultiSphereShape", signature: 0x61a590fc, parent: Some(&hkpSphereRepShape), size: l(160, 176), fields: &[
+static hkpMultiSphereShape: Class = Class { name: "hkpMultiSphereShape", signature: 0x61a590fc, version: 0, parent: Some(&hkpSphereRepShape), size: l(160, 176), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5613,27 +5613,27 @@ static hkpMultiSphereShape: Class = Class { name: "hkpMultiSphereShape", signatu
     F { name: "numSpheres", kind: K::I32, shape: S::One, offset: l(16, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "spheres", kind: K::Vector4, shape: S::Fixed(8), offset: l(32, 48), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpMultithreadedVehicleManager: Class = Class { name: "hkpMultithreadedVehicleManager", signature: 0xc03af40d, parent: Some(&hkpVehicleManager), size: l(20, 32), fields: &[
+static hkpMultithreadedVehicleManager: Class = Class { name: "hkpMultithreadedVehicleManager", signature: 0xc03af40d, version: 0, parent: Some(&hkpVehicleManager), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "registeredVehicles", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpVehicleInstance), names: None, ignored: false },
 ] };
-static hkpNamedMeshMaterial: Class = Class { name: "hkpNamedMeshMaterial", signature: 0x66b42df1, parent: Some(&hkpMeshMaterial), size: l(8, 16), fields: &[
+static hkpNamedMeshMaterial: Class = Class { name: "hkpNamedMeshMaterial", signature: 0x66b42df1, version: 0, parent: Some(&hkpMeshMaterial), size: l(8, 16), fields: &[
     F { name: "filterInfo", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkpNullCollisionFilter: Class = Class { name: "hkpNullCollisionFilter", signature: 0xb120a34f, parent: Some(&hkpCollisionFilter), size: l(48, 72), fields: &[
+static hkpNullCollisionFilter: Class = Class { name: "hkpNullCollisionFilter", signature: 0xb120a34f, version: 0, parent: Some(&hkpCollisionFilter), size: l(48, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "prepad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 48), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U32, shape: S::One, offset: l(32, 56), size: l(4, 4), class: None, names: Some(E(&hkpCollisionFilter_hkpFilterType)), ignored: false },
     F { name: "postpad", kind: K::U32, shape: S::Fixed(3), offset: l(36, 60), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpOverwritePivotConstraintAtom: Class = Class { name: "hkpOverwritePivotConstraintAtom", signature: 0x1f11b467, parent: Some(&hkpConstraintAtom), size: l(4, 4), fields: &[
+static hkpOverwritePivotConstraintAtom: Class = Class { name: "hkpOverwritePivotConstraintAtom", signature: 0x1f11b467, version: 0, parent: Some(&hkpConstraintAtom), size: l(4, 4), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "copyToPivotBFromPivotA", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpPairCollisionFilter: Class = Class { name: "hkpPairCollisionFilter", signature: 0x4abc140e, parent: Some(&hkpCollisionFilter), size: l(64, 96), fields: &[
+static hkpPairCollisionFilter: Class = Class { name: "hkpPairCollisionFilter", signature: 0x4abc140e, version: 0, parent: Some(&hkpCollisionFilter), size: l(64, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "prepad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 48), size: l(4, 4), class: None, names: None, ignored: false },
@@ -5642,16 +5642,16 @@ static hkpPairCollisionFilter: Class = Class { name: "hkpPairCollisionFilter", s
     F { name: "disabledPairs", kind: K::Struct, shape: S::One, offset: l(48, 72), size: l(12, 16), class: Some(&hkpPairCollisionFilterMapPairFilterKeyOverrideType), names: None, ignored: true },
     F { name: "childFilter", kind: K::Pointer, shape: S::One, offset: l(60, 88), size: l(4, 8), class: Some(&hkpCollisionFilter), names: None, ignored: false },
 ] };
-static hkpPairCollisionFilterMapPairFilterKeyOverrideType: Class = Class { name: "hkpPairCollisionFilterMapPairFilterKeyOverrideType", signature: 0x36195969, parent: None, size: l(12, 16), fields: &[
+static hkpPairCollisionFilterMapPairFilterKeyOverrideType: Class = Class { name: "hkpPairCollisionFilterMapPairFilterKeyOverrideType", signature: 0x36195969, version: 0, parent: None, size: l(12, 16), fields: &[
     F { name: "elem", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "numElems", kind: K::I32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "hashMod", kind: K::I32, shape: S::One, offset: l(8, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpParametricCurve: Class = Class { name: "hkpParametricCurve", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpParametricCurve: Class = Class { name: "hkpParametricCurve", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpPhantom: Class = Class { name: "hkpPhantom", signature: 0x9b7e6f86, parent: Some(&hkpWorldObject), size: l(164, 240), fields: &[
+static hkpPhantom: Class = Class { name: "hkpPhantom", signature: 0x9b7e6f86, version: 0, parent: Some(&hkpWorldObject), size: l(164, 240), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -5664,19 +5664,19 @@ static hkpPhantom: Class = Class { name: "hkpPhantom", signature: 0x9b7e6f86, pa
     F { name: "overlapListeners", kind: K::Pointer, shape: S::Array, offset: l(140, 208), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "phantomListeners", kind: K::Pointer, shape: S::Array, offset: l(152, 224), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkpPhantomCallbackShape: Class = Class { name: "hkpPhantomCallbackShape", signature: 0xe7eca7eb, parent: Some(&hkpShape), size: l(16, 32), fields: &[
+static hkpPhantomCallbackShape: Class = Class { name: "hkpPhantomCallbackShape", signature: 0xe7eca7eb, version: 0, parent: Some(&hkpShape), size: l(16, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U32, shape: S::One, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpPhysicsData: Class = Class { name: "hkpPhysicsData", signature: 0xc2a461e4, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
+static hkpPhysicsData: Class = Class { name: "hkpPhysicsData", signature: 0xc2a461e4, version: 0, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "worldCinfo", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkpWorldCinfo), names: None, ignored: false },
     F { name: "systems", kind: K::Pointer, shape: S::Array, offset: l(12, 24), size: l(4, 8), class: Some(&hkpPhysicsSystem), names: None, ignored: false },
 ] };
-static hkpPhysicsSystem: Class = Class { name: "hkpPhysicsSystem", signature: 0xff724c17, parent: Some(&hkReferencedObject), size: l(68, 104), fields: &[
+static hkpPhysicsSystem: Class = Class { name: "hkpPhysicsSystem", signature: 0xff724c17, version: 0, parent: Some(&hkReferencedObject), size: l(68, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "rigidBodies", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpRigidBody), names: None, ignored: false },
@@ -5687,7 +5687,7 @@ static hkpPhysicsSystem: Class = Class { name: "hkpPhysicsSystem", signature: 0x
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(60, 88), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "active", kind: K::Bool, shape: S::One, offset: l(64, 96), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpPhysicsSystemWithContacts: Class = Class { name: "hkpPhysicsSystemWithContacts", signature: 0xd0fd4bbe, parent: Some(&hkpPhysicsSystem), size: l(80, 120), fields: &[
+static hkpPhysicsSystemWithContacts: Class = Class { name: "hkpPhysicsSystemWithContacts", signature: 0xd0fd4bbe, version: 0, parent: Some(&hkpPhysicsSystem), size: l(80, 120), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "rigidBodies", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpRigidBody), names: None, ignored: false },
@@ -5699,7 +5699,7 @@ static hkpPhysicsSystemWithContacts: Class = Class { name: "hkpPhysicsSystemWith
     F { name: "active", kind: K::Bool, shape: S::One, offset: l(64, 96), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "contacts", kind: K::Pointer, shape: S::Array, offset: l(68, 104), size: l(4, 8), class: Some(&hkpSerializedAgentNnEntry), names: None, ignored: false },
 ] };
-static hkpPlaneShape: Class = Class { name: "hkpPlaneShape", signature: 0xc36bbd30, parent: Some(&hkpHeightFieldShape), size: l(64, 80), fields: &[
+static hkpPlaneShape: Class = Class { name: "hkpPlaneShape", signature: 0xc36bbd30, version: 0, parent: Some(&hkpHeightFieldShape), size: l(64, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5708,7 +5708,7 @@ static hkpPlaneShape: Class = Class { name: "hkpPlaneShape", signature: 0xc36bbd
     F { name: "aabbCenter", kind: K::Vector4, shape: S::One, offset: l(32, 48), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "aabbHalfExtents", kind: K::Vector4, shape: S::One, offset: l(48, 64), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpPointToPathConstraintData: Class = Class { name: "hkpPointToPathConstraintData", signature: 0x8e7cb5da, parent: Some(&hkpConstraintData), size: l(176, 192), fields: &[
+static hkpPointToPathConstraintData: Class = Class { name: "hkpPointToPathConstraintData", signature: 0x8e7cb5da, version: 0, parent: Some(&hkpConstraintData), size: l(176, 192), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5718,17 +5718,17 @@ static hkpPointToPathConstraintData: Class = Class { name: "hkpPointToPathConstr
     F { name: "angularConstrainedDOF", kind: K::I8, shape: S::One, offset: l(32, 60), size: l(1, 1), class: None, names: Some(E(&hkpPointToPathConstraintData_OrientationConstraintType)), ignored: false },
     F { name: "transform_OS_KS", kind: K::Transform, shape: S::Fixed(2), offset: l(48, 64), size: l(64, 64), class: None, names: None, ignored: false },
 ] };
-static hkpPointToPlaneConstraintData: Class = Class { name: "hkpPointToPlaneConstraintData", signature: 0x65c56e17, parent: Some(&hkpConstraintData), size: l(176, 192), fields: &[
+static hkpPointToPlaneConstraintData: Class = Class { name: "hkpPointToPlaneConstraintData", signature: 0x65c56e17, version: 0, parent: Some(&hkpConstraintData), size: l(176, 192), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(160, 160), class: Some(&hkpPointToPlaneConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpPointToPlaneConstraintDataAtoms: Class = Class { name: "hkpPointToPlaneConstraintDataAtoms", signature: 0x749bc260, parent: None, size: l(160, 160), fields: &[
+static hkpPointToPlaneConstraintDataAtoms: Class = Class { name: "hkpPointToPlaneConstraintDataAtoms", signature: 0x749bc260, version: 0, parent: None, size: l(160, 160), fields: &[
     F { name: "transforms", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(144, 144), class: Some(&hkpSetLocalTransformsConstraintAtom), names: None, ignored: false },
     F { name: "lin", kind: K::Struct, shape: S::One, offset: l(144, 144), size: l(4, 4), class: Some(&hkpLinConstraintAtom), names: None, ignored: false },
 ] };
-static hkpPositionConstraintMotor: Class = Class { name: "hkpPositionConstraintMotor", signature: 0x748fb303, parent: Some(&hkpLimitedForceConstraintMotor), size: l(36, 48), fields: &[
+static hkpPositionConstraintMotor: Class = Class { name: "hkpPositionConstraintMotor", signature: 0x748fb303, version: 0, parent: Some(&hkpLimitedForceConstraintMotor), size: l(36, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpConstraintMotor_MotorType)), ignored: false },
@@ -5739,7 +5739,7 @@ static hkpPositionConstraintMotor: Class = Class { name: "hkpPositionConstraintM
     F { name: "proportionalRecoveryVelocity", kind: K::F32, shape: S::One, offset: l(28, 40), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "constantRecoveryVelocity", kind: K::F32, shape: S::One, offset: l(32, 44), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpPoweredChainData: Class = Class { name: "hkpPoweredChainData", signature: 0x38aeafc3, parent: Some(&hkpConstraintChainData), size: l(64, 96), fields: &[
+static hkpPoweredChainData: Class = Class { name: "hkpPoweredChainData", signature: 0x38aeafc3, version: 0, parent: Some(&hkpConstraintChainData), size: l(64, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5753,7 +5753,7 @@ static hkpPoweredChainData: Class = Class { name: "hkpPoweredChainData", signatu
     F { name: "cfmAngMul", kind: K::F32, shape: S::One, offset: l(56, 84), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "maxErrorDistance", kind: K::F32, shape: S::One, offset: l(60, 88), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpPoweredChainDataConstraintInfo: Class = Class { name: "hkpPoweredChainDataConstraintInfo", signature: 0xf88aee25, parent: None, size: l(80, 96), fields: &[
+static hkpPoweredChainDataConstraintInfo: Class = Class { name: "hkpPoweredChainDataConstraintInfo", signature: 0xf88aee25, version: 0, parent: None, size: l(80, 96), fields: &[
     F { name: "pivotInA", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "pivotInB", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "aTc", kind: K::Quaternion, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
@@ -5761,29 +5761,29 @@ static hkpPoweredChainDataConstraintInfo: Class = Class { name: "hkpPoweredChain
     F { name: "motors", kind: K::Pointer, shape: S::Fixed(3), offset: l(64, 64), size: l(4, 8), class: Some(&hkpConstraintMotor), names: None, ignored: false },
     F { name: "switchBodies", kind: K::Bool, shape: S::One, offset: l(76, 88), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpPoweredChainMapper: Class = Class { name: "hkpPoweredChainMapper", signature: 0x07a77ef5, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
+static hkpPoweredChainMapper: Class = Class { name: "hkpPoweredChainMapper", signature: 0x07a77ef5, version: 0, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "links", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(12, 16), class: Some(&hkpPoweredChainMapperLinkInfo), names: None, ignored: false },
     F { name: "targets", kind: K::Struct, shape: S::Array, offset: l(20, 32), size: l(8, 16), class: Some(&hkpPoweredChainMapperTarget), names: None, ignored: false },
     F { name: "chains", kind: K::Pointer, shape: S::Array, offset: l(32, 48), size: l(4, 8), class: Some(&hkpConstraintChainInstance), names: None, ignored: false },
 ] };
-static hkpPoweredChainMapperLinkInfo: Class = Class { name: "hkpPoweredChainMapperLinkInfo", signature: 0xcf071a1b, parent: None, size: l(12, 16), fields: &[
+static hkpPoweredChainMapperLinkInfo: Class = Class { name: "hkpPoweredChainMapperLinkInfo", signature: 0xcf071a1b, version: 0, parent: None, size: l(12, 16), fields: &[
     F { name: "firstTargetIdx", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "numTargets", kind: K::I32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "limitConstraint", kind: K::Pointer, shape: S::One, offset: l(8, 8), size: l(4, 8), class: Some(&hkpConstraintInstance), names: None, ignored: false },
 ] };
-static hkpPoweredChainMapperTarget: Class = Class { name: "hkpPoweredChainMapperTarget", signature: 0xf651c74d, parent: None, size: l(8, 16), fields: &[
+static hkpPoweredChainMapperTarget: Class = Class { name: "hkpPoweredChainMapperTarget", signature: 0xf651c74d, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "chain", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkpPoweredChainData), names: None, ignored: false },
     F { name: "infoIndex", kind: K::I32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpPrismaticConstraintData: Class = Class { name: "hkpPrismaticConstraintData", signature: 0x3996c387, parent: Some(&hkpConstraintData), size: l(208, 240), fields: &[
+static hkpPrismaticConstraintData: Class = Class { name: "hkpPrismaticConstraintData", signature: 0x3996c387, version: 0, parent: Some(&hkpConstraintData), size: l(208, 240), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(192, 208), class: Some(&hkpPrismaticConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpPrismaticConstraintDataAtoms: Class = Class { name: "hkpPrismaticConstraintDataAtoms", signature: 0x7f516137, parent: None, size: l(192, 208), fields: &[
+static hkpPrismaticConstraintDataAtoms: Class = Class { name: "hkpPrismaticConstraintDataAtoms", signature: 0x7f516137, version: 0, parent: None, size: l(192, 208), fields: &[
     F { name: "transforms", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(144, 144), class: Some(&hkpSetLocalTransformsConstraintAtom), names: None, ignored: false },
     F { name: "motor", kind: K::Struct, shape: S::One, offset: l(144, 144), size: l(16, 24), class: Some(&hkpLinMotorConstraintAtom), names: None, ignored: false },
     F { name: "friction", kind: K::Struct, shape: S::One, offset: l(160, 168), size: l(8, 8), class: Some(&hkpLinFrictionConstraintAtom), names: None, ignored: false },
@@ -5792,7 +5792,7 @@ static hkpPrismaticConstraintDataAtoms: Class = Class { name: "hkpPrismaticConst
     F { name: "lin1", kind: K::Struct, shape: S::One, offset: l(176, 184), size: l(4, 4), class: Some(&hkpLinConstraintAtom), names: None, ignored: false },
     F { name: "linLimit", kind: K::Struct, shape: S::One, offset: l(180, 188), size: l(12, 12), class: Some(&hkpLinLimitConstraintAtom), names: None, ignored: false },
 ] };
-static hkpProjectileGun: Class = Class { name: "hkpProjectileGun", signature: 0xb4f30148, parent: Some(&hkpFirstPersonGun), size: l(64, 104), fields: &[
+static hkpProjectileGun: Class = Class { name: "hkpProjectileGun", signature: 0xb4f30148, version: 0, parent: Some(&hkpFirstPersonGun), size: l(64, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: true },
@@ -5806,32 +5806,32 @@ static hkpProjectileGun: Class = Class { name: "hkpProjectileGun", signature: 0x
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(56, 88), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "destructionWorld", kind: K::Pointer, shape: S::One, offset: l(60, 96), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkpProperty: Class = Class { name: "hkpProperty", signature: 0x9ce308e9, parent: None, size: l(16, 16), fields: &[
+static hkpProperty: Class = Class { name: "hkpProperty", signature: 0x9ce308e9, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "key", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "alignmentPadding", kind: K::U32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "value", kind: K::Struct, shape: S::One, offset: l(8, 8), size: l(8, 8), class: Some(&hkpPropertyValue), names: None, ignored: false },
 ] };
-static hkpPropertyValue: Class = Class { name: "hkpPropertyValue", signature: 0xc75925aa, parent: None, size: l(8, 8), fields: &[
+static hkpPropertyValue: Class = Class { name: "hkpPropertyValue", signature: 0xc75925aa, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "data", kind: K::U64, shape: S::One, offset: l(0, 0), size: l(8, 8), class: None, names: None, ignored: false },
 ] };
-static hkpPulleyConstraintAtom: Class = Class { name: "hkpPulleyConstraintAtom", signature: 0x94a08848, parent: Some(&hkpConstraintAtom), size: l(64, 64), fields: &[
+static hkpPulleyConstraintAtom: Class = Class { name: "hkpPulleyConstraintAtom", signature: 0x94a08848, version: 0, parent: Some(&hkpConstraintAtom), size: l(64, 64), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "fixedPivotAinWorld", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "fixedPivotBinWorld", kind: K::Vector4, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "ropeLength", kind: K::F32, shape: S::One, offset: l(48, 48), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "leverageOnBodyB", kind: K::F32, shape: S::One, offset: l(52, 52), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpPulleyConstraintData: Class = Class { name: "hkpPulleyConstraintData", signature: 0x972058ed, parent: Some(&hkpConstraintData), size: l(128, 144), fields: &[
+static hkpPulleyConstraintData: Class = Class { name: "hkpPulleyConstraintData", signature: 0x972058ed, version: 0, parent: Some(&hkpConstraintData), size: l(128, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(112, 112), class: Some(&hkpPulleyConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpPulleyConstraintDataAtoms: Class = Class { name: "hkpPulleyConstraintDataAtoms", signature: 0x0b149e5a, parent: None, size: l(112, 112), fields: &[
+static hkpPulleyConstraintDataAtoms: Class = Class { name: "hkpPulleyConstraintDataAtoms", signature: 0x0b149e5a, version: 0, parent: None, size: l(112, 112), fields: &[
     F { name: "translations", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(48, 48), class: Some(&hkpSetLocalTranslationsConstraintAtom), names: None, ignored: false },
     F { name: "pulley", kind: K::Struct, shape: S::One, offset: l(48, 48), size: l(64, 64), class: Some(&hkpPulleyConstraintAtom), names: None, ignored: false },
 ] };
-static hkpRackAndPinionConstraintAtom: Class = Class { name: "hkpRackAndPinionConstraintAtom", signature: 0x30cae006, parent: Some(&hkpConstraintAtom), size: l(12, 12), fields: &[
+static hkpRackAndPinionConstraintAtom: Class = Class { name: "hkpRackAndPinionConstraintAtom", signature: 0x30cae006, version: 0, parent: Some(&hkpConstraintAtom), size: l(12, 12), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "pinionRadiusOrScrewPitch", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "isScrew", kind: K::Bool, shape: S::One, offset: l(8, 8), size: l(1, 1), class: None, names: None, ignored: false },
@@ -5839,23 +5839,23 @@ static hkpRackAndPinionConstraintAtom: Class = Class { name: "hkpRackAndPinionCo
     F { name: "memOffsetToPrevAngle", kind: K::I8, shape: S::One, offset: l(10, 10), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "memOffsetToRevolutionCounter", kind: K::I8, shape: S::One, offset: l(11, 11), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpRackAndPinionConstraintData: Class = Class { name: "hkpRackAndPinionConstraintData", signature: 0xd180ebe0, parent: Some(&hkpConstraintData), size: l(176, 192), fields: &[
+static hkpRackAndPinionConstraintData: Class = Class { name: "hkpRackAndPinionConstraintData", signature: 0xd180ebe0, version: 0, parent: Some(&hkpConstraintData), size: l(176, 192), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(160, 160), class: Some(&hkpRackAndPinionConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpRackAndPinionConstraintDataAtoms: Class = Class { name: "hkpRackAndPinionConstraintDataAtoms", signature: 0xa58a9659, parent: None, size: l(160, 160), fields: &[
+static hkpRackAndPinionConstraintDataAtoms: Class = Class { name: "hkpRackAndPinionConstraintDataAtoms", signature: 0xa58a9659, version: 0, parent: None, size: l(160, 160), fields: &[
     F { name: "transforms", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(144, 144), class: Some(&hkpSetLocalTransformsConstraintAtom), names: None, ignored: false },
     F { name: "rackAndPinion", kind: K::Struct, shape: S::One, offset: l(144, 144), size: l(12, 12), class: Some(&hkpRackAndPinionConstraintAtom), names: None, ignored: false },
 ] };
-static hkpRagdollConstraintData: Class = Class { name: "hkpRagdollConstraintData", signature: 0x8fb5dd29, parent: Some(&hkpConstraintData), size: l(352, 384), fields: &[
+static hkpRagdollConstraintData: Class = Class { name: "hkpRagdollConstraintData", signature: 0x8fb5dd29, version: 0, parent: Some(&hkpConstraintData), size: l(352, 384), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(336, 352), class: Some(&hkpRagdollConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpRagdollConstraintDataAtoms: Class = Class { name: "hkpRagdollConstraintDataAtoms", signature: 0xeed76b00, parent: None, size: l(336, 352), fields: &[
+static hkpRagdollConstraintDataAtoms: Class = Class { name: "hkpRagdollConstraintDataAtoms", signature: 0xeed76b00, version: 1, parent: None, size: l(336, 352), fields: &[
     F { name: "transforms", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(144, 144), class: Some(&hkpSetLocalTransformsConstraintAtom), names: None, ignored: false },
     F { name: "setupStabilization", kind: K::Struct, shape: S::One, offset: l(144, 144), size: l(16, 16), class: Some(&hkpSetupStabilizationAtom), names: None, ignored: false },
     F { name: "ragdollMotors", kind: K::Struct, shape: S::One, offset: l(160, 160), size: l(80, 96), class: Some(&hkpRagdollMotorConstraintAtom), names: None, ignored: false },
@@ -5865,19 +5865,19 @@ static hkpRagdollConstraintDataAtoms: Class = Class { name: "hkpRagdollConstrain
     F { name: "planesLimit", kind: K::Struct, shape: S::One, offset: l(292, 308), size: l(20, 20), class: Some(&hkpConeLimitConstraintAtom), names: None, ignored: false },
     F { name: "ballSocket", kind: K::Struct, shape: S::One, offset: l(312, 328), size: l(16, 16), class: Some(&hkpBallSocketConstraintAtom), names: None, ignored: false },
 ] };
-static hkpRagdollLimitsData: Class = Class { name: "hkpRagdollLimitsData", signature: 0xcbdb44aa, parent: Some(&hkpConstraintData), size: l(192, 208), fields: &[
+static hkpRagdollLimitsData: Class = Class { name: "hkpRagdollLimitsData", signature: 0xcbdb44aa, version: 0, parent: Some(&hkpConstraintData), size: l(192, 208), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(176, 176), class: Some(&hkpRagdollLimitsDataAtoms), names: None, ignored: false },
 ] };
-static hkpRagdollLimitsDataAtoms: Class = Class { name: "hkpRagdollLimitsDataAtoms", signature: 0x82b894c3, parent: None, size: l(176, 176), fields: &[
+static hkpRagdollLimitsDataAtoms: Class = Class { name: "hkpRagdollLimitsDataAtoms", signature: 0x82b894c3, version: 0, parent: None, size: l(176, 176), fields: &[
     F { name: "rotations", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(112, 112), class: Some(&hkpSetLocalRotationsConstraintAtom), names: None, ignored: false },
     F { name: "twistLimit", kind: K::Struct, shape: S::One, offset: l(112, 112), size: l(20, 20), class: Some(&hkpTwistLimitConstraintAtom), names: None, ignored: false },
     F { name: "coneLimit", kind: K::Struct, shape: S::One, offset: l(132, 132), size: l(20, 20), class: Some(&hkpConeLimitConstraintAtom), names: None, ignored: false },
     F { name: "planesLimit", kind: K::Struct, shape: S::One, offset: l(152, 152), size: l(20, 20), class: Some(&hkpConeLimitConstraintAtom), names: None, ignored: false },
 ] };
-static hkpRagdollMotorConstraintAtom: Class = Class { name: "hkpRagdollMotorConstraintAtom", signature: 0x71013826, parent: Some(&hkpConstraintAtom), size: l(80, 96), fields: &[
+static hkpRagdollMotorConstraintAtom: Class = Class { name: "hkpRagdollMotorConstraintAtom", signature: 0x71013826, version: 0, parent: Some(&hkpConstraintAtom), size: l(80, 96), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "isEnabled", kind: K::Bool, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "initializedOffset", kind: K::I16, shape: S::One, offset: l(4, 4), size: l(2, 2), class: None, names: None, ignored: false },
@@ -5885,22 +5885,22 @@ static hkpRagdollMotorConstraintAtom: Class = Class { name: "hkpRagdollMotorCons
     F { name: "target_bRca", kind: K::Matrix3, shape: S::One, offset: l(16, 16), size: l(48, 48), class: None, names: None, ignored: false },
     F { name: "motors", kind: K::Pointer, shape: S::Fixed(3), offset: l(64, 64), size: l(4, 8), class: Some(&hkpConstraintMotor), names: None, ignored: false },
 ] };
-static hkpRayCollidableFilter: Class = Class { name: "hkpRayCollidableFilter", signature: 0xe0708a00, parent: None, size: l(4, 8), fields: &[
+static hkpRayCollidableFilter: Class = Class { name: "hkpRayCollidableFilter", signature: 0xe0708a00, version: 0, parent: None, size: l(4, 8), fields: &[
 ] };
-static hkpRayShapeCollectionFilter: Class = Class { name: "hkpRayShapeCollectionFilter", signature: 0xe0708a00, parent: None, size: l(4, 8), fields: &[
+static hkpRayShapeCollectionFilter: Class = Class { name: "hkpRayShapeCollectionFilter", signature: 0xe0708a00, version: 0, parent: None, size: l(4, 8), fields: &[
 ] };
-static hkpRejectChassisListener: Class = Class { name: "hkpRejectChassisListener", signature: 0xc4fa16c9, parent: Some(&hkReferencedObject), size: l(16, 24), fields: &[
+static hkpRejectChassisListener: Class = Class { name: "hkpRejectChassisListener", signature: 0xc4fa16c9, version: 1, parent: Some(&hkReferencedObject), size: l(16, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "chassis", kind: K::Pointer, shape: S::One, offset: l(12, 16), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkpRemoveTerminalsMoppModifier: Class = Class { name: "hkpRemoveTerminalsMoppModifier", signature: 0x91367f03, parent: Some(&hkReferencedObject), size: l(28, 48), fields: &[
+static hkpRemoveTerminalsMoppModifier: Class = Class { name: "hkpRemoveTerminalsMoppModifier", signature: 0x91367f03, version: 0, parent: Some(&hkReferencedObject), size: l(28, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "removeInfo", kind: K::U32, shape: S::Array, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "tempShapesToRemove", kind: K::Pointer, shape: S::One, offset: l(24, 40), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkpReorientAction: Class = Class { name: "hkpReorientAction", signature: 0x2dc0ec6a, parent: Some(&hkpUnaryAction), size: l(80, 112), fields: &[
+static hkpReorientAction: Class = Class { name: "hkpReorientAction", signature: 0x2dc0ec6a, version: 0, parent: Some(&hkpUnaryAction), size: l(80, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -5913,7 +5913,7 @@ static hkpReorientAction: Class = Class { name: "hkpReorientAction", signature: 
     F { name: "strength", kind: K::F32, shape: S::One, offset: l(64, 96), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "damping", kind: K::F32, shape: S::One, offset: l(68, 100), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpRigidBody: Class = Class { name: "hkpRigidBody", signature: 0x75f8d805, parent: Some(&hkpEntity), size: l(544, 720), fields: &[
+static hkpRigidBody: Class = Class { name: "hkpRigidBody", signature: 0x75f8d805, version: 0, parent: Some(&hkpEntity), size: l(544, 720), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -5946,17 +5946,17 @@ static hkpRigidBody: Class = Class { name: "hkpRigidBody", signature: 0x75f8d805
     F { name: "extendedListeners", kind: K::Pointer, shape: S::One, offset: l(532, 696), size: l(4, 8), class: Some(&hkpEntityExtendedListeners), names: None, ignored: true },
     F { name: "npData", kind: K::U32, shape: S::One, offset: l(536, 704), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpRotationalConstraintData: Class = Class { name: "hkpRotationalConstraintData", signature: 0x74867d9e, parent: Some(&hkpConstraintData), size: l(144, 160), fields: &[
+static hkpRotationalConstraintData: Class = Class { name: "hkpRotationalConstraintData", signature: 0x74867d9e, version: 0, parent: Some(&hkpConstraintData), size: l(144, 160), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(128, 128), class: Some(&hkpRotationalConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpRotationalConstraintDataAtoms: Class = Class { name: "hkpRotationalConstraintDataAtoms", signature: 0xa0c64586, parent: None, size: l(128, 128), fields: &[
+static hkpRotationalConstraintDataAtoms: Class = Class { name: "hkpRotationalConstraintDataAtoms", signature: 0xa0c64586, version: 0, parent: None, size: l(128, 128), fields: &[
     F { name: "rotations", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(112, 112), class: Some(&hkpSetLocalRotationsConstraintAtom), names: None, ignored: false },
     F { name: "ang", kind: K::Struct, shape: S::One, offset: l(112, 112), size: l(4, 4), class: Some(&hkpAngConstraintAtom), names: None, ignored: false },
 ] };
-static hkpSampledHeightFieldShape: Class = Class { name: "hkpSampledHeightFieldShape", signature: 0x11213421, parent: Some(&hkpHeightFieldShape), size: l(96, 112), fields: &[
+static hkpSampledHeightFieldShape: Class = Class { name: "hkpSampledHeightFieldShape", signature: 0x11213421, version: 0, parent: Some(&hkpHeightFieldShape), size: l(96, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -5971,7 +5971,7 @@ static hkpSampledHeightFieldShape: Class = Class { name: "hkpSampledHeightFieldS
     F { name: "floatToIntOffsetFloorCorrected", kind: K::Vector4, shape: S::One, offset: l(64, 80), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "extents", kind: K::Vector4, shape: S::One, offset: l(80, 96), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpSerializedAgentNnEntry: Class = Class { name: "hkpSerializedAgentNnEntry", signature: 0x49ec7de3, parent: Some(&hkReferencedObject), size: l(320, 368), fields: &[
+static hkpSerializedAgentNnEntry: Class = Class { name: "hkpSerializedAgentNnEntry", signature: 0x49ec7de3, version: 0, parent: Some(&hkReferencedObject), size: l(320, 368), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "bodyA", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkpEntity), names: None, ignored: false },
@@ -5989,63 +5989,63 @@ static hkpSerializedAgentNnEntry: Class = Class { name: "hkpSerializedAgentNnEnt
     F { name: "endianCheckBuffer", kind: K::U8, shape: S::Fixed(4), offset: l(300, 352), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "version", kind: K::U32, shape: S::One, offset: l(304, 356), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpSerializedDisplayMarker: Class = Class { name: "hkpSerializedDisplayMarker", signature: 0xd7c8c54f, parent: Some(&hkReferencedObject), size: l(80, 80), fields: &[
+static hkpSerializedDisplayMarker: Class = Class { name: "hkpSerializedDisplayMarker", signature: 0xd7c8c54f, version: 0, parent: Some(&hkReferencedObject), size: l(80, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "transform", kind: K::Transform, shape: S::One, offset: l(16, 16), size: l(64, 64), class: None, names: None, ignored: false },
 ] };
-static hkpSerializedDisplayMarkerList: Class = Class { name: "hkpSerializedDisplayMarkerList", signature: 0x54785c77, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkpSerializedDisplayMarkerList: Class = Class { name: "hkpSerializedDisplayMarkerList", signature: 0x54785c77, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "markers", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpSerializedDisplayMarker), names: None, ignored: false },
 ] };
-static hkpSerializedDisplayRbTransforms: Class = Class { name: "hkpSerializedDisplayRbTransforms", signature: 0xc18650ac, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkpSerializedDisplayRbTransforms: Class = Class { name: "hkpSerializedDisplayRbTransforms", signature: 0xc18650ac, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "transforms", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(80, 80), class: Some(&hkpSerializedDisplayRbTransformsDisplayTransformPair), names: None, ignored: false },
 ] };
-static hkpSerializedDisplayRbTransformsDisplayTransformPair: Class = Class { name: "hkpSerializedDisplayRbTransformsDisplayTransformPair", signature: 0x94ac5bec, parent: None, size: l(80, 80), fields: &[
+static hkpSerializedDisplayRbTransformsDisplayTransformPair: Class = Class { name: "hkpSerializedDisplayRbTransformsDisplayTransformPair", signature: 0x94ac5bec, version: 0, parent: None, size: l(80, 80), fields: &[
     F { name: "rb", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkpRigidBody), names: None, ignored: false },
     F { name: "localToDisplay", kind: K::Transform, shape: S::One, offset: l(16, 16), size: l(64, 64), class: None, names: None, ignored: false },
 ] };
-static hkpSerializedSubTrack1nInfo: Class = Class { name: "hkpSerializedSubTrack1nInfo", signature: 0x0010155a, parent: Some(&hkpSerializedTrack1nInfo), size: l(32, 40), fields: &[
+static hkpSerializedSubTrack1nInfo: Class = Class { name: "hkpSerializedSubTrack1nInfo", signature: 0x0010155a, version: 0, parent: Some(&hkpSerializedTrack1nInfo), size: l(32, 40), fields: &[
     F { name: "sectors", kind: K::Pointer, shape: S::Array, offset: l(0, 0), size: l(4, 8), class: Some(&hkpAgent1nSector), names: None, ignored: false },
     F { name: "subTracks", kind: K::Pointer, shape: S::Array, offset: l(12, 16), size: l(4, 8), class: Some(&hkpSerializedSubTrack1nInfo), names: None, ignored: false },
     F { name: "sectorIndex", kind: K::I32, shape: S::One, offset: l(24, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "offsetInSector", kind: K::I32, shape: S::One, offset: l(28, 36), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpSerializedTrack1nInfo: Class = Class { name: "hkpSerializedTrack1nInfo", signature: 0xf12d48d9, parent: None, size: l(24, 32), fields: &[
+static hkpSerializedTrack1nInfo: Class = Class { name: "hkpSerializedTrack1nInfo", signature: 0xf12d48d9, version: 0, parent: None, size: l(24, 32), fields: &[
     F { name: "sectors", kind: K::Pointer, shape: S::Array, offset: l(0, 0), size: l(4, 8), class: Some(&hkpAgent1nSector), names: None, ignored: false },
     F { name: "subTracks", kind: K::Pointer, shape: S::Array, offset: l(12, 16), size: l(4, 8), class: Some(&hkpSerializedSubTrack1nInfo), names: None, ignored: false },
 ] };
-static hkpSetLocalRotationsConstraintAtom: Class = Class { name: "hkpSetLocalRotationsConstraintAtom", signature: 0x0f81db8e, parent: Some(&hkpConstraintAtom), size: l(112, 112), fields: &[
+static hkpSetLocalRotationsConstraintAtom: Class = Class { name: "hkpSetLocalRotationsConstraintAtom", signature: 0x0f81db8e, version: 0, parent: Some(&hkpConstraintAtom), size: l(112, 112), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "rotationA", kind: K::Rotation, shape: S::One, offset: l(16, 16), size: l(48, 48), class: None, names: None, ignored: false },
     F { name: "rotationB", kind: K::Rotation, shape: S::One, offset: l(64, 64), size: l(48, 48), class: None, names: None, ignored: false },
 ] };
-static hkpSetLocalTransformsConstraintAtom: Class = Class { name: "hkpSetLocalTransformsConstraintAtom", signature: 0x6e2a5198, parent: Some(&hkpConstraintAtom), size: l(144, 144), fields: &[
+static hkpSetLocalTransformsConstraintAtom: Class = Class { name: "hkpSetLocalTransformsConstraintAtom", signature: 0x6e2a5198, version: 0, parent: Some(&hkpConstraintAtom), size: l(144, 144), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "transformA", kind: K::Transform, shape: S::One, offset: l(16, 16), size: l(64, 64), class: None, names: None, ignored: false },
     F { name: "transformB", kind: K::Transform, shape: S::One, offset: l(80, 80), size: l(64, 64), class: None, names: None, ignored: false },
 ] };
-static hkpSetLocalTranslationsConstraintAtom: Class = Class { name: "hkpSetLocalTranslationsConstraintAtom", signature: 0x5cbfcf4a, parent: Some(&hkpConstraintAtom), size: l(48, 48), fields: &[
+static hkpSetLocalTranslationsConstraintAtom: Class = Class { name: "hkpSetLocalTranslationsConstraintAtom", signature: 0x5cbfcf4a, version: 0, parent: Some(&hkpConstraintAtom), size: l(48, 48), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "translationA", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "translationB", kind: K::Vector4, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpSetupStabilizationAtom: Class = Class { name: "hkpSetupStabilizationAtom", signature: 0xf05d137e, parent: Some(&hkpConstraintAtom), size: l(16, 16), fields: &[
+static hkpSetupStabilizationAtom: Class = Class { name: "hkpSetupStabilizationAtom", signature: 0xf05d137e, version: 1, parent: Some(&hkpConstraintAtom), size: l(16, 16), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "enabled", kind: K::Bool, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "maxAngle", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "padding", kind: K::U8, shape: S::Fixed(8), offset: l(8, 8), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpShape: Class = Class { name: "hkpShape", signature: 0x666490a1, parent: Some(&hkReferencedObject), size: l(16, 32), fields: &[
+static hkpShape: Class = Class { name: "hkpShape", signature: 0x666490a1, version: 0, parent: Some(&hkReferencedObject), size: l(16, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U32, shape: S::One, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpShapeCollection: Class = Class { name: "hkpShapeCollection", signature: 0xe8c3991d, parent: Some(&hkpShape), size: l(24, 48), fields: &[
+static hkpShapeCollection: Class = Class { name: "hkpShapeCollection", signature: 0xe8c3991d, version: 0, parent: Some(&hkpShape), size: l(24, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6053,11 +6053,11 @@ static hkpShapeCollection: Class = Class { name: "hkpShapeCollection", signature
     F { name: "disableWelding", kind: K::Bool, shape: S::One, offset: l(20, 40), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "collectionType", kind: K::U8, shape: S::One, offset: l(21, 41), size: l(1, 1), class: None, names: Some(E(&hkpShapeCollection_CollectionType)), ignored: false },
 ] };
-static hkpShapeCollectionFilter: Class = Class { name: "hkpShapeCollectionFilter", signature: 0xe0708a00, parent: None, size: l(4, 8), fields: &[
+static hkpShapeCollectionFilter: Class = Class { name: "hkpShapeCollectionFilter", signature: 0xe0708a00, version: 0, parent: None, size: l(4, 8), fields: &[
 ] };
-static hkpShapeContainer: Class = Class { name: "hkpShapeContainer", signature: 0xe0708a00, parent: None, size: l(4, 8), fields: &[
+static hkpShapeContainer: Class = Class { name: "hkpShapeContainer", signature: 0xe0708a00, version: 0, parent: None, size: l(4, 8), fields: &[
 ] };
-static hkpShapeInfo: Class = Class { name: "hkpShapeInfo", signature: 0xea7f1d08, parent: Some(&hkReferencedObject), size: l(112, 128), fields: &[
+static hkpShapeInfo: Class = Class { name: "hkpShapeInfo", signature: 0xea7f1d08, version: 0, parent: Some(&hkReferencedObject), size: l(112, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "shape", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkpShape), names: None, ignored: false },
@@ -6067,11 +6067,11 @@ static hkpShapeInfo: Class = Class { name: "hkpShapeInfo", signature: 0xea7f1d08
     F { name: "childTransforms", kind: K::Transform, shape: S::Array, offset: l(28, 48), size: l(64, 64), class: None, names: None, ignored: false },
     F { name: "transform", kind: K::Transform, shape: S::One, offset: l(48, 64), size: l(64, 64), class: None, names: None, ignored: false },
 ] };
-static hkpShapeModifier: Class = Class { name: "hkpShapeModifier", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpShapeModifier: Class = Class { name: "hkpShapeModifier", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpShapePhantom: Class = Class { name: "hkpShapePhantom", signature: 0xcb22fbcd, parent: Some(&hkpPhantom), size: l(352, 416), fields: &[
+static hkpShapePhantom: Class = Class { name: "hkpShapePhantom", signature: 0xcb22fbcd, version: 0, parent: Some(&hkpPhantom), size: l(352, 416), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -6085,7 +6085,7 @@ static hkpShapePhantom: Class = Class { name: "hkpShapePhantom", signature: 0xcb
     F { name: "phantomListeners", kind: K::Pointer, shape: S::Array, offset: l(152, 224), size: l(4, 8), class: None, names: None, ignored: true },
     F { name: "motionState", kind: K::Struct, shape: S::One, offset: l(176, 240), size: l(176, 176), class: Some(&hkMotionState), names: None, ignored: false },
 ] };
-static hkpSimpleContactConstraintAtom: Class = Class { name: "hkpSimpleContactConstraintAtom", signature: 0x920df11a, parent: Some(&hkpConstraintAtom), size: l(48, 48), fields: &[
+static hkpSimpleContactConstraintAtom: Class = Class { name: "hkpSimpleContactConstraintAtom", signature: 0x920df11a, version: 0, parent: Some(&hkpConstraintAtom), size: l(48, 48), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "sizeOfAllAtoms", kind: K::U16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "numContactPoints", kind: K::U16, shape: S::One, offset: l(4, 4), size: l(2, 2), class: None, names: None, ignored: false },
@@ -6096,7 +6096,7 @@ static hkpSimpleContactConstraintAtom: Class = Class { name: "hkpSimpleContactCo
     F { name: "maxNumContactPoints", kind: K::U16, shape: S::One, offset: l(12, 12), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "info", kind: K::Struct, shape: S::One, offset: l(16, 16), size: l(32, 32), class: Some(&hkpSimpleContactConstraintDataInfo), names: None, ignored: false },
 ] };
-static hkpSimpleContactConstraintDataInfo: Class = Class { name: "hkpSimpleContactConstraintDataInfo", signature: 0xb59d1734, parent: None, size: l(32, 32), fields: &[
+static hkpSimpleContactConstraintDataInfo: Class = Class { name: "hkpSimpleContactConstraintDataInfo", signature: 0xb59d1734, version: 1, parent: None, size: l(32, 32), fields: &[
     F { name: "flags", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "index", kind: K::U16, shape: S::One, offset: l(2, 2), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "internalData0", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6104,7 +6104,7 @@ static hkpSimpleContactConstraintDataInfo: Class = Class { name: "hkpSimpleConta
     F { name: "internalData1", kind: K::Half, shape: S::One, offset: l(10, 10), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "data", kind: K::U32, shape: S::Fixed(5), offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpSimpleMeshShape: Class = Class { name: "hkpSimpleMeshShape", signature: 0x16b3c811, parent: Some(&hkpShapeCollection), size: l(68, 104), fields: &[
+static hkpSimpleMeshShape: Class = Class { name: "hkpSimpleMeshShape", signature: 0x16b3c811, version: 0, parent: Some(&hkpShapeCollection), size: l(68, 104), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6117,13 +6117,13 @@ static hkpSimpleMeshShape: Class = Class { name: "hkpSimpleMeshShape", signature
     F { name: "radius", kind: K::F32, shape: S::One, offset: l(60, 96), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "weldingType", kind: K::U8, shape: S::One, offset: l(64, 100), size: l(1, 1), class: None, names: Some(E(&hkpWeldingUtility_WeldingType)), ignored: false },
 ] };
-static hkpSimpleMeshShapeTriangle: Class = Class { name: "hkpSimpleMeshShapeTriangle", signature: 0xd38738c1, parent: None, size: l(16, 16), fields: &[
+static hkpSimpleMeshShapeTriangle: Class = Class { name: "hkpSimpleMeshShapeTriangle", signature: 0xd38738c1, version: 0, parent: None, size: l(16, 16), fields: &[
     F { name: "a", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "b", kind: K::I32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "c", kind: K::I32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "weldingInfo", kind: K::U16, shape: S::One, offset: l(12, 12), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpSimpleShapePhantom: Class = Class { name: "hkpSimpleShapePhantom", signature: 0x32a2a8a8, parent: Some(&hkpShapePhantom), size: l(368, 448), fields: &[
+static hkpSimpleShapePhantom: Class = Class { name: "hkpSimpleShapePhantom", signature: 0x32a2a8a8, version: 0, parent: Some(&hkpShapePhantom), size: l(368, 448), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -6139,10 +6139,10 @@ static hkpSimpleShapePhantom: Class = Class { name: "hkpSimpleShapePhantom", sig
     F { name: "collisionDetails", kind: K::Struct, shape: S::Array, offset: l(352, 416), size: l(4, 8), class: Some(&hkpSimpleShapePhantomCollisionDetail), names: None, ignored: true },
     F { name: "orderDirty", kind: K::Bool, shape: S::One, offset: l(364, 432), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkpSimpleShapePhantomCollisionDetail: Class = Class { name: "hkpSimpleShapePhantomCollisionDetail", signature: 0x98bfa6ce, parent: None, size: l(4, 8), fields: &[
+static hkpSimpleShapePhantomCollisionDetail: Class = Class { name: "hkpSimpleShapePhantomCollisionDetail", signature: 0x98bfa6ce, version: 0, parent: None, size: l(4, 8), fields: &[
     F { name: "collidable", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkpCollidable), names: None, ignored: false },
 ] };
-static hkpSimulation: Class = Class { name: "hkpSimulation", signature: 0x97aba922, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
+static hkpSimulation: Class = Class { name: "hkpSimulation", signature: 0x97aba922, version: 0, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "determinismCheckFrameCounter", kind: K::U32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6155,10 +6155,10 @@ static hkpSimulation: Class = Class { name: "hkpSimulation", signature: 0x97aba9
     F { name: "frameMarkerPsiSnap", kind: K::F32, shape: S::One, offset: l(36, 52), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "previousStepResult", kind: K::U32, shape: S::One, offset: l(40, 56), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpSingleShapeContainer: Class = Class { name: "hkpSingleShapeContainer", signature: 0x73aa1d38, parent: Some(&hkpShapeContainer), size: l(8, 16), fields: &[
+static hkpSingleShapeContainer: Class = Class { name: "hkpSingleShapeContainer", signature: 0x73aa1d38, version: 0, parent: Some(&hkpShapeContainer), size: l(8, 16), fields: &[
     F { name: "childShape", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkpShape), names: None, ignored: false },
 ] };
-static hkpSoftContactModifierConstraintAtom: Class = Class { name: "hkpSoftContactModifierConstraintAtom", signature: 0xecb34e27, parent: Some(&hkpModifierConstraintAtom), size: l(48, 64), fields: &[
+static hkpSoftContactModifierConstraintAtom: Class = Class { name: "hkpSoftContactModifierConstraintAtom", signature: 0xecb34e27, version: 0, parent: Some(&hkpModifierConstraintAtom), size: l(48, 64), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "modifierAtomSize", kind: K::U16, shape: S::One, offset: l(16, 16), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "childSize", kind: K::U16, shape: S::One, offset: l(18, 18), size: l(2, 2), class: None, names: None, ignored: false },
@@ -6167,7 +6167,7 @@ static hkpSoftContactModifierConstraintAtom: Class = Class { name: "hkpSoftConta
     F { name: "tau", kind: K::F32, shape: S::One, offset: l(32, 48), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "maxAcceleration", kind: K::F32, shape: S::One, offset: l(36, 52), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpSphereMotion: Class = Class { name: "hkpSphereMotion", signature: 0xbafa2bb7, parent: Some(&hkpMotion), size: l(288, 320), fields: &[
+static hkpSphereMotion: Class = Class { name: "hkpSphereMotion", signature: 0xbafa2bb7, version: 0, parent: Some(&hkpMotion), size: l(288, 320), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpMotion_MotionType)), ignored: false },
@@ -6183,13 +6183,13 @@ static hkpSphereMotion: Class = Class { name: "hkpSphereMotion", signature: 0xba
     F { name: "savedQualityTypeIndex", kind: K::U16, shape: S::One, offset: l(284, 304), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "gravityFactor", kind: K::Half, shape: S::One, offset: l(286, 306), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpSphereRepShape: Class = Class { name: "hkpSphereRepShape", signature: 0xe7eca7eb, parent: Some(&hkpShape), size: l(16, 32), fields: &[
+static hkpSphereRepShape: Class = Class { name: "hkpSphereRepShape", signature: 0xe7eca7eb, version: 0, parent: Some(&hkpShape), size: l(16, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U32, shape: S::One, offset: l(12, 24), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpSphereShape: Class = Class { name: "hkpSphereShape", signature: 0x0795d9fa, parent: Some(&hkpConvexShape), size: l(32, 56), fields: &[
+static hkpSphereShape: Class = Class { name: "hkpSphereShape", signature: 0x0795d9fa, version: 0, parent: Some(&hkpConvexShape), size: l(32, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6197,7 +6197,7 @@ static hkpSphereShape: Class = Class { name: "hkpSphereShape", signature: 0x0795
     F { name: "radius", kind: K::F32, shape: S::One, offset: l(16, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "pad16", kind: K::U32, shape: S::Fixed(3), offset: l(20, 40), size: l(4, 4), class: None, names: None, ignored: true },
 ] };
-static hkpSpringAction: Class = Class { name: "hkpSpringAction", signature: 0x88fc09fa, parent: Some(&hkpBinaryAction), size: l(96, 128), fields: &[
+static hkpSpringAction: Class = Class { name: "hkpSpringAction", signature: 0x88fc09fa, version: 0, parent: Some(&hkpBinaryAction), size: l(96, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -6215,7 +6215,7 @@ static hkpSpringAction: Class = Class { name: "hkpSpringAction", signature: 0x88
     F { name: "onCompression", kind: K::Bool, shape: S::One, offset: l(92, 124), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "onExtension", kind: K::Bool, shape: S::One, offset: l(93, 125), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpSpringDamperConstraintMotor: Class = Class { name: "hkpSpringDamperConstraintMotor", signature: 0x7ead26f6, parent: Some(&hkpLimitedForceConstraintMotor), size: l(28, 40), fields: &[
+static hkpSpringDamperConstraintMotor: Class = Class { name: "hkpSpringDamperConstraintMotor", signature: 0x7ead26f6, version: 0, parent: Some(&hkpLimitedForceConstraintMotor), size: l(28, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpConstraintMotor_MotorType)), ignored: false },
@@ -6224,7 +6224,7 @@ static hkpSpringDamperConstraintMotor: Class = Class { name: "hkpSpringDamperCon
     F { name: "springConstant", kind: K::F32, shape: S::One, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "springDamping", kind: K::F32, shape: S::One, offset: l(24, 36), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpStiffSpringChainData: Class = Class { name: "hkpStiffSpringChainData", signature: 0xf170356b, parent: Some(&hkpConstraintChainData), size: l(48, 80), fields: &[
+static hkpStiffSpringChainData: Class = Class { name: "hkpStiffSpringChainData", signature: 0xf170356b, version: 0, parent: Some(&hkpConstraintChainData), size: l(48, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6234,26 +6234,26 @@ static hkpStiffSpringChainData: Class = Class { name: "hkpStiffSpringChainData",
     F { name: "damping", kind: K::F32, shape: S::One, offset: l(40, 68), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "cfm", kind: K::F32, shape: S::One, offset: l(44, 72), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpStiffSpringChainDataConstraintInfo: Class = Class { name: "hkpStiffSpringChainDataConstraintInfo", signature: 0xc624a180, parent: None, size: l(48, 48), fields: &[
+static hkpStiffSpringChainDataConstraintInfo: Class = Class { name: "hkpStiffSpringChainDataConstraintInfo", signature: 0xc624a180, version: 0, parent: None, size: l(48, 48), fields: &[
     F { name: "pivotInA", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "pivotInB", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "springLength", kind: K::F32, shape: S::One, offset: l(32, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpStiffSpringConstraintAtom: Class = Class { name: "hkpStiffSpringConstraintAtom", signature: 0x6c128096, parent: Some(&hkpConstraintAtom), size: l(8, 8), fields: &[
+static hkpStiffSpringConstraintAtom: Class = Class { name: "hkpStiffSpringConstraintAtom", signature: 0x6c128096, version: 0, parent: Some(&hkpConstraintAtom), size: l(8, 8), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "length", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpStiffSpringConstraintData: Class = Class { name: "hkpStiffSpringConstraintData", signature: 0xb98f66f4, parent: Some(&hkpConstraintData), size: l(80, 96), fields: &[
+static hkpStiffSpringConstraintData: Class = Class { name: "hkpStiffSpringConstraintData", signature: 0xb98f66f4, version: 0, parent: Some(&hkpConstraintData), size: l(80, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "atoms", kind: K::Struct, shape: S::One, offset: l(16, 32), size: l(64, 64), class: Some(&hkpStiffSpringConstraintDataAtoms), names: None, ignored: false },
 ] };
-static hkpStiffSpringConstraintDataAtoms: Class = Class { name: "hkpStiffSpringConstraintDataAtoms", signature: 0x207eb376, parent: None, size: l(64, 64), fields: &[
+static hkpStiffSpringConstraintDataAtoms: Class = Class { name: "hkpStiffSpringConstraintDataAtoms", signature: 0x207eb376, version: 0, parent: None, size: l(64, 64), fields: &[
     F { name: "pivots", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(48, 48), class: Some(&hkpSetLocalTranslationsConstraintAtom), names: None, ignored: false },
     F { name: "spring", kind: K::Struct, shape: S::One, offset: l(48, 48), size: l(8, 8), class: Some(&hkpStiffSpringConstraintAtom), names: None, ignored: false },
 ] };
-static hkpStorageExtendedMeshShape: Class = Class { name: "hkpStorageExtendedMeshShape", signature: 0xb469efbc, parent: Some(&hkpExtendedMeshShape), size: l(272, 368), fields: &[
+static hkpStorageExtendedMeshShape: Class = Class { name: "hkpStorageExtendedMeshShape", signature: 0xb469efbc, version: 0, parent: Some(&hkpExtendedMeshShape), size: l(272, 368), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6276,13 +6276,13 @@ static hkpStorageExtendedMeshShape: Class = Class { name: "hkpStorageExtendedMes
     F { name: "meshstorage", kind: K::Pointer, shape: S::Array, offset: l(240, 336), size: l(4, 8), class: Some(&hkpStorageExtendedMeshShapeMeshSubpartStorage), names: None, ignored: false },
     F { name: "shapestorage", kind: K::Pointer, shape: S::Array, offset: l(252, 352), size: l(4, 8), class: Some(&hkpStorageExtendedMeshShapeShapeSubpartStorage), names: None, ignored: false },
 ] };
-static hkpStorageExtendedMeshShapeMaterial: Class = Class { name: "hkpStorageExtendedMeshShapeMaterial", signature: 0x2ca3e906, parent: Some(&hkpMeshMaterial), size: l(12, 16), fields: &[
+static hkpStorageExtendedMeshShapeMaterial: Class = Class { name: "hkpStorageExtendedMeshShapeMaterial", signature: 0x2ca3e906, version: 1, parent: Some(&hkpMeshMaterial), size: l(12, 16), fields: &[
     F { name: "filterInfo", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "restitution", kind: K::Half, shape: S::One, offset: l(4, 4), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "friction", kind: K::Half, shape: S::One, offset: l(6, 6), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 8), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkpStorageExtendedMeshShapeMeshSubpartStorage: Class = Class { name: "hkpStorageExtendedMeshShapeMeshSubpartStorage", signature: 0x5aad4de6, parent: Some(&hkReferencedObject), size: l(104, 144), fields: &[
+static hkpStorageExtendedMeshShapeMeshSubpartStorage: Class = Class { name: "hkpStorageExtendedMeshShapeMeshSubpartStorage", signature: 0x5aad4de6, version: 3, parent: Some(&hkReferencedObject), size: l(104, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "vertices", kind: K::Vector4, shape: S::Array, offset: l(8, 16), size: l(16, 16), class: None, names: None, ignored: false },
@@ -6294,14 +6294,14 @@ static hkpStorageExtendedMeshShapeMeshSubpartStorage: Class = Class { name: "hkp
     F { name: "namedMaterials", kind: K::Struct, shape: S::Array, offset: l(80, 112), size: l(8, 16), class: Some(&hkpNamedMeshMaterial), names: None, ignored: false },
     F { name: "materialIndices16", kind: K::U16, shape: S::Array, offset: l(92, 128), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpStorageExtendedMeshShapeShapeSubpartStorage: Class = Class { name: "hkpStorageExtendedMeshShapeShapeSubpartStorage", signature: 0x3f7d804c, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
+static hkpStorageExtendedMeshShapeShapeSubpartStorage: Class = Class { name: "hkpStorageExtendedMeshShapeShapeSubpartStorage", signature: 0x3f7d804c, version: 2, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "materialIndices", kind: K::U8, shape: S::Array, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "materials", kind: K::Struct, shape: S::Array, offset: l(20, 32), size: l(12, 16), class: Some(&hkpStorageExtendedMeshShapeMaterial), names: None, ignored: false },
     F { name: "materialIndices16", kind: K::U16, shape: S::Array, offset: l(32, 48), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpStorageMeshShape: Class = Class { name: "hkpStorageMeshShape", signature: 0xbefd8b39, parent: Some(&hkpMeshShape), size: l(112, 144), fields: &[
+static hkpStorageMeshShape: Class = Class { name: "hkpStorageMeshShape", signature: 0xbefd8b39, version: 0, parent: Some(&hkpMeshShape), size: l(112, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6317,7 +6317,7 @@ static hkpStorageMeshShape: Class = Class { name: "hkpStorageMeshShape", signatu
     F { name: "pad", kind: K::I32, shape: S::Fixed(3), offset: l(84, 112), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "storage", kind: K::Pointer, shape: S::Array, offset: l(96, 128), size: l(4, 8), class: Some(&hkpStorageMeshShapeSubpartStorage), names: None, ignored: false },
 ] };
-static hkpStorageMeshShapeSubpartStorage: Class = Class { name: "hkpStorageMeshShapeSubpartStorage", signature: 0x0bf27438, parent: Some(&hkReferencedObject), size: l(80, 112), fields: &[
+static hkpStorageMeshShapeSubpartStorage: Class = Class { name: "hkpStorageMeshShapeSubpartStorage", signature: 0x0bf27438, version: 0, parent: Some(&hkReferencedObject), size: l(80, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "vertices", kind: K::F32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6327,7 +6327,7 @@ static hkpStorageMeshShapeSubpartStorage: Class = Class { name: "hkpStorageMeshS
     F { name: "materials", kind: K::U32, shape: S::Array, offset: l(56, 80), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "materialIndices16", kind: K::U16, shape: S::Array, offset: l(68, 96), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpStorageSampledHeightFieldShape: Class = Class { name: "hkpStorageSampledHeightFieldShape", signature: 0x15ff414b, parent: Some(&hkpSampledHeightFieldShape), size: l(112, 144), fields: &[
+static hkpStorageSampledHeightFieldShape: Class = Class { name: "hkpStorageSampledHeightFieldShape", signature: 0x15ff414b, version: 0, parent: Some(&hkpSampledHeightFieldShape), size: l(112, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6344,7 +6344,7 @@ static hkpStorageSampledHeightFieldShape: Class = Class { name: "hkpStorageSampl
     F { name: "storage", kind: K::F32, shape: S::Array, offset: l(96, 112), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "triangleFlip", kind: K::Bool, shape: S::One, offset: l(108, 128), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpThinBoxMotion: Class = Class { name: "hkpThinBoxMotion", signature: 0x64abf85c, parent: Some(&hkpBoxMotion), size: l(288, 320), fields: &[
+static hkpThinBoxMotion: Class = Class { name: "hkpThinBoxMotion", signature: 0x64abf85c, version: 0, parent: Some(&hkpBoxMotion), size: l(288, 320), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpMotion_MotionType)), ignored: false },
@@ -6360,7 +6360,7 @@ static hkpThinBoxMotion: Class = Class { name: "hkpThinBoxMotion", signature: 0x
     F { name: "savedQualityTypeIndex", kind: K::U16, shape: S::One, offset: l(284, 304), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "gravityFactor", kind: K::Half, shape: S::One, offset: l(286, 306), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpTransformShape: Class = Class { name: "hkpTransformShape", signature: 0x787ef513, parent: Some(&hkpShape), size: l(112, 144), fields: &[
+static hkpTransformShape: Class = Class { name: "hkpTransformShape", signature: 0x787ef513, version: 0, parent: Some(&hkpShape), size: l(112, 144), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6370,7 +6370,7 @@ static hkpTransformShape: Class = Class { name: "hkpTransformShape", signature: 
     F { name: "rotation", kind: K::Quaternion, shape: S::One, offset: l(32, 64), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "transform", kind: K::Transform, shape: S::One, offset: l(48, 80), size: l(64, 64), class: None, names: None, ignored: false },
 ] };
-static hkpTriSampledHeightFieldBvTreeShape: Class = Class { name: "hkpTriSampledHeightFieldBvTreeShape", signature: 0x58e1e585, parent: Some(&hkpBvTreeShape), size: l(48, 80), fields: &[
+static hkpTriSampledHeightFieldBvTreeShape: Class = Class { name: "hkpTriSampledHeightFieldBvTreeShape", signature: 0x58e1e585, version: 0, parent: Some(&hkpBvTreeShape), size: l(48, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6381,7 +6381,7 @@ static hkpTriSampledHeightFieldBvTreeShape: Class = Class { name: "hkpTriSampled
     F { name: "wantAabbRejectionTest", kind: K::Bool, shape: S::One, offset: l(32, 60), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "padding", kind: K::U8, shape: S::Fixed(12), offset: l(33, 61), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpTriSampledHeightFieldCollection: Class = Class { name: "hkpTriSampledHeightFieldCollection", signature: 0xc291ddde, parent: Some(&hkpShapeCollection), size: l(64, 96), fields: &[
+static hkpTriSampledHeightFieldCollection: Class = Class { name: "hkpTriSampledHeightFieldCollection", signature: 0xc291ddde, version: 0, parent: Some(&hkpShapeCollection), size: l(64, 96), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6394,7 +6394,7 @@ static hkpTriSampledHeightFieldCollection: Class = Class { name: "hkpTriSampledH
     F { name: "weldingInfo", kind: K::U16, shape: S::Array, offset: l(36, 64), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "triangleExtrusion", kind: K::Vector4, shape: S::One, offset: l(48, 80), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpTriangleShape: Class = Class { name: "hkpTriangleShape", signature: 0x95ad1a25, parent: Some(&hkpConvexShape), size: l(96, 112), fields: &[
+static hkpTriangleShape: Class = Class { name: "hkpTriangleShape", signature: 0x95ad1a25, version: 0, parent: Some(&hkpConvexShape), size: l(96, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6408,7 +6408,7 @@ static hkpTriangleShape: Class = Class { name: "hkpTriangleShape", signature: 0x
     F { name: "vertexC", kind: K::Vector4, shape: S::One, offset: l(64, 80), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "extrusion", kind: K::Vector4, shape: S::One, offset: l(80, 96), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpTriggerVolume: Class = Class { name: "hkpTriggerVolume", signature: 0xa29a8d1a, parent: Some(&hkReferencedObject), size: l(52, 88), fields: &[
+static hkpTriggerVolume: Class = Class { name: "hkpTriggerVolume", signature: 0xa29a8d1a, version: 0, parent: Some(&hkReferencedObject), size: l(52, 88), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "overlappingBodies", kind: K::Pointer, shape: S::Array, offset: l(20, 40), size: l(4, 8), class: Some(&hkpRigidBody), names: None, ignored: false },
@@ -6416,12 +6416,12 @@ static hkpTriggerVolume: Class = Class { name: "hkpTriggerVolume", signature: 0x
     F { name: "triggerBody", kind: K::Pointer, shape: S::One, offset: l(44, 72), size: l(4, 8), class: Some(&hkpRigidBody), names: None, ignored: false },
     F { name: "sequenceNumber", kind: K::U32, shape: S::One, offset: l(48, 80), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpTriggerVolumeEventInfo: Class = Class { name: "hkpTriggerVolumeEventInfo", signature: 0xeb60f431, parent: None, size: l(16, 24), fields: &[
+static hkpTriggerVolumeEventInfo: Class = Class { name: "hkpTriggerVolumeEventInfo", signature: 0xeb60f431, version: 0, parent: None, size: l(16, 24), fields: &[
     F { name: "sortValue", kind: K::U64, shape: S::One, offset: l(0, 0), size: l(8, 8), class: None, names: None, ignored: false },
     F { name: "body", kind: K::Pointer, shape: S::One, offset: l(8, 8), size: l(4, 8), class: Some(&hkpRigidBody), names: None, ignored: false },
     F { name: "operation", kind: K::I32, shape: S::One, offset: l(12, 16), size: l(4, 4), class: None, names: Some(E(&hkpTriggerVolume_Operation)), ignored: false },
 ] };
-static hkpTwistLimitConstraintAtom: Class = Class { name: "hkpTwistLimitConstraintAtom", signature: 0x7c9b1052, parent: Some(&hkpConstraintAtom), size: l(20, 20), fields: &[
+static hkpTwistLimitConstraintAtom: Class = Class { name: "hkpTwistLimitConstraintAtom", signature: 0x7c9b1052, version: 0, parent: Some(&hkpConstraintAtom), size: l(20, 20), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "isEnabled", kind: K::U8, shape: S::One, offset: l(2, 2), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "twistAxis", kind: K::U8, shape: S::One, offset: l(3, 3), size: l(1, 1), class: None, names: None, ignored: false },
@@ -6430,32 +6430,32 @@ static hkpTwistLimitConstraintAtom: Class = Class { name: "hkpTwistLimitConstrai
     F { name: "maxAngle", kind: K::F32, shape: S::One, offset: l(12, 12), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "angularLimitsTauFactor", kind: K::F32, shape: S::One, offset: l(16, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpTypedBroadPhaseHandle: Class = Class { name: "hkpTypedBroadPhaseHandle", signature: 0xf4b0f799, parent: Some(&hkpBroadPhaseHandle), size: l(12, 12), fields: &[
+static hkpTypedBroadPhaseHandle: Class = Class { name: "hkpTypedBroadPhaseHandle", signature: 0xf4b0f799, version: 0, parent: Some(&hkpBroadPhaseHandle), size: l(12, 12), fields: &[
     F { name: "id", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(4, 4), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "ownerOffset", kind: K::I8, shape: S::One, offset: l(5, 5), size: l(1, 1), class: None, names: None, ignored: true },
     F { name: "objectQualityType", kind: K::I8, shape: S::One, offset: l(6, 6), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "collisionFilterInfo", kind: K::U32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpTyremarkPoint: Class = Class { name: "hkpTyremarkPoint", signature: 0x6bb7c5e8, parent: None, size: l(32, 32), fields: &[
+static hkpTyremarkPoint: Class = Class { name: "hkpTyremarkPoint", signature: 0x6bb7c5e8, version: 0, parent: None, size: l(32, 32), fields: &[
     F { name: "pointLeft", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "pointRight", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpTyremarksInfo: Class = Class { name: "hkpTyremarksInfo", signature: 0x3d0433d6, parent: Some(&hkReferencedObject), size: l(28, 40), fields: &[
+static hkpTyremarksInfo: Class = Class { name: "hkpTyremarksInfo", signature: 0x3d0433d6, version: 0, parent: Some(&hkReferencedObject), size: l(28, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "minTyremarkEnergy", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "maxTyremarkEnergy", kind: K::F32, shape: S::One, offset: l(12, 20), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "tyremarksWheel", kind: K::Pointer, shape: S::Array, offset: l(16, 24), size: l(4, 8), class: Some(&hkpTyremarksWheel), names: None, ignored: false },
 ] };
-static hkpTyremarksWheel: Class = Class { name: "hkpTyremarksWheel", signature: 0x1eaef041, parent: Some(&hkReferencedObject), size: l(28, 40), fields: &[
+static hkpTyremarksWheel: Class = Class { name: "hkpTyremarksWheel", signature: 0x1eaef041, version: 0, parent: Some(&hkReferencedObject), size: l(28, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "currentPosition", kind: K::I32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "numPoints", kind: K::I32, shape: S::One, offset: l(12, 20), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "tyremarkPoints", kind: K::Struct, shape: S::Array, offset: l(16, 24), size: l(32, 32), class: Some(&hkpTyremarkPoint), names: None, ignored: false },
 ] };
-static hkpUnaryAction: Class = Class { name: "hkpUnaryAction", signature: 0x895532c0, parent: Some(&hkpAction), size: l(28, 56), fields: &[
+static hkpUnaryAction: Class = Class { name: "hkpUnaryAction", signature: 0x895532c0, version: 0, parent: Some(&hkpAction), size: l(28, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -6464,21 +6464,21 @@ static hkpUnaryAction: Class = Class { name: "hkpUnaryAction", signature: 0x8955
     F { name: "name", kind: K::String, shape: S::One, offset: l(20, 40), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "entity", kind: K::Pointer, shape: S::One, offset: l(24, 48), size: l(4, 8), class: Some(&hkpEntity), names: None, ignored: false },
 ] };
-static hkpVehicleAerodynamics: Class = Class { name: "hkpVehicleAerodynamics", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpVehicleAerodynamics: Class = Class { name: "hkpVehicleAerodynamics", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpVehicleBrake: Class = Class { name: "hkpVehicleBrake", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpVehicleBrake: Class = Class { name: "hkpVehicleBrake", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpVehicleCastBatchingManager: Class = Class { name: "hkpVehicleCastBatchingManager", signature: 0x053340a9, parent: Some(&hkpVehicleManager), size: l(24, 40), fields: &[
+static hkpVehicleCastBatchingManager: Class = Class { name: "hkpVehicleCastBatchingManager", signature: 0x053340a9, version: 0, parent: Some(&hkpVehicleManager), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "registeredVehicles", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpVehicleInstance), names: None, ignored: false },
     F { name: "totalNumWheels", kind: K::U16, shape: S::One, offset: l(20, 32), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleData: Class = Class { name: "hkpVehicleData", signature: 0x173feb43, parent: Some(&hkReferencedObject), size: l(416, 416), fields: &[
+static hkpVehicleData: Class = Class { name: "hkpVehicleData", signature: 0x173feb43, version: 1, parent: Some(&hkReferencedObject), size: l(416, 416), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "gravity", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
@@ -6501,7 +6501,7 @@ static hkpVehicleData: Class = Class { name: "hkpVehicleData", signature: 0x173f
     F { name: "chassisFrictionInertiaInvDiag", kind: K::Vector4, shape: S::One, offset: l(384, 384), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "alreadyInitialised", kind: K::Bool, shape: S::One, offset: l(400, 400), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDataWheelComponentParams: Class = Class { name: "hkpVehicleDataWheelComponentParams", signature: 0x82fe40e0, parent: None, size: l(40, 40), fields: &[
+static hkpVehicleDataWheelComponentParams: Class = Class { name: "hkpVehicleDataWheelComponentParams", signature: 0x82fe40e0, version: 0, parent: None, size: l(40, 40), fields: &[
     F { name: "radius", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "mass", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "width", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6513,7 +6513,7 @@ static hkpVehicleDataWheelComponentParams: Class = Class { name: "hkpVehicleData
     F { name: "maxContactBodyAcceleration", kind: K::F32, shape: S::One, offset: l(32, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "axle", kind: K::I8, shape: S::One, offset: l(36, 36), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDefaultAerodynamics: Class = Class { name: "hkpVehicleDefaultAerodynamics", signature: 0x42fc5bbd, parent: Some(&hkpVehicleAerodynamics), size: l(48, 48), fields: &[
+static hkpVehicleDefaultAerodynamics: Class = Class { name: "hkpVehicleDefaultAerodynamics", signature: 0x42fc5bbd, version: 0, parent: Some(&hkpVehicleAerodynamics), size: l(48, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "airDensity", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6522,7 +6522,7 @@ static hkpVehicleDefaultAerodynamics: Class = Class { name: "hkpVehicleDefaultAe
     F { name: "liftCoefficient", kind: K::F32, shape: S::One, offset: l(20, 28), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "extraGravityws", kind: K::Vector4, shape: S::One, offset: l(32, 32), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDefaultAnalogDriverInput: Class = Class { name: "hkpVehicleDefaultAnalogDriverInput", signature: 0x123a5d50, parent: Some(&hkpVehicleDriverInput), size: l(24, 32), fields: &[
+static hkpVehicleDefaultAnalogDriverInput: Class = Class { name: "hkpVehicleDefaultAnalogDriverInput", signature: 0x123a5d50, version: 0, parent: Some(&hkpVehicleDriverInput), size: l(24, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "slopeChangePointX", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6530,18 +6530,18 @@ static hkpVehicleDefaultAnalogDriverInput: Class = Class { name: "hkpVehicleDefa
     F { name: "deadZone", kind: K::F32, shape: S::One, offset: l(16, 24), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "autoReverse", kind: K::Bool, shape: S::One, offset: l(20, 28), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDefaultBrake: Class = Class { name: "hkpVehicleDefaultBrake", signature: 0x4b4f8816, parent: Some(&hkpVehicleBrake), size: l(24, 40), fields: &[
+static hkpVehicleDefaultBrake: Class = Class { name: "hkpVehicleDefaultBrake", signature: 0x4b4f8816, version: 0, parent: Some(&hkpVehicleBrake), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "wheelBrakingProperties", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(12, 12), class: Some(&hkpVehicleDefaultBrakeWheelBrakingProperties), names: None, ignored: false },
     F { name: "wheelsMinTimeToBlock", kind: K::F32, shape: S::One, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDefaultBrakeWheelBrakingProperties: Class = Class { name: "hkpVehicleDefaultBrakeWheelBrakingProperties", signature: 0x1ffad971, parent: None, size: l(12, 12), fields: &[
+static hkpVehicleDefaultBrakeWheelBrakingProperties: Class = Class { name: "hkpVehicleDefaultBrakeWheelBrakingProperties", signature: 0x1ffad971, version: 0, parent: None, size: l(12, 12), fields: &[
     F { name: "maxBreakingTorque", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "minPedalInputToBlock", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "isConnectedToHandbrake", kind: K::Bool, shape: S::One, offset: l(8, 8), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDefaultEngine: Class = Class { name: "hkpVehicleDefaultEngine", signature: 0x56f8ca24, parent: Some(&hkpVehicleEngine), size: l(48, 56), fields: &[
+static hkpVehicleDefaultEngine: Class = Class { name: "hkpVehicleDefaultEngine", signature: 0x56f8ca24, version: 0, parent: Some(&hkpVehicleEngine), size: l(48, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "minRPM", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6555,25 +6555,25 @@ static hkpVehicleDefaultEngine: Class = Class { name: "hkpVehicleDefaultEngine",
     F { name: "resistanceFactorAtMaxRPM", kind: K::F32, shape: S::One, offset: l(40, 48), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "clutchSlipRPM", kind: K::F32, shape: S::One, offset: l(44, 52), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDefaultSteering: Class = Class { name: "hkpVehicleDefaultSteering", signature: 0x8f0411c8, parent: Some(&hkpVehicleSteering), size: l(28, 40), fields: &[
+static hkpVehicleDefaultSteering: Class = Class { name: "hkpVehicleDefaultSteering", signature: 0x8f0411c8, version: 0, parent: Some(&hkpVehicleSteering), size: l(28, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "maxSteeringAngle", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "maxSpeedFullSteeringAngle", kind: K::F32, shape: S::One, offset: l(12, 20), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "doesWheelSteer", kind: K::Bool, shape: S::Array, offset: l(16, 24), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDefaultSuspension: Class = Class { name: "hkpVehicleDefaultSuspension", signature: 0x21735a24, parent: Some(&hkpVehicleSuspension), size: l(32, 48), fields: &[
+static hkpVehicleDefaultSuspension: Class = Class { name: "hkpVehicleDefaultSuspension", signature: 0x21735a24, version: 0, parent: Some(&hkpVehicleSuspension), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "wheelParams", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(48, 48), class: Some(&hkpVehicleSuspensionSuspensionWheelParameters), names: None, ignored: false },
     F { name: "wheelSpringParams", kind: K::Struct, shape: S::Array, offset: l(20, 32), size: l(12, 12), class: Some(&hkpVehicleDefaultSuspensionWheelSpringSuspensionParameters), names: None, ignored: false },
 ] };
-static hkpVehicleDefaultSuspensionWheelSpringSuspensionParameters: Class = Class { name: "hkpVehicleDefaultSuspensionWheelSpringSuspensionParameters", signature: 0x7be5bed1, parent: None, size: l(12, 12), fields: &[
+static hkpVehicleDefaultSuspensionWheelSpringSuspensionParameters: Class = Class { name: "hkpVehicleDefaultSuspensionWheelSpringSuspensionParameters", signature: 0x7be5bed1, version: 0, parent: None, size: l(12, 12), fields: &[
     F { name: "strength", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "dampingCompression", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "dampingRelaxation", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDefaultTransmission: Class = Class { name: "hkpVehicleDefaultTransmission", signature: 0x235d5d6b, parent: Some(&hkpVehicleTransmission), size: l(52, 72), fields: &[
+static hkpVehicleDefaultTransmission: Class = Class { name: "hkpVehicleDefaultTransmission", signature: 0x235d5d6b, version: 0, parent: Some(&hkpVehicleTransmission), size: l(52, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "downshiftRPM", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6584,18 +6584,18 @@ static hkpVehicleDefaultTransmission: Class = Class { name: "hkpVehicleDefaultTr
     F { name: "gearsRatio", kind: K::F32, shape: S::Array, offset: l(28, 40), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "wheelsTorqueRatio", kind: K::F32, shape: S::Array, offset: l(40, 56), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDefaultVelocityDamper: Class = Class { name: "hkpVehicleDefaultVelocityDamper", signature: 0x741b8d9e, parent: Some(&hkpVehicleVelocityDamper), size: l(20, 32), fields: &[
+static hkpVehicleDefaultVelocityDamper: Class = Class { name: "hkpVehicleDefaultVelocityDamper", signature: 0x741b8d9e, version: 0, parent: Some(&hkpVehicleVelocityDamper), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "normalSpinDamping", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "collisionSpinDamping", kind: K::F32, shape: S::One, offset: l(12, 20), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "collisionThreshold", kind: K::F32, shape: S::One, offset: l(16, 24), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDriverInput: Class = Class { name: "hkpVehicleDriverInput", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpVehicleDriverInput: Class = Class { name: "hkpVehicleDriverInput", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpVehicleDriverInputAnalogStatus: Class = Class { name: "hkpVehicleDriverInputAnalogStatus", signature: 0x2b4a5803, parent: Some(&hkpVehicleDriverInputStatus), size: l(20, 32), fields: &[
+static hkpVehicleDriverInputAnalogStatus: Class = Class { name: "hkpVehicleDriverInputAnalogStatus", signature: 0x2b4a5803, version: 0, parent: Some(&hkpVehicleDriverInputStatus), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "positionX", kind: K::F32, shape: S::One, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6603,20 +6603,20 @@ static hkpVehicleDriverInputAnalogStatus: Class = Class { name: "hkpVehicleDrive
     F { name: "handbrakeButtonPressed", kind: K::Bool, shape: S::One, offset: l(16, 24), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "reverseButtonPressed", kind: K::Bool, shape: S::One, offset: l(17, 25), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleDriverInputStatus: Class = Class { name: "hkpVehicleDriverInputStatus", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpVehicleDriverInputStatus: Class = Class { name: "hkpVehicleDriverInputStatus", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpVehicleEngine: Class = Class { name: "hkpVehicleEngine", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpVehicleEngine: Class = Class { name: "hkpVehicleEngine", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpVehicleFrictionDescription: Class = Class { name: "hkpVehicleFrictionDescription", signature: 0x1034549a, parent: None, size: l(208, 208), fields: &[
+static hkpVehicleFrictionDescription: Class = Class { name: "hkpVehicleFrictionDescription", signature: 0x1034549a, version: 0, parent: None, size: l(208, 208), fields: &[
     F { name: "wheelDistance", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "chassisMassInv", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "axleDescr", kind: K::Struct, shape: S::Fixed(2), offset: l(8, 8), size: l(100, 100), class: Some(&hkpVehicleFrictionDescriptionAxisDescription), names: None, ignored: false },
 ] };
-static hkpVehicleFrictionDescriptionAxisDescription: Class = Class { name: "hkpVehicleFrictionDescriptionAxisDescription", signature: 0x59ce153f, parent: None, size: l(100, 100), fields: &[
+static hkpVehicleFrictionDescriptionAxisDescription: Class = Class { name: "hkpVehicleFrictionDescriptionAxisDescription", signature: 0x59ce153f, version: 0, parent: None, size: l(100, 100), fields: &[
     F { name: "frictionCircleYtab", kind: K::F32, shape: S::Fixed(16), offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "xStep", kind: K::F32, shape: S::One, offset: l(64, 64), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "xStart", kind: K::F32, shape: S::One, offset: l(68, 68), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6628,10 +6628,10 @@ static hkpVehicleFrictionDescriptionAxisDescription: Class = Class { name: "hkpV
     F { name: "wheelDownForceFactor", kind: K::F32, shape: S::One, offset: l(92, 92), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "wheelDownForceSumFactor", kind: K::F32, shape: S::One, offset: l(96, 96), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleFrictionStatus: Class = Class { name: "hkpVehicleFrictionStatus", signature: 0x1c076a84, parent: None, size: l(72, 72), fields: &[
+static hkpVehicleFrictionStatus: Class = Class { name: "hkpVehicleFrictionStatus", signature: 0x1c076a84, version: 0, parent: None, size: l(72, 72), fields: &[
     F { name: "axis", kind: K::Struct, shape: S::Fixed(2), offset: l(0, 0), size: l(36, 36), class: Some(&hkpVehicleFrictionStatusAxisStatus), names: None, ignored: false },
 ] };
-static hkpVehicleFrictionStatusAxisStatus: Class = Class { name: "hkpVehicleFrictionStatusAxisStatus", signature: 0xe70e2bb4, parent: None, size: l(36, 36), fields: &[
+static hkpVehicleFrictionStatusAxisStatus: Class = Class { name: "hkpVehicleFrictionStatusAxisStatus", signature: 0xe70e2bb4, version: 0, parent: None, size: l(36, 36), fields: &[
     F { name: "forward_slip_velocity", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "side_slip_velocity", kind: K::F32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "skid_energy_density", kind: K::F32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
@@ -6642,7 +6642,7 @@ static hkpVehicleFrictionStatusAxisStatus: Class = Class { name: "hkpVehicleFric
     F { name: "relativeSideForce", kind: K::F32, shape: S::One, offset: l(28, 28), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "relativeForwardForce", kind: K::F32, shape: S::One, offset: l(32, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleInstance: Class = Class { name: "hkpVehicleInstance", signature: 0x877bb579, parent: Some(&hkpUnaryAction), size: l(212, 304), fields: &[
+static hkpVehicleInstance: Class = Class { name: "hkpVehicleInstance", signature: 0x877bb579, version: 0, parent: Some(&hkpUnaryAction), size: l(212, 304), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -6676,7 +6676,7 @@ static hkpVehicleInstance: Class = Class { name: "hkpVehicleInstance", signature
     F { name: "delayed", kind: K::Bool, shape: S::One, offset: l(206, 298), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "clutchDelayCountdown", kind: K::F32, shape: S::One, offset: l(208, 300), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleInstanceWheelInfo: Class = Class { name: "hkpVehicleInstanceWheelInfo", signature: 0x99f693f0, parent: None, size: l(224, 224), fields: &[
+static hkpVehicleInstanceWheelInfo: Class = Class { name: "hkpVehicleInstanceWheelInfo", signature: 0x99f693f0, version: 1, parent: None, size: l(224, 224), fields: &[
     F { name: "contactPoint", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(32, 32), class: Some(&hkContactPoint), names: None, ignored: false },
     F { name: "contactFriction", kind: K::F32, shape: S::One, offset: l(32, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "contactBody", kind: K::Pointer, shape: S::One, offset: l(36, 40), size: l(4, 8), class: None, names: None, ignored: true },
@@ -6695,13 +6695,13 @@ static hkpVehicleInstanceWheelInfo: Class = Class { name: "hkpVehicleInstanceWhe
     F { name: "forwardSlipVelocity", kind: K::F32, shape: S::One, offset: l(208, 208), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "sideSlipVelocity", kind: K::F32, shape: S::One, offset: l(212, 212), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleLinearCastBatchingManager: Class = Class { name: "hkpVehicleLinearCastBatchingManager", signature: 0xed529f13, parent: Some(&hkpVehicleCastBatchingManager), size: l(24, 40), fields: &[
+static hkpVehicleLinearCastBatchingManager: Class = Class { name: "hkpVehicleLinearCastBatchingManager", signature: 0xed529f13, version: 0, parent: Some(&hkpVehicleCastBatchingManager), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "registeredVehicles", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpVehicleInstance), names: None, ignored: false },
     F { name: "totalNumWheels", kind: K::U16, shape: S::One, offset: l(20, 32), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleLinearCastWheelCollide: Class = Class { name: "hkpVehicleLinearCastWheelCollide", signature: 0xc59399d0, parent: Some(&hkpVehicleWheelCollide), size: l(52, 80), fields: &[
+static hkpVehicleLinearCastWheelCollide: Class = Class { name: "hkpVehicleLinearCastWheelCollide", signature: 0xc59399d0, version: 0, parent: Some(&hkpVehicleWheelCollide), size: l(52, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "alreadyUsed", kind: K::Bool, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
@@ -6712,24 +6712,24 @@ static hkpVehicleLinearCastWheelCollide: Class = Class { name: "hkpVehicleLinear
     F { name: "maxExtraPenetration", kind: K::F32, shape: S::One, offset: l(44, 72), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "startPointTolerance", kind: K::F32, shape: S::One, offset: l(48, 76), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleLinearCastWheelCollideWheelState: Class = Class { name: "hkpVehicleLinearCastWheelCollideWheelState", signature: 0x2a9acf98, parent: None, size: l(96, 96), fields: &[
+static hkpVehicleLinearCastWheelCollideWheelState: Class = Class { name: "hkpVehicleLinearCastWheelCollideWheelState", signature: 0x2a9acf98, version: 0, parent: None, size: l(96, 96), fields: &[
     F { name: "phantom", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkpAabbPhantom), names: None, ignored: false },
     F { name: "shape", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkpShape), names: None, ignored: false },
     F { name: "transform", kind: K::Transform, shape: S::One, offset: l(16, 16), size: l(64, 64), class: None, names: None, ignored: false },
     F { name: "to", kind: K::Vector4, shape: S::One, offset: l(80, 80), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleManager: Class = Class { name: "hkpVehicleManager", signature: 0xe2f7d6a7, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkpVehicleManager: Class = Class { name: "hkpVehicleManager", signature: 0xe2f7d6a7, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "registeredVehicles", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpVehicleInstance), names: None, ignored: false },
 ] };
-static hkpVehicleRayCastBatchingManager: Class = Class { name: "hkpVehicleRayCastBatchingManager", signature: 0xed529f13, parent: Some(&hkpVehicleCastBatchingManager), size: l(24, 40), fields: &[
+static hkpVehicleRayCastBatchingManager: Class = Class { name: "hkpVehicleRayCastBatchingManager", signature: 0xed529f13, version: 0, parent: Some(&hkpVehicleCastBatchingManager), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "registeredVehicles", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkpVehicleInstance), names: None, ignored: false },
     F { name: "totalNumWheels", kind: K::U16, shape: S::One, offset: l(20, 32), size: l(2, 2), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleRayCastWheelCollide: Class = Class { name: "hkpVehicleRayCastWheelCollide", signature: 0x41efd9e3, parent: Some(&hkpVehicleWheelCollide), size: l(36, 64), fields: &[
+static hkpVehicleRayCastWheelCollide: Class = Class { name: "hkpVehicleRayCastWheelCollide", signature: 0x41efd9e3, version: 1, parent: Some(&hkpVehicleWheelCollide), size: l(36, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "alreadyUsed", kind: K::Bool, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
@@ -6738,35 +6738,35 @@ static hkpVehicleRayCastWheelCollide: Class = Class { name: "hkpVehicleRayCastWh
     F { name: "phantom", kind: K::Pointer, shape: S::One, offset: l(16, 32), size: l(4, 8), class: Some(&hkpAabbPhantom), names: None, ignored: false },
     F { name: "rejectRayChassisListener", kind: K::Struct, shape: S::One, offset: l(20, 40), size: l(16, 24), class: Some(&hkpRejectChassisListener), names: None, ignored: false },
 ] };
-static hkpVehicleSteering: Class = Class { name: "hkpVehicleSteering", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpVehicleSteering: Class = Class { name: "hkpVehicleSteering", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpVehicleSuspension: Class = Class { name: "hkpVehicleSuspension", signature: 0xaf5056fa, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkpVehicleSuspension: Class = Class { name: "hkpVehicleSuspension", signature: 0xaf5056fa, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "wheelParams", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(48, 48), class: Some(&hkpVehicleSuspensionSuspensionWheelParameters), names: None, ignored: false },
 ] };
-static hkpVehicleSuspensionSuspensionWheelParameters: Class = Class { name: "hkpVehicleSuspensionSuspensionWheelParameters", signature: 0x358bfe9c, parent: None, size: l(48, 48), fields: &[
+static hkpVehicleSuspensionSuspensionWheelParameters: Class = Class { name: "hkpVehicleSuspensionSuspensionWheelParameters", signature: 0x358bfe9c, version: 0, parent: None, size: l(48, 48), fields: &[
     F { name: "hardpointChassisSpace", kind: K::Vector4, shape: S::One, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "directionChassisSpace", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "length", kind: K::F32, shape: S::One, offset: l(32, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpVehicleTransmission: Class = Class { name: "hkpVehicleTransmission", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpVehicleTransmission: Class = Class { name: "hkpVehicleTransmission", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpVehicleVelocityDamper: Class = Class { name: "hkpVehicleVelocityDamper", signature: 0xda8c7d7d, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
+static hkpVehicleVelocityDamper: Class = Class { name: "hkpVehicleVelocityDamper", signature: 0xda8c7d7d, version: 0, parent: Some(&hkReferencedObject), size: l(8, 16), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
 ] };
-static hkpVehicleWheelCollide: Class = Class { name: "hkpVehicleWheelCollide", signature: 0x04a50fcb, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
+static hkpVehicleWheelCollide: Class = Class { name: "hkpVehicleWheelCollide", signature: 0x04a50fcb, version: 0, parent: Some(&hkReferencedObject), size: l(12, 24), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "alreadyUsed", kind: K::Bool, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(9, 17), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkpVelocityConstraintMotor: Class = Class { name: "hkpVelocityConstraintMotor", signature: 0xfca2fcc3, parent: Some(&hkpLimitedForceConstraintMotor), size: l(32, 48), fields: &[
+static hkpVelocityConstraintMotor: Class = Class { name: "hkpVelocityConstraintMotor", signature: 0xfca2fcc3, version: 0, parent: Some(&hkpLimitedForceConstraintMotor), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkpConstraintMotor_MotorType)), ignored: false },
@@ -6776,16 +6776,16 @@ static hkpVelocityConstraintMotor: Class = Class { name: "hkpVelocityConstraintM
     F { name: "velocityTarget", kind: K::F32, shape: S::One, offset: l(24, 36), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "useVelocityTargetFromConstraintTargets", kind: K::Bool, shape: S::One, offset: l(28, 40), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpViscousSurfaceModifierConstraintAtom: Class = Class { name: "hkpViscousSurfaceModifierConstraintAtom", signature: 0x5c6aa14d, parent: Some(&hkpModifierConstraintAtom), size: l(32, 48), fields: &[
+static hkpViscousSurfaceModifierConstraintAtom: Class = Class { name: "hkpViscousSurfaceModifierConstraintAtom", signature: 0x5c6aa14d, version: 0, parent: Some(&hkpModifierConstraintAtom), size: l(32, 48), fields: &[
     F { name: "type", kind: K::U16, shape: S::One, offset: l(0, 0), size: l(2, 2), class: None, names: Some(E(&hkpConstraintAtom_AtomType)), ignored: false },
     F { name: "modifierAtomSize", kind: K::U16, shape: S::One, offset: l(16, 16), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "childSize", kind: K::U16, shape: S::One, offset: l(18, 18), size: l(2, 2), class: None, names: None, ignored: false },
     F { name: "child", kind: K::Pointer, shape: S::One, offset: l(20, 24), size: l(4, 8), class: Some(&hkpConstraintAtom), names: None, ignored: false },
     F { name: "pad", kind: K::U32, shape: S::Fixed(2), offset: l(24, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkpWeldingUtility: Class = Class { name: "hkpWeldingUtility", signature: 0xb2b41feb, parent: None, size: l(1, 1), fields: &[
+static hkpWeldingUtility: Class = Class { name: "hkpWeldingUtility", signature: 0xb2b41feb, version: 0, parent: None, size: l(1, 1), fields: &[
 ] };
-static hkpWheelConstraintData: Class = Class { name: "hkpWheelConstraintData", signature: 0xb4c46671, parent: Some(&hkpConstraintData), size: l(352, 368), fields: &[
+static hkpWheelConstraintData: Class = Class { name: "hkpWheelConstraintData", signature: 0xb4c46671, version: 0, parent: Some(&hkpConstraintData), size: l(352, 368), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "userData", kind: K::Ulong, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -6793,7 +6793,7 @@ static hkpWheelConstraintData: Class = Class { name: "hkpWheelConstraintData", s
     F { name: "initialAxleInB", kind: K::Vector4, shape: S::One, offset: l(320, 336), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "initialSteeringAxisInB", kind: K::Vector4, shape: S::One, offset: l(336, 352), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkpWheelConstraintDataAtoms: Class = Class { name: "hkpWheelConstraintDataAtoms", signature: 0x1188cbe1, parent: None, size: l(304, 304), fields: &[
+static hkpWheelConstraintDataAtoms: Class = Class { name: "hkpWheelConstraintDataAtoms", signature: 0x1188cbe1, version: 0, parent: None, size: l(304, 304), fields: &[
     F { name: "suspensionBase", kind: K::Struct, shape: S::One, offset: l(0, 0), size: l(144, 144), class: Some(&hkpSetLocalTransformsConstraintAtom), names: None, ignored: false },
     F { name: "lin0Limit", kind: K::Struct, shape: S::One, offset: l(144, 144), size: l(12, 12), class: Some(&hkpLinLimitConstraintAtom), names: None, ignored: false },
     F { name: "lin0Soft", kind: K::Struct, shape: S::One, offset: l(156, 156), size: l(12, 12), class: Some(&hkpLinSoftConstraintAtom), names: None, ignored: false },
@@ -6802,7 +6802,7 @@ static hkpWheelConstraintDataAtoms: Class = Class { name: "hkpWheelConstraintDat
     F { name: "steeringBase", kind: K::Struct, shape: S::One, offset: l(176, 176), size: l(112, 112), class: Some(&hkpSetLocalRotationsConstraintAtom), names: None, ignored: false },
     F { name: "2dAng", kind: K::Struct, shape: S::One, offset: l(288, 288), size: l(4, 4), class: Some(&hkp2dAngConstraintAtom), names: None, ignored: false },
 ] };
-static hkpWorld: Class = Class { name: "hkpWorld", signature: 0xaadcec37, parent: Some(&hkReferencedObject), size: l(864, 1072), fields: &[
+static hkpWorld: Class = Class { name: "hkpWorld", signature: 0xaadcec37, version: 0, parent: Some(&hkReferencedObject), size: l(864, 1072), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "simulation", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkpSimulation), names: None, ignored: false },
@@ -6893,7 +6893,7 @@ static hkpWorld: Class = Class { name: "hkpWorld", signature: 0xaadcec37, parent
     F { name: "broadPhaseUpdateSize", kind: K::I32, shape: S::One, offset: l(844, 1052), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "contactPointGeneration", kind: K::I8, shape: S::One, offset: l(848, 1056), size: l(1, 1), class: None, names: None, ignored: true },
 ] };
-static hkpWorldCinfo: Class = Class { name: "hkpWorldCinfo", signature: 0xa5255445, parent: Some(&hkReferencedObject), size: l(240, 256), fields: &[
+static hkpWorldCinfo: Class = Class { name: "hkpWorldCinfo", signature: 0xa5255445, version: 11, parent: Some(&hkReferencedObject), size: l(240, 256), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "gravity", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
@@ -6954,7 +6954,7 @@ static hkpWorldCinfo: Class = Class { name: "hkpWorldCinfo", signature: 0xa52554
     F { name: "frameMarkerPsiSnap", kind: K::F32, shape: S::One, offset: l(228, 244), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "fireCollisionCallbacks", kind: K::Bool, shape: S::One, offset: l(232, 248), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkpWorldObject: Class = Class { name: "hkpWorldObject", signature: 0x49fb6f2e, parent: Some(&hkReferencedObject), size: l(140, 208), fields: &[
+static hkpWorldObject: Class = Class { name: "hkpWorldObject", signature: 0x49fb6f2e, version: 0, parent: Some(&hkReferencedObject), size: l(140, 208), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "world", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: true },
@@ -6965,43 +6965,43 @@ static hkpWorldObject: Class = Class { name: "hkpWorldObject", signature: 0x49fb
     F { name: "properties", kind: K::Struct, shape: S::Array, offset: l(124, 184), size: l(16, 16), class: Some(&hkpProperty), names: None, ignored: false },
     F { name: "treeData", kind: K::Pointer, shape: S::One, offset: l(136, 200), size: l(4, 8), class: None, names: None, ignored: true },
 ] };
-static hkxAnimatedFloat: Class = Class { name: "hkxAnimatedFloat", signature: 0xce8b2fbd, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
+static hkxAnimatedFloat: Class = Class { name: "hkxAnimatedFloat", signature: 0xce8b2fbd, version: 1, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "floats", kind: K::F32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "hint", kind: K::U8, shape: S::One, offset: l(20, 32), size: l(1, 1), class: None, names: Some(E(&hkxAttribute_Hint)), ignored: false },
 ] };
-static hkxAnimatedMatrix: Class = Class { name: "hkxAnimatedMatrix", signature: 0x5838e337, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
+static hkxAnimatedMatrix: Class = Class { name: "hkxAnimatedMatrix", signature: 0x5838e337, version: 1, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "matrices", kind: K::Matrix4, shape: S::Array, offset: l(8, 16), size: l(64, 64), class: None, names: None, ignored: false },
     F { name: "hint", kind: K::U8, shape: S::One, offset: l(20, 32), size: l(1, 1), class: None, names: Some(E(&hkxAttribute_Hint)), ignored: false },
 ] };
-static hkxAnimatedQuaternion: Class = Class { name: "hkxAnimatedQuaternion", signature: 0xb4f01baa, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkxAnimatedQuaternion: Class = Class { name: "hkxAnimatedQuaternion", signature: 0xb4f01baa, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "quaternions", kind: K::Quaternion, shape: S::Array, offset: l(8, 16), size: l(16, 16), class: None, names: None, ignored: false },
 ] };
-static hkxAnimatedVector: Class = Class { name: "hkxAnimatedVector", signature: 0x34b1a197, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
+static hkxAnimatedVector: Class = Class { name: "hkxAnimatedVector", signature: 0x34b1a197, version: 1, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "vectors", kind: K::Vector4, shape: S::Array, offset: l(8, 16), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "hint", kind: K::U8, shape: S::One, offset: l(20, 32), size: l(1, 1), class: None, names: Some(E(&hkxAttribute_Hint)), ignored: false },
 ] };
-static hkxAttribute: Class = Class { name: "hkxAttribute", signature: 0x7375cae3, parent: None, size: l(8, 16), fields: &[
+static hkxAttribute: Class = Class { name: "hkxAttribute", signature: 0x7375cae3, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "name", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "value", kind: K::Pointer, shape: S::One, offset: l(4, 8), size: l(4, 8), class: Some(&hkReferencedObject), names: None, ignored: false },
 ] };
-static hkxAttributeGroup: Class = Class { name: "hkxAttributeGroup", signature: 0x345ca95d, parent: None, size: l(16, 24), fields: &[
+static hkxAttributeGroup: Class = Class { name: "hkxAttributeGroup", signature: 0x345ca95d, version: 0, parent: None, size: l(16, 24), fields: &[
     F { name: "name", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "attributes", kind: K::Struct, shape: S::Array, offset: l(4, 8), size: l(8, 16), class: Some(&hkxAttribute), names: None, ignored: false },
 ] };
-static hkxAttributeHolder: Class = Class { name: "hkxAttributeHolder", signature: 0x7468cc44, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkxAttributeHolder: Class = Class { name: "hkxAttributeHolder", signature: 0x7468cc44, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "attributeGroups", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(16, 24), class: Some(&hkxAttributeGroup), names: None, ignored: false },
 ] };
-static hkxCamera: Class = Class { name: "hkxCamera", signature: 0xe3597b02, parent: Some(&hkReferencedObject), size: l(80, 80), fields: &[
+static hkxCamera: Class = Class { name: "hkxCamera", signature: 0xe3597b02, version: 1, parent: Some(&hkReferencedObject), size: l(80, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "from", kind: K::Vector4, shape: S::One, offset: l(16, 16), size: l(16, 16), class: None, names: None, ignored: false },
@@ -7012,30 +7012,30 @@ static hkxCamera: Class = Class { name: "hkxCamera", signature: 0xe3597b02, pare
     F { name: "near", kind: K::F32, shape: S::One, offset: l(72, 72), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "leftHanded", kind: K::Bool, shape: S::One, offset: l(76, 76), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkxEdgeSelectionChannel: Class = Class { name: "hkxEdgeSelectionChannel", signature: 0x9ad32a5e, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkxEdgeSelectionChannel: Class = Class { name: "hkxEdgeSelectionChannel", signature: 0x9ad32a5e, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "selectedEdges", kind: K::I32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxEnum: Class = Class { name: "hkxEnum", signature: 0x0c4e1211, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkxEnum: Class = Class { name: "hkxEnum", signature: 0x0c4e1211, version: 0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "items", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(8, 16), class: Some(&hkxEnumItem), names: None, ignored: false },
 ] };
-static hkxEnumItem: Class = Class { name: "hkxEnumItem", signature: 0xdf4cf1e9, parent: None, size: l(8, 16), fields: &[
+static hkxEnumItem: Class = Class { name: "hkxEnumItem", signature: 0xdf4cf1e9, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "value", kind: K::I32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkxEnvironment: Class = Class { name: "hkxEnvironment", signature: 0x041e1aa5, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkxEnvironment: Class = Class { name: "hkxEnvironment", signature: 0x041e1aa5, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "variables", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(8, 16), class: Some(&hkxEnvironmentVariable), names: None, ignored: false },
 ] };
-static hkxEnvironmentVariable: Class = Class { name: "hkxEnvironmentVariable", signature: 0xa6815115, parent: None, size: l(8, 16), fields: &[
+static hkxEnvironmentVariable: Class = Class { name: "hkxEnvironmentVariable", signature: 0xa6815115, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "name", kind: K::String, shape: S::One, offset: l(0, 0), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "value", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkxIndexBuffer: Class = Class { name: "hkxIndexBuffer", signature: 0xc12c8197, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
+static hkxIndexBuffer: Class = Class { name: "hkxIndexBuffer", signature: 0xc12c8197, version: 1, parent: Some(&hkReferencedObject), size: l(44, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "indexType", kind: K::I8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkxIndexBuffer_IndexType)), ignored: false },
@@ -7044,7 +7044,7 @@ static hkxIndexBuffer: Class = Class { name: "hkxIndexBuffer", signature: 0xc12c
     F { name: "vertexBaseOffset", kind: K::U32, shape: S::One, offset: l(36, 56), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "length", kind: K::U32, shape: S::One, offset: l(40, 60), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxLight: Class = Class { name: "hkxLight", signature: 0x81c86d42, parent: Some(&hkReferencedObject), size: l(64, 80), fields: &[
+static hkxLight: Class = Class { name: "hkxLight", signature: 0x81c86d42, version: 1, parent: Some(&hkReferencedObject), size: l(64, 80), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "type", kind: K::I8, shape: S::One, offset: l(8, 16), size: l(1, 1), class: None, names: Some(E(&hkxLight_LightType)), ignored: false },
@@ -7053,7 +7053,7 @@ static hkxLight: Class = Class { name: "hkxLight", signature: 0x81c86d42, parent
     F { name: "color", kind: K::U32, shape: S::One, offset: l(48, 64), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "angle", kind: K::F32, shape: S::One, offset: l(52, 68), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxMaterial: Class = Class { name: "hkxMaterial", signature: 0x2954537a, parent: Some(&hkxAttributeHolder), size: l(144, 176), fields: &[
+static hkxMaterial: Class = Class { name: "hkxMaterial", signature: 0x2954537a, version: 1, parent: Some(&hkxAttributeHolder), size: l(144, 176), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "attributeGroups", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(16, 24), class: Some(&hkxAttributeGroup), names: None, ignored: false },
@@ -7067,18 +7067,18 @@ static hkxMaterial: Class = Class { name: "hkxMaterial", signature: 0x2954537a, 
     F { name: "extraData", kind: K::Pointer, shape: S::One, offset: l(124, 144), size: l(4, 8), class: Some(&hkReferencedObject), names: None, ignored: false },
     F { name: "properties", kind: K::Struct, shape: S::Array, offset: l(128, 152), size: l(8, 8), class: Some(&hkxMaterialProperty), names: None, ignored: false },
 ] };
-static hkxMaterialEffect: Class = Class { name: "hkxMaterialEffect", signature: 0x1d39f925, parent: Some(&hkReferencedObject), size: l(28, 48), fields: &[
+static hkxMaterialEffect: Class = Class { name: "hkxMaterialEffect", signature: 0x1d39f925, version: 1, parent: Some(&hkReferencedObject), size: l(28, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "name", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U8, shape: S::One, offset: l(12, 24), size: l(1, 1), class: None, names: Some(E(&hkxMaterialEffect_EffectType)), ignored: false },
     F { name: "data", kind: K::U8, shape: S::Array, offset: l(16, 32), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkxMaterialProperty: Class = Class { name: "hkxMaterialProperty", signature: 0xd295234d, parent: None, size: l(8, 8), fields: &[
+static hkxMaterialProperty: Class = Class { name: "hkxMaterialProperty", signature: 0xd295234d, version: 0, parent: None, size: l(8, 8), fields: &[
     F { name: "key", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "value", kind: K::U32, shape: S::One, offset: l(4, 4), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxMaterialShader: Class = Class { name: "hkxMaterialShader", signature: 0x28515eff, parent: Some(&hkReferencedObject), size: l(40, 72), fields: &[
+static hkxMaterialShader: Class = Class { name: "hkxMaterialShader", signature: 0x28515eff, version: 1, parent: Some(&hkReferencedObject), size: l(40, 72), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "name", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -7088,23 +7088,23 @@ static hkxMaterialShader: Class = Class { name: "hkxMaterialShader", signature: 
     F { name: "pixelEntryName", kind: K::String, shape: S::One, offset: l(24, 48), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "data", kind: K::U8, shape: S::Array, offset: l(28, 56), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkxMaterialShaderSet: Class = Class { name: "hkxMaterialShaderSet", signature: 0x154650f3, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkxMaterialShaderSet: Class = Class { name: "hkxMaterialShaderSet", signature: 0x154650f3, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "shaders", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkxMaterialShader), names: None, ignored: false },
 ] };
-static hkxMaterialTextureStage: Class = Class { name: "hkxMaterialTextureStage", signature: 0xfa6facb2, parent: None, size: l(12, 16), fields: &[
+static hkxMaterialTextureStage: Class = Class { name: "hkxMaterialTextureStage", signature: 0xfa6facb2, version: 0, parent: None, size: l(12, 16), fields: &[
     F { name: "texture", kind: K::Pointer, shape: S::One, offset: l(0, 0), size: l(4, 8), class: Some(&hkReferencedObject), names: None, ignored: false },
     F { name: "usageHint", kind: K::I32, shape: S::One, offset: l(4, 8), size: l(4, 4), class: None, names: Some(E(&hkxMaterial_TextureType)), ignored: false },
     F { name: "tcoordChannel", kind: K::I32, shape: S::One, offset: l(8, 12), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxMesh: Class = Class { name: "hkxMesh", signature: 0xf2edcc5f, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkxMesh: Class = Class { name: "hkxMesh", signature: 0xf2edcc5f, version: 1, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "sections", kind: K::Pointer, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: Some(&hkxMeshSection), names: None, ignored: false },
     F { name: "userChannelInfos", kind: K::Pointer, shape: S::Array, offset: l(20, 32), size: l(4, 8), class: Some(&hkxMeshUserChannelInfo), names: None, ignored: false },
 ] };
-static hkxMeshSection: Class = Class { name: "hkxMeshSection", signature: 0xe2286cf8, parent: Some(&hkReferencedObject), size: l(40, 64), fields: &[
+static hkxMeshSection: Class = Class { name: "hkxMeshSection", signature: 0xe2286cf8, version: 1, parent: Some(&hkReferencedObject), size: l(40, 64), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "vertexBuffer", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkxVertexBuffer), names: None, ignored: false },
@@ -7112,14 +7112,14 @@ static hkxMeshSection: Class = Class { name: "hkxMeshSection", signature: 0xe228
     F { name: "material", kind: K::Pointer, shape: S::One, offset: l(24, 40), size: l(4, 8), class: Some(&hkxMaterial), names: None, ignored: false },
     F { name: "userChannels", kind: K::Pointer, shape: S::Array, offset: l(28, 48), size: l(4, 8), class: Some(&hkReferencedObject), names: None, ignored: false },
 ] };
-static hkxMeshUserChannelInfo: Class = Class { name: "hkxMeshUserChannelInfo", signature: 0x270724a5, parent: Some(&hkxAttributeHolder), size: l(28, 48), fields: &[
+static hkxMeshUserChannelInfo: Class = Class { name: "hkxMeshUserChannelInfo", signature: 0x270724a5, version: 0, parent: Some(&hkxAttributeHolder), size: l(28, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "attributeGroups", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(16, 24), class: Some(&hkxAttributeGroup), names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(20, 32), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "className", kind: K::String, shape: S::One, offset: l(24, 40), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkxNode: Class = Class { name: "hkxNode", signature: 0x5a218502, parent: Some(&hkxAttributeHolder), size: l(72, 112), fields: &[
+static hkxNode: Class = Class { name: "hkxNode", signature: 0x5a218502, version: 1, parent: Some(&hkxAttributeHolder), size: l(72, 112), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "attributeGroups", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(16, 24), class: Some(&hkxAttributeGroup), names: None, ignored: false },
@@ -7131,18 +7131,18 @@ static hkxNode: Class = Class { name: "hkxNode", signature: 0x5a218502, parent: 
     F { name: "userProperties", kind: K::String, shape: S::One, offset: l(64, 96), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "selected", kind: K::Bool, shape: S::One, offset: l(68, 104), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkxNodeAnnotationData: Class = Class { name: "hkxNodeAnnotationData", signature: 0x433dee92, parent: None, size: l(8, 16), fields: &[
+static hkxNodeAnnotationData: Class = Class { name: "hkxNodeAnnotationData", signature: 0x433dee92, version: 0, parent: None, size: l(8, 16), fields: &[
     F { name: "time", kind: K::F32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "description", kind: K::String, shape: S::One, offset: l(4, 8), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkxNodeSelectionSet: Class = Class { name: "hkxNodeSelectionSet", signature: 0xd753fc4d, parent: Some(&hkxAttributeHolder), size: l(36, 56), fields: &[
+static hkxNodeSelectionSet: Class = Class { name: "hkxNodeSelectionSet", signature: 0xd753fc4d, version: 0, parent: Some(&hkxAttributeHolder), size: l(36, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "attributeGroups", kind: K::Struct, shape: S::Array, offset: l(8, 16), size: l(16, 24), class: Some(&hkxAttributeGroup), names: None, ignored: false },
     F { name: "selectedNodes", kind: K::Pointer, shape: S::Array, offset: l(20, 32), size: l(4, 8), class: Some(&hkxNode), names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(32, 48), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkxScene: Class = Class { name: "hkxScene", signature: 0x5f673ddd, parent: Some(&hkReferencedObject), size: l(176, 224), fields: &[
+static hkxScene: Class = Class { name: "hkxScene", signature: 0x5f673ddd, version: 1, parent: Some(&hkReferencedObject), size: l(176, 224), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "modeller", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
@@ -7159,7 +7159,7 @@ static hkxScene: Class = Class { name: "hkxScene", signature: 0x5f673ddd, parent
     F { name: "skinBindings", kind: K::Pointer, shape: S::Array, offset: l(108, 160), size: l(4, 8), class: Some(&hkxSkinBinding), names: None, ignored: false },
     F { name: "appliedTransform", kind: K::Matrix3, shape: S::One, offset: l(128, 176), size: l(48, 48), class: None, names: None, ignored: false },
 ] };
-static hkxSkinBinding: Class = Class { name: "hkxSkinBinding", signature: 0x5a93f338, parent: Some(&hkReferencedObject), size: l(112, 128), fields: &[
+static hkxSkinBinding: Class = Class { name: "hkxSkinBinding", signature: 0x5a93f338, version: 2, parent: Some(&hkReferencedObject), size: l(112, 128), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "mesh", kind: K::Pointer, shape: S::One, offset: l(8, 16), size: l(4, 8), class: Some(&hkxMesh), names: None, ignored: false },
@@ -7167,39 +7167,39 @@ static hkxSkinBinding: Class = Class { name: "hkxSkinBinding", signature: 0x5a93
     F { name: "bindPose", kind: K::Matrix4, shape: S::Array, offset: l(24, 40), size: l(64, 64), class: None, names: None, ignored: false },
     F { name: "initSkinTransform", kind: K::Matrix4, shape: S::One, offset: l(48, 64), size: l(64, 64), class: None, names: None, ignored: false },
 ] };
-static hkxSparselyAnimatedBool: Class = Class { name: "hkxSparselyAnimatedBool", signature: 0x7a894596, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkxSparselyAnimatedBool: Class = Class { name: "hkxSparselyAnimatedBool", signature: 0x7a894596, version: 1, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "bools", kind: K::Bool, shape: S::Array, offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
     F { name: "times", kind: K::F32, shape: S::Array, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxSparselyAnimatedEnum: Class = Class { name: "hkxSparselyAnimatedEnum", signature: 0x68a47b64, parent: Some(&hkxSparselyAnimatedInt), size: l(36, 56), fields: &[
+static hkxSparselyAnimatedEnum: Class = Class { name: "hkxSparselyAnimatedEnum", signature: 0x68a47b64, version: 1, parent: Some(&hkxSparselyAnimatedInt), size: l(36, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "ints", kind: K::I32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "times", kind: K::F32, shape: S::Array, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "enum", kind: K::Pointer, shape: S::One, offset: l(32, 48), size: l(4, 8), class: Some(&hkxEnum), names: None, ignored: false },
 ] };
-static hkxSparselyAnimatedInt: Class = Class { name: "hkxSparselyAnimatedInt", signature: 0xca961951, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkxSparselyAnimatedInt: Class = Class { name: "hkxSparselyAnimatedInt", signature: 0xca961951, version: 1, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "ints", kind: K::I32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "times", kind: K::F32, shape: S::Array, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxSparselyAnimatedString: Class = Class { name: "hkxSparselyAnimatedString", signature: 0x185da6fd, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
+static hkxSparselyAnimatedString: Class = Class { name: "hkxSparselyAnimatedString", signature: 0x185da6fd, version: 2, parent: Some(&hkReferencedObject), size: l(32, 48), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "strings", kind: K::String, shape: S::Array, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "times", kind: K::F32, shape: S::Array, offset: l(20, 32), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxTextureFile: Class = Class { name: "hkxTextureFile", signature: 0x1e289259, parent: Some(&hkReferencedObject), size: l(20, 40), fields: &[
+static hkxTextureFile: Class = Class { name: "hkxTextureFile", signature: 0x1e289259, version: 1, parent: Some(&hkReferencedObject), size: l(20, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "filename", kind: K::String, shape: S::One, offset: l(8, 16), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "name", kind: K::String, shape: S::One, offset: l(12, 24), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "originalFilename", kind: K::String, shape: S::One, offset: l(16, 32), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkxTextureInplace: Class = Class { name: "hkxTextureInplace", signature: 0xd45841d6, parent: Some(&hkReferencedObject), size: l(32, 56), fields: &[
+static hkxTextureInplace: Class = Class { name: "hkxTextureInplace", signature: 0xd45841d6, version: 1, parent: Some(&hkReferencedObject), size: l(32, 56), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "fileType", kind: K::Char, shape: S::Fixed(4), offset: l(8, 16), size: l(1, 1), class: None, names: None, ignored: false },
@@ -7207,18 +7207,18 @@ static hkxTextureInplace: Class = Class { name: "hkxTextureInplace", signature: 
     F { name: "name", kind: K::String, shape: S::One, offset: l(24, 40), size: l(4, 8), class: None, names: None, ignored: false },
     F { name: "originalFilename", kind: K::String, shape: S::One, offset: l(28, 48), size: l(4, 8), class: None, names: None, ignored: false },
 ] };
-static hkxTriangleSelectionChannel: Class = Class { name: "hkxTriangleSelectionChannel", signature: 0xa02cfca9, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkxTriangleSelectionChannel: Class = Class { name: "hkxTriangleSelectionChannel", signature: 0xa02cfca9, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "selectedTriangles", kind: K::I32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxVertexBuffer: Class = Class { name: "hkxVertexBuffer", signature: 0x4ab10615, parent: Some(&hkReferencedObject), size: l(104, 136), fields: &[
+static hkxVertexBuffer: Class = Class { name: "hkxVertexBuffer", signature: 0x4ab10615, version: 1, parent: Some(&hkReferencedObject), size: l(104, 136), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "data", kind: K::Struct, shape: S::One, offset: l(8, 16), size: l(84, 104), class: Some(&hkxVertexBufferVertexData), names: None, ignored: false },
     F { name: "desc", kind: K::Struct, shape: S::One, offset: l(92, 120), size: l(12, 16), class: Some(&hkxVertexDescription), names: None, ignored: false },
 ] };
-static hkxVertexBufferVertexData: Class = Class { name: "hkxVertexBufferVertexData", signature: 0xd72b6fd0, parent: None, size: l(84, 104), fields: &[
+static hkxVertexBufferVertexData: Class = Class { name: "hkxVertexBufferVertexData", signature: 0xd72b6fd0, version: 0, parent: None, size: l(84, 104), fields: &[
     F { name: "vectorData", kind: K::Vector4, shape: S::Array, offset: l(0, 0), size: l(16, 16), class: None, names: None, ignored: false },
     F { name: "floatData", kind: K::F32, shape: S::Array, offset: l(12, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "uint32Data", kind: K::U32, shape: S::Array, offset: l(24, 32), size: l(4, 4), class: None, names: None, ignored: false },
@@ -7231,33 +7231,33 @@ static hkxVertexBufferVertexData: Class = Class { name: "hkxVertexBufferVertexDa
     F { name: "uint16Stride", kind: K::U32, shape: S::One, offset: l(76, 96), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "uint8Stride", kind: K::U32, shape: S::One, offset: l(80, 100), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxVertexDescription: Class = Class { name: "hkxVertexDescription", signature: 0x2df6313d, parent: None, size: l(12, 16), fields: &[
+static hkxVertexDescription: Class = Class { name: "hkxVertexDescription", signature: 0x2df6313d, version: 1, parent: None, size: l(12, 16), fields: &[
     F { name: "decls", kind: K::Struct, shape: S::Array, offset: l(0, 0), size: l(16, 16), class: Some(&hkxVertexDescriptionElementDecl), names: None, ignored: false },
 ] };
-static hkxVertexDescriptionElementDecl: Class = Class { name: "hkxVertexDescriptionElementDecl", signature: 0x483a429b, parent: None, size: l(16, 16), fields: &[
+static hkxVertexDescriptionElementDecl: Class = Class { name: "hkxVertexDescriptionElementDecl", signature: 0x483a429b, version: 2, parent: None, size: l(16, 16), fields: &[
     F { name: "byteOffset", kind: K::U32, shape: S::One, offset: l(0, 0), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "type", kind: K::U16, shape: S::One, offset: l(4, 4), size: l(2, 2), class: None, names: Some(E(&hkxVertexDescription_DataType)), ignored: false },
     F { name: "usage", kind: K::U16, shape: S::One, offset: l(6, 6), size: l(2, 2), class: None, names: Some(E(&hkxVertexDescription_DataUsage)), ignored: false },
     F { name: "byteStride", kind: K::U32, shape: S::One, offset: l(8, 8), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "numElements", kind: K::U8, shape: S::One, offset: l(12, 12), size: l(1, 1), class: None, names: None, ignored: false },
 ] };
-static hkxVertexFloatDataChannel: Class = Class { name: "hkxVertexFloatDataChannel", signature: 0xbeeb397c, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
+static hkxVertexFloatDataChannel: Class = Class { name: "hkxVertexFloatDataChannel", signature: 0xbeeb397c, version: 1, parent: Some(&hkReferencedObject), size: l(24, 40), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "perVertexFloats", kind: K::F32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
     F { name: "dimensions", kind: K::U8, shape: S::One, offset: l(20, 32), size: l(1, 1), class: None, names: Some(E(&hkxVertexFloatDataChannel_VertexFloatDimensions)), ignored: false },
 ] };
-static hkxVertexIntDataChannel: Class = Class { name: "hkxVertexIntDataChannel", signature: 0x5a50e673, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkxVertexIntDataChannel: Class = Class { name: "hkxVertexIntDataChannel", signature: 0x5a50e673, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "perVertexInts", kind: K::I32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxVertexSelectionChannel: Class = Class { name: "hkxVertexSelectionChannel", signature: 0x866ec6d0, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkxVertexSelectionChannel: Class = Class { name: "hkxVertexSelectionChannel", signature: 0x866ec6d0, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "selectedVertices", kind: K::I32, shape: S::Array, offset: l(8, 16), size: l(4, 4), class: None, names: None, ignored: false },
 ] };
-static hkxVertexVectorDataChannel: Class = Class { name: "hkxVertexVectorDataChannel", signature: 0x2ea63179, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
+static hkxVertexVectorDataChannel: Class = Class { name: "hkxVertexVectorDataChannel", signature: 0x2ea63179, version: 1, parent: Some(&hkReferencedObject), size: l(20, 32), fields: &[
     F { name: "memSizeAndFlags", kind: K::U16, shape: S::One, offset: l(4, 8), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "referenceCount", kind: K::I16, shape: S::One, offset: l(6, 10), size: l(2, 2), class: None, names: None, ignored: true },
     F { name: "perVertexVectors", kind: K::Vector4, shape: S::Array, offset: l(8, 16), size: l(16, 16), class: None, names: None, ignored: false },

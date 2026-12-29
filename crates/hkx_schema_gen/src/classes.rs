@@ -10,6 +10,8 @@ pub type Classes = BTreeMap<String, Class>;
 #[derive(Debug, Deserialize)]
 pub struct Class {
     pub name: String,
+    /// Tag files have it.
+    pub version: u32,
     /// e.g. `0x13a39ba7`
     pub signature: String,
     pub size_x86: u32,

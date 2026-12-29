@@ -58,10 +58,10 @@ pub fn show(old: &str, new: &str, has_color: bool) -> String {
     }
 }
 
-/// Hex dump of an hkx file, or any text.
+/// Hex dump of an hkx or hkt file, or any text.
 fn text(path: &Path) -> Result<String> {
     let text = match FileKind::of(path) {
-        Ok(FileKind::Hkx) => match std::fs::read(path) {
+        Ok(FileKind::Hkx | FileKind::Hkt) => match std::fs::read(path) {
             Ok(bytes) => Ok(hexdump::from_bytes(&bytes)),
             Err(error) => Err(error.into()),
         },

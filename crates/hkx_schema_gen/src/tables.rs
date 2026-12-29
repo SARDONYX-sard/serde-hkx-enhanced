@@ -69,8 +69,9 @@ fn write_class<'a>(
     };
     writeln!(
         output,
-        "static {name}: Class = Class {{ name: {name:?}, signature: {signature:#010x}, parent: {parent}, size: l({x86}, {x64}), fields: &[",
+        "static {name}: Class = Class {{ name: {name:?}, signature: {signature:#010x}, version: {version}, parent: {parent}, size: l({x86}, {x64}), fields: &[",
         name = class.name,
+        version = class.version,
         signature = signature(&class.signature)?,
         x86 = class.size_x86,
         x64 = class.size_x86_64,

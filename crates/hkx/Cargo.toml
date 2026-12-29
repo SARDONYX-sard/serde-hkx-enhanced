@@ -13,13 +13,13 @@ repository.workspace   = true
 rust-version.workspace = true
 
 [dependencies]
+havok_document = { workspace = true }
 hkx_schema = { workspace = true }
 stdx       = { workspace = true }
-winnow_ext = { workspace = true } # XML error display
 
 [features]
 # Fallout 4 (`hk_2014.1.0-r1`)
-hk2014 = ["hkx_schema/hk2014"]
+hk2014 = ["havok_document/hk2014", "hkx_schema/hk2014"]
 
 [lints]
 workspace = true

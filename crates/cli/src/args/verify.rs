@@ -15,9 +15,8 @@ use crate::{
     hexdump, progress,
 };
 use hkx::{
-    Document, IdMaps,
+    Document, Header, IdMaps,
     compare::{Precision, compare},
-    read_bytes, read_xml, write_bytes, write_xml,
 };
 use std::{
     fs, io,
@@ -100,10 +99,10 @@ pub fn verify(args: &Args) -> Result<()> {
 /// `diff`: whether the diff has color. `None`: there is no diff, because it is long.
 fn verify_file(path: &Path, mode: Mode, diff: Option<bool>) -> Result<()> {
     let bytes = fs::read(path)?;
-    let document = read(&bytes)?;
+    let (document, header) = read(&bytes)?;
     match mode {
         Mode::Bytes => {
-            let again = write(&document)?;
+            let again = write(&document, &header)?;
             match (again == bytes, diff) {
                 (true, _) => Ok(()),
                 (false, None) => Err(Error::BytesDiffer {
@@ -116,14 +115,14 @@ fn verify_file(path: &Path, mode: Mode, diff: Option<bool>) -> Result<()> {
                 }
             }
         }
-        Mode::Xml => verify_xml(document, diff.unwrap_or_default()),
+        Mode::Xml => verify_xml(document, &header, diff.unwrap_or_default()),
     }
 }
 
-fn verify_xml(mut document: Document<'_>, has_color: bool) -> Result<()> {
+fn verify_xml(mut document: Document<'_>, header: &Header, has_color: bool) -> Result<()> {
     document.sort_for_xml();
     let xml = to_xml(&document)?;
-    let mut of_xml = match read_xml(&xml) {
+    let mut of_xml = match hkx::from_xml(&xml) {
         Ok(of_xml) => of_xml,
         Err(error) => return Err(Error::ReadXml(error)),
     };
@@ -137,10 +136,9 @@ fn verify_xml(mut document: Document<'_>, has_color: bool) -> Result<()> {
     }
     same("xml_semantic", &document, &of_xml, Precision::Xml)?;
 
-    of_xml.header = document.header;
     of_xml.sort_for_bytes();
-    let bytes = write(&of_xml)?;
-    same("xml_to_bytes", &of_xml, &read(&bytes)?, Precision::Exact)
+    let bytes = write(&of_xml, header)?;
+    same("xml_to_bytes", &of_xml, &read(&bytes)?.0, Precision::Exact)
 }
 
 fn same(
@@ -158,16 +156,16 @@ fn same(
     }
 }
 
-fn read(bytes: &[u8]) -> Result<Document<'_>> {
-    read_bytes(bytes).map_err(Error::ReadHkx)
+fn read(bytes: &[u8]) -> Result<(Document<'_>, Header)> {
+    hkx::from_bytes_with_header(bytes).map_err(Error::ReadHkx)
 }
 
-fn write(document: &Document<'_>) -> Result<Vec<u8>> {
-    write_bytes(document, &document.header, &IdMaps::default()).map_err(Error::WriteHkx)
+fn write(document: &Document<'_>, header: &Header) -> Result<Vec<u8>> {
+    hkx::to_bytes(document, header, &IdMaps::default()).map_err(Error::WriteHkx)
 }
 
 fn to_xml(document: &Document<'_>) -> Result<String> {
-    write_xml(document).map_err(Error::WriteXml)
+    hkx::to_xml(document).map_err(Error::WriteXml)
 }
 
 /// One line for each file, to compare it with an older report.

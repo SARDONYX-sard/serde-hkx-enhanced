@@ -11,9 +11,7 @@
 //! - local: field -> data of an array or string
 //! - global: field -> object
 //! - virtual: object -> class name
-mod dump;
 pub mod header;
-pub mod ids;
 mod input;
 pub mod read;
 pub mod write;

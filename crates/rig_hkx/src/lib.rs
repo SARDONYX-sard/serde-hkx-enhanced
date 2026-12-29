@@ -4,7 +4,7 @@
 //! Skeletons and animations of Havok files.
 //!
 //! ```text
-//! hkx, XML -- hkx::Document -- read_skeleton, read_animations -> rig
+//! hkx, XML -- havok_document::Document -- read_skeleton, read_animations -> rig
 //!                           <- write_animation ------------------
 //! ```
 

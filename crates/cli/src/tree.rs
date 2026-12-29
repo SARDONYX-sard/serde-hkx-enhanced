@@ -89,7 +89,7 @@ mod tests {
 <hkobject name="#s" class="hkbStateMachineStateInfo"><hkparam name="generator">#c</hkparam></hkobject>
 <hkobject name="#t" class="hkbStateMachineStateInfo"><hkparam name="transitions">#a</hkparam><hkparam name="generator">#c</hkparam></hkobject>
 <hkobject name="#c" class="hkbClipGenerator"></hkobject>"##;
-        let document = hkx::read_xml(xml).unwrap();
+        let document = hkx::from_xml(xml).unwrap();
         assert_eq!(
             tree(&document),
             "\

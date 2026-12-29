@@ -12,7 +12,7 @@ pub enum Error {
         source: Box<Self>,
     },
     UnsupportedExtension(Option<String>),
-    /// Only hkx and Havok XML can be used here.
+    /// Only hkx, hkt and Havok XML can be used here.
     NoHavokFile(FileKind),
     /// The program was built without a Cargo feature.
     NoFeature(&'static str),
@@ -26,6 +26,9 @@ pub enum Error {
 
     ReadHkx(hkx::bytes::read::ReadError),
     WriteHkx(hkx::WriteError),
+    ReadHkt(Box<hkt::bytes::read::ReadError>),
+    /// Bytes or XML
+    WriteTagFile(hkt::WriteError),
     ReadXml(hkx::ReadError),
     WriteXml(hkx::WriteError),
 
@@ -79,7 +82,7 @@ impl fmt::Display for Error {
             }
             Self::NoHavokFile(kind) => write!(
                 f,
-                "expected a `.hkx` or `.xml` file of Havok, and not `.{}`",
+                "expected a `.hkx`, `.hkt` or `.xml` file of Havok, and not `.{}`",
                 kind.extension()
             ),
             Self::NoFeature(feature) => {
@@ -94,6 +97,8 @@ impl fmt::Display for Error {
             }
             Self::ReadHkx(error) => write!(f, "cannot read the hkx file: {error}"),
             Self::WriteHkx(error) => write!(f, "cannot write the hkx file: {error}"),
+            Self::ReadHkt(error) => write!(f, "cannot read the hkt file: {error}"),
+            Self::WriteTagFile(error) => write!(f, "cannot write the tag file: {error}"),
             Self::ReadXml(error) => write!(f, "cannot read the XML:\n{error}"),
             Self::WriteXml(error) => write!(f, "cannot write the XML: {error}"),
             Self::BytesDiffer { diff } => {

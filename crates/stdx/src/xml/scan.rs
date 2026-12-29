@@ -1,17 +1,7 @@
 //! Splits XML text into tags and words.
 use super::entity::decode;
-use crate::place::Place;
+use crate::failure::{Result, error_at};
 use std::borrow::Cow;
-
-/// An error on its way out. Each level adds its step to `place`.
-#[derive(Debug)]
-pub struct Failure {
-    pub message: String,
-    pub position: usize,
-    pub place: Option<Place>,
-}
-
-pub type Result<T> = std::result::Result<T, Failure>;
 
 /// Position in an XML text.
 #[derive(Debug)]
@@ -46,18 +36,6 @@ impl<'a> Tag<'a> {
             None => error_at(self.position, format!("the attribute `{name}` is missing")),
         }
     }
-}
-
-/// An error at `position`.
-///
-/// # Errors
-/// Always.
-pub fn error_at<T>(position: usize, message: impl Into<String>) -> Result<T> {
-    Err(Failure {
-        message: message.into(),
-        position,
-        place: None,
-    })
 }
 
 const fn is_space(byte: u8) -> bool {

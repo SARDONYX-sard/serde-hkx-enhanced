@@ -37,6 +37,7 @@
     "hkpackfile",
     "hkparam",
     "hksection",
+    "hktagfile",
     "hkxc",
     "hkxcmd",
     "HOMOGENEOUSARRAY",
@@ -84,6 +85,7 @@
     "subarray",
     "subsec",
     "supertrait",
+    "tagfile",
     "Tolnay",
     "toplevelobject",
     "topo",
@@ -104,6 +106,7 @@
     "zerocopy"
   ],
   "ignorePaths": [
+    "crates/hkt/tests/golden.tsv",
     "crates/hkx/tests/golden.tsv",
     "crates/hkx_schema/src/hk2010.rs",
     "crates/hkx_schema/src/hk2014.rs"

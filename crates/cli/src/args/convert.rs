@@ -24,7 +24,7 @@ pub fn examples() -> String {
     use super::color::{Example, examples};
     let intro = "\
 Without `-f`, the name of the output tells the format. Without both, each file becomes what is needed most:
-  hkx -> XML, XML -> hkx (64bit), fbx, kf, json -> hkx (64bit), esp -> XML, XML of an esp -> esp,
+  hkx -> XML, XML, hkt -> hkx (64bit), fbx, kf, json -> hkx (64bit), esp -> XML, XML of an esp -> esp,
   psc -> pex, pex -> psc
 
 Folders need `-f`. All files that can be converted are taken, except for JSON and plugins. `--from` takes only one kind.";
@@ -36,6 +36,11 @@ Folders need `-f`. All files that can be converted are taken, except for JSON an
                 "All files of a mod for Skyrim SE (32bit -> 64bit)",
                 "hkxc convert ./LeMod -o ./SeMod -f amd64",
             ),
+            Example::new(
+                "hkx -> tag file of Havok",
+                "hkxc convert defaultmale.hkx -o defaultmale.hkt",
+            )
+            .with_note("its XML: `-f tag-xml`. Both can be converted back"),
             #[cfg(feature = "animation")]
             Example::new(
                 "Animation -> FBX, with the cow of the game",
@@ -74,7 +79,7 @@ Folders need `-f`. All files that can be converted are taken, except for JSON an
 #[derive(Debug, Default, clap::Args)]
 #[clap(arg_required_else_help = true, after_long_help = examples())]
 pub(crate) struct Args {
-    /// Files or folders: hkx, xml, fbx, kf, json, esp, psc, pex
+    /// Files or folders: hkx, hkt, xml, fbx, kf, json, esp, psc, pex
     #[clap(required_unless_present = "input")]
     pub inputs: Vec<PathBuf>,
     /// The same as an input without `-i`
@@ -135,6 +140,12 @@ pub enum Format {
     Win32,
     /// XML of hkx files, with the object IDs of hkxcmd. Or the XML of a plugin
     Xml,
+    /// Tag file of Havok (hkt), for tools that read it. Only for the classes of Skyrim
+    #[value(aliases = ["hkt", "tagfile"])]
+    TagFile,
+    /// XML of a tag file
+    #[value(alias = "tagxml")]
+    TagXml,
     /// FBX for Blender
     Fbx,
     /// FBX as text
@@ -157,7 +168,8 @@ impl Format {
     const fn kind(self) -> FileKind {
         match self {
             Self::Amd64 | Self::Win32 => FileKind::Hkx,
-            Self::Xml => FileKind::Xml,
+            Self::Xml | Self::TagXml => FileKind::Xml,
+            Self::TagFile => FileKind::Hkt,
             Self::Fbx | Self::FbxText => FileKind::Fbx,
             Self::Kf => FileKind::Kf,
             Self::Json => FileKind::Json,
@@ -175,6 +187,12 @@ impl Format {
             Self::Xml => Target::Xml {
                 with_ignored: false,
             },
+            Self::TagFile => Target::TagFile {
+                with_ignored: false,
+            },
+            Self::TagXml => Target::TagXml {
+                with_ignored: false,
+            },
             _ => return None,
         })
     }
@@ -184,11 +202,13 @@ impl Format {
         match self {
             Self::Amd64 | Self::Win32 => matches!(
                 from,
-                FileKind::Hkx | FileKind::Xml | FileKind::Fbx | FileKind::Kf
+                FileKind::Hkx | FileKind::Hkt | FileKind::Xml | FileKind::Fbx | FileKind::Kf
             ),
             Self::Xml | Self::Fbx | Self::FbxText | Self::Kf | Self::Json => {
-                matches!(from, FileKind::Hkx)
+                matches!(from, FileKind::Hkx | FileKind::Hkt)
             }
+            Self::TagFile => matches!(from, FileKind::Hkx | FileKind::Xml),
+            Self::TagXml => matches!(from, FileKind::Hkx | FileKind::Hkt),
             Self::Esp => matches!(from, FileKind::Xml),
             Self::Psc => matches!(from, FileKind::Pex),
             Self::Pex => matches!(from, FileKind::Psc),
@@ -199,6 +219,7 @@ impl Format {
     fn of_output(output: &Path) -> Option<Self> {
         Some(match FileKind::of(output).ok()? {
             FileKind::Hkx => Self::Amd64,
+            FileKind::Hkt => Self::TagFile,
             FileKind::Xml => Self::Xml,
             FileKind::Fbx => Self::Fbx,
             FileKind::Kf => Self::Kf,
@@ -214,7 +235,9 @@ impl Format {
         Ok(match FileKind::of(input)? {
             FileKind::Xml if files::is_plugin_xml(input)? => Self::Esp,
             FileKind::Hkx | FileKind::Plugin => Self::Xml,
-            FileKind::Xml | FileKind::Fbx | FileKind::Kf | FileKind::Json => Self::Amd64,
+            FileKind::Hkt | FileKind::Xml | FileKind::Fbx | FileKind::Kf | FileKind::Json => {
+                Self::Amd64
+            }
             FileKind::Psc => Self::Pex,
             FileKind::Pex => Self::Psc,
             FileKind::Archive => return Err(Error::other("use `hkxc bsa unpack` for archives")),
@@ -430,7 +453,7 @@ impl Converter<'_> {
                 "only a psc file can become a pex file, and back",
             )),
             (FileKind::Archive, _) => Err(Error::other("use `hkxc bsa unpack` for archives")),
-            (FileKind::Hkx | FileKind::Xml, format) => {
+            (FileKind::Hkx | FileKind::Hkt | FileKind::Xml, format) => {
                 files::with_document(&job.input, |document| match format.target() {
                     Some(target) => self.write(document, target, &job.output).map(|()| None),
                     #[cfg(feature = "animation")]
@@ -533,6 +556,50 @@ mod tests {
         args.format = None;
         let error = convert(&args).unwrap_err().to_string();
         assert!(error.contains("needs `-f`"), "{error}");
+    }
+
+    #[test]
+    fn tag_files_there_and_back() {
+        const TAG_FILE: &[u8] =
+            include_bytes!("../../../../docs/handson_hex_dump/defaultmale/defaultmale.hkt");
+
+        let dir = TempDir::new("convert_tag_files");
+        let path = |path: &str| dir.0.join(path);
+        files::write(&path("a.hkx"), HKX).unwrap();
+        for (input, output, format) in [
+            ("a.hkx", "b.hkt", None),
+            ("b.hkt", "c.xml", Some(Format::TagXml)),
+            ("c.xml", "d.hkt", Some(Format::TagFile)),
+            ("d.hkt", "e.hkx", Some(Format::Win32)),
+        ] {
+            convert(&Args {
+                inputs: vec![path(input)],
+                output: Some(path(output)),
+                format,
+                ..Args::default()
+            })
+            .unwrap();
+        }
+        for file in ["b.hkt", "d.hkt"] {
+            assert_eq!(std::fs::read(path(file)).unwrap(), TAG_FILE, "{file}");
+        }
+        assert_eq!(std::fs::read(path("e.hkx")).unwrap(), HKX);
+
+        files::write(&path("bad.hkt"), HKX).unwrap();
+        let error = to_the_other_format(vec![path("bad.hkt")]).unwrap_err();
+        assert!(error.to_string().contains("not a tag file"), "{error}");
+
+        #[cfg(feature = "hk2014")]
+        {
+            let error = convert(&Args {
+                inputs: vec![path("a.hkx")],
+                format: Some(Format::TagFile),
+                edition: Some(parse_edition("2014").unwrap()),
+                ..Args::default()
+            });
+            let error = error.unwrap_err().to_string();
+            assert!(error.contains("only have the classes of hk2010"), "{error}");
+        }
     }
 
     #[test]

@@ -37,6 +37,8 @@ papyrus_pex        = { workspace = true, optional = true }
 auto_charset = { workspace = true }
 bsa          = { workspace = true, optional = true }
 esp          = { workspace = true, optional = true }
+havok_document = { workspace = true }
+hkt          = { workspace = true }
 hkx          = { workspace = true }
 hkxcmd_ids   = { workspace = true }
 rig          = { workspace = true, optional = true, features = ["json"] }

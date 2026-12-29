@@ -11,6 +11,9 @@ categories.workspace   = true
 keywords.workspace     = true
 
 [dependencies]
+havok_document = { workspace = true }
+
+[dev-dependencies]
 hkx = { workspace = true }
 
 [lints]
